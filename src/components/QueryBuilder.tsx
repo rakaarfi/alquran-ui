@@ -1,0 +1,76 @@
+import { Dispatch, SetStateAction } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { XIcon } from 'lucide-react'
+
+export type FilterItemType = 'rule' | 'group'
+export type FilterMap = Map<string, FilterItemType>
+
+interface QueryBuilderProps {
+  includeMap: FilterMap
+  excludeMap: FilterMap
+  onMapChange: Dispatch<SetStateAction<{ include: FilterMap; exclude: FilterMap }>>
+}
+
+export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: QueryBuilderProps) {
+  const handleRemove = (mapType: 'include' | 'exclude', key: string) => {
+    onMapChange(prev => {
+      const newMap = new Map(prev[mapType])
+      newMap.delete(key)
+      return { ...prev, [mapType]: newMap }
+    })
+  }
+
+  const handleToggle = (key: string, type: FilterItemType) => {
+    onMapChange(prev => {
+      const newInclude = new Map(prev.include)
+      const newExclude = new Map(prev.exclude)
+
+      if (newInclude.has(key)) {
+        newInclude.delete(key)
+        newExclude.set(key, type)
+      } else {
+        newExclude.delete(key)
+        newInclude.set(key, type)
+      }
+      return { include: newInclude, exclude: newExclude }
+    })
+  }
+  
+  const hasFilters = includeMap.size > 0 || excludeMap.size > 0
+
+  return (
+    <div className="p-4 border-b min-h-[80px]">
+      {!hasFilters && (
+        <p className="text-sm text-gray-500">Kueri Anda akan muncul di sini saat Anda memilih filter.</p>
+      )}
+      {hasFilters && (
+        <div className="flex flex-wrap items-center gap-2">
+          {Array.from(includeMap.entries()).map(([key, type]) => (
+            <Badge key={key} variant="default" className="p-2 text-sm flex items-center gap-2">
+              <Button variant="ghost" size="sm" className="p-1 h-auto" onClick={() => handleToggle(key, type)}>
+                Sertakan
+              </Button>
+              <span className="font-normal">{type === 'group' ? `Grup: ${key}` : key}</span>
+              <Button variant="ghost" size="icon" className="p-1 h-auto w-auto" onClick={() => handleRemove('include', key)}>
+                <XIcon className="h-4 w-4" />
+              </Button>
+            </Badge>
+          ))}
+          {excludeMap.size > 0 && includeMap.size > 0 && <span className="font-bold">DAN</span>}
+          {Array.from(excludeMap.entries()).map(([key, type]) => (
+            <Badge key={key} variant="destructive" className="p-2 text-sm flex items-center gap-2">
+              <Button variant="ghost" size="sm" className="p-1 h-auto" onClick={() => handleToggle(key, type)}>
+                Kecualikan
+              </Button>
+              <span className="font-normal">{type === 'group' ? `Grup: ${key}` : key}</span>
+              <Button variant="ghost" size="icon" className="p-1 h-auto w-auto" onClick={() => handleRemove('exclude', key)}>
+                <XIcon className="h-4 w-4" />
+              </Button>
+            </Badge>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

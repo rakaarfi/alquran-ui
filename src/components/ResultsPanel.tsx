@@ -3,19 +3,26 @@ import type { LearningUnit } from '@/types/api'
 import VerseCard from './VerseCard'
 
 interface ResultsPanelProps {
-  selectedRules: string[]
-  // Nanti kita akan tambahkan selectedGroups, excludeRules, dan mode
+  includeParams: string[]
+  excludeParams: string[]
+  isStrict: boolean
 }
 
-async function fetchFilteredVerses(rules: string[]): Promise<LearningUnit[]> {
-  if (rules.length === 0) {
-    return [] // Don't call API if no rules are selected
+async function fetchFilteredVerses({ includeParams, excludeParams, isStrict }: ResultsPanelProps): Promise<LearningUnit[]> {
+  if (includeParams.length === 0 && excludeParams.length === 0) {
+    return []
   }
   
   const params = new URLSearchParams()
-  params.append('include', rules.join(','))
-
-  // Nanti kita tambahkan exclude dan mode di sini
+  if (includeParams.length > 0) {
+    params.append('include', includeParams.join(','))
+  }
+  if (excludeParams.length > 0) {
+    params.append('exclude', excludeParams.join(','))
+  }
+  if (isStrict) {
+    params.append('mode', 'strict')
+  }
 
   const res = await fetch(`http://localhost:3000/api/v1/filter?${params.toString()}`)
   if (!res.ok) {
@@ -24,15 +31,18 @@ async function fetchFilteredVerses(rules: string[]): Promise<LearningUnit[]> {
   return res.json()
 }
 
-export default function ResultsPanel({ selectedRules }: ResultsPanelProps) {
+export default function ResultsPanel({ includeParams, excludeParams, isStrict }: ResultsPanelProps) {
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: ['filteredVerses', selectedRules], // The query re-runs when selectedRules changes
-    queryFn: () => fetchFilteredVerses(selectedRules),
+    queryKey: ['filteredVerses', { includeParams, excludeParams, isStrict }],
+    queryFn: () => fetchFilteredVerses({ includeParams, excludeParams, isStrict }),
+    placeholderData: (prevData) => prevData,
   })
+
+  const hasActiveFilter = includeParams.length > 0 || excludeParams.length > 0;
 
   return (
     <div>
-      {isLoading && <p>Searching for verses...</p>}
+      {isLoading && <p>Mencari ayat...</p>}
       {isError && <p className="text-red-500">Error: {error.message}</p>}
       
       {data && data.length > 0 && (
@@ -44,11 +54,11 @@ export default function ResultsPanel({ selectedRules }: ResultsPanelProps) {
         </div>
       )}
 
-      {data && data.length === 0 && selectedRules.length > 0 && (
+      {data && data.length === 0 && hasActiveFilter && !isLoading && (
         <p>Tidak ada ayat yang cocok dengan filter yang dipilih.</p>
       )}
 
-      {selectedRules.length === 0 && (
+      {!hasActiveFilter && (
         <p>Pilih satu atau lebih aturan tajwid di panel kiri untuk memulai pencarian.</p>
       )}
     </div>
