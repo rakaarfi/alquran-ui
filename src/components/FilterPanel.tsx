@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import type { RuleGroup } from '@/types/api'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
-import type { FilterMap } from './QueryBuilder'
+import { SegmentedControl, type ControlValue } from '@/components/ui/SegmentedControl'
+import type { FilterMap, FilterItemType } from './QueryBuilder'
 
-// Type definitions that were used before
 interface TajwidRule {
   id: number
   rule_name: string
@@ -24,7 +23,6 @@ async function fetchAllRules(): Promise<TajwidRule[]> {
   return res.json()
 }
 
-
 interface FilterPanelProps {
   includeMap: FilterMap
   excludeMap: FilterMap
@@ -32,7 +30,6 @@ interface FilterPanelProps {
 }
 
 export default function FilterPanel({ includeMap, excludeMap, onMapChange }: FilterPanelProps) {
-  // Data fetching logic
   const { data: groupsData, isLoading: isLoadingGroups, isError: isErrorGroups, error: errorGroups } = useQuery({
     queryKey: ['ruleGroups'],
     queryFn: fetchRuleGroups,
@@ -54,110 +51,95 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
     individualRules = allRulesData.filter(rule => !rulesInGroups.has(rule.rule_name))
   }
 
-  const handleSelectionChange = (key: string, type: 'rule' | 'group', checked: boolean) => {
+  const handleSelectionChange = (key: string, type: FilterItemType, value: ControlValue) => {
     onMapChange(prev => {
       const newInclude = new Map(prev.include);
-      // Always remove from both maps first to handle toggling between include/exclude
-      newInclude.delete(key);
       const newExclude = new Map(prev.exclude);
+
+      // Always remove the key from both maps first for a clean state change
+      newInclude.delete(key);
       newExclude.delete(key);
 
-      if (checked) {
-        newInclude.set(key, type); // Default to adding to 'include'
+      if (value === 'include') {
+        newInclude.set(key, type);
+      } else if (value === 'exclude') {
+        newExclude.set(key, type);
       }
-      
+      // If value is 'none', it's already removed.
+
       return { include: newInclude, exclude: newExclude };
     });
   };
+
+  const getControlValue = (key: string): ControlValue => {
+    if (includeMap.has(key)) return 'include';
+    if (excludeMap.has(key)) return 'exclude';
+    return 'none';
+  }
 
   const isLoading = isLoadingGroups || isLoadingAllRules;
   const isError = isErrorGroups || isErrorAllRules;
   const error = errorGroups || errorAllRules;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-lg font-bold mb-4">Aturan Tajwid</h2>
-        {isLoading && <p>Loading...</p>}
-        {isError && <p className="text-red-500">Error: {error?.message}</p>}
-        
-        <Accordion type="multiple" className="w-full">
-          {groupsData && groupsData.map((group) => {
-            const isGroupSelected = includeMap.has(group.group_name);
-            const someMembersSelected = !isGroupSelected && group.members.some(member => includeMap.has(member));
-            
-            let groupCheckedState: boolean | 'indeterminate' = false;
-            if (isGroupSelected) {
-              groupCheckedState = true;
-            } else if (someMembersSelected) {
-              groupCheckedState = 'indeterminate';
-            }
-
-            return (
-              <AccordionItem value={group.group_name} key={group.id}>
-                <AccordionTrigger>
-                  <div className="flex items-center space-x-2 w-full" onClick={(e) => e.stopPropagation()}>
-                    <Checkbox
-                      id={`group-${group.group_name}`}
-                      checked={groupCheckedState}
-                      onCheckedChange={(checked) => 
-                        handleSelectionChange(group.group_name, 'group', checked === true || checked === 'indeterminate')
-                      }
-                    />
-                    <Label htmlFor={`group-${group.group_name}`} className="font-semibold cursor-pointer">
-                      {group.group_name}
+    <div>
+      <h2 className="text-lg font-bold mb-4">Aturan Tajwid</h2>
+      {isLoading && <p>Loading...</p>}
+      {isError && <p className="text-red-500">Error: {error?.message}</p>}
+      <Accordion type="multiple" className="w-full">
+        {groupsData && groupsData.map((group) => (
+          <AccordionItem value={group.group_name} key={group.id}>
+            <AccordionTrigger>
+              <div className="flex items-center justify-between w-full pr-2">
+                <Label className="font-semibold cursor-pointer">
+                  {group.group_name}
+                </Label>
+                <SegmentedControl
+                  value={getControlValue(group.group_name)}
+                  onValueChange={(value) => handleSelectionChange(group.group_name, 'group', value)}
+                />
+              </div>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="flex flex-col space-y-3 pl-4 pt-2">
+                {group.members.map((ruleName) => (
+                  <div key={ruleName} className="flex items-center justify-between">
+                    <Label htmlFor={ruleName} className="font-normal">
+                      {ruleName}
                     </Label>
+                    <SegmentedControl
+                      value={getControlValue(ruleName)}
+                      onValueChange={(value) => handleSelectionChange(ruleName, 'rule', value)}
+                    />
                   </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="flex flex-col space-y-2 pl-8">
-                    {group.members.map((ruleName) => (
-                      <div key={ruleName} className="flex items-center space-x-2">
-                        <Checkbox 
-                          id={ruleName}
-                          onCheckedChange={(checked) => 
-                            handleSelectionChange(ruleName, 'rule', checked === true || checked === 'indeterminate')
-                          }
-                          checked={includeMap.has(ruleName) || isGroupSelected} // A member is checked if it's individually selected OR its group is selected
-                          disabled={isGroupSelected} // Disable individual selection if the whole group is selected
-                        />
-                        <Label htmlFor={ruleName} className="font-normal cursor-pointer data-[disabled]:text-gray-400" data-disabled={isGroupSelected ? '' : undefined}>
-                          {ruleName}
-                        </Label>
-                      </div>
-                    ))}
+                ))}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+        
+        {/* Individual Rules Section */}
+        {individualRules.length > 0 && (
+          <AccordionItem value="individual-rules">
+            <AccordionTrigger>Lain-lain</AccordionTrigger>
+            <AccordionContent>
+              <div className="flex flex-col space-y-3 pl-4 pt-2">
+                {individualRules.map((rule) => (
+                  <div key={rule.rule_name} className="flex items-center justify-between">
+                    <Label htmlFor={rule.rule_name} className="font-normal">
+                      {rule.rule_name}
+                    </Label>
+                    <SegmentedControl
+                      value={getControlValue(rule.rule_name)}
+                      onValueChange={(value) => handleSelectionChange(rule.rule_name, 'rule', value)}
+                    />
                   </div>
-                </AccordionContent>
-              </AccordionItem>
-            )
-          })}
-          
-          {/* Individual Rules Section */}
-          {individualRules.length > 0 && (
-            <AccordionItem value="individual-rules">
-              <AccordionTrigger>Lain-lain</AccordionTrigger>
-              <AccordionContent>
-                <div className="flex flex-col space-y-2 pl-4">
-                  {individualRules.map((rule) => (
-                    <div key={rule.rule_name} className="flex items-center space-x-2">
-                      <Checkbox 
-                        id={rule.rule_name}
-                        onCheckedChange={(checked) => 
-                          handleSelectionChange(rule.rule_name, 'rule', checked === true || checked === 'indeterminate')
-                        }
-                        checked={includeMap.has(rule.rule_name)}
-                      />
-                      <Label htmlFor={rule.rule_name} className="font-normal cursor-pointer">
-                        {rule.rule_name}
-                      </Label>
-                    </div>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          )}
-        </Accordion>
-      </div>
+                ))}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        )}
+      </Accordion>
     </div>
   )
 }
