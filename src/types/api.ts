@@ -10,8 +10,20 @@ export interface LearningUnit {
   verse_id: number
   text_snippet: string
   rules: string[]
-  // --- NEW PROPERTIES ---
   surah_number: number
   verse_number: number
   surah_name: string
+}
+
+// --- NEW TYPES FOR PAGINATION ---
+export interface PaginationMeta {
+  total_items: number
+  total_pages: number
+  current_page: number
+  per_page: number
+}
+
+export interface PaginatedApiResponse {
+  data: LearningUnit[]
+  meta: PaginationMeta
 }

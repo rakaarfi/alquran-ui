@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import FilterPanel from '@/components/FilterPanel'
 import ResultsPanel from '@/components/ResultsPanel'
 import QueryBuilder, { type FilterMap } from '@/components/QueryBuilder'
@@ -8,26 +8,38 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
+// Mungkin tidak perlu di sini, tapi di ResultsPanel
+// import { Pagination } from '@/components/ui/pagination';
 
 export const Route = createFileRoute('/')({
   component: Index,
 })
 
 function Index() {
+  // ... (state filters, isStrict, debouncing tetap sama) ...
   const [filters, setFilters] = useState<{ include: FilterMap; exclude: FilterMap }>({
     include: new Map(),
     exclude: new Map(),
-  })
-  const [isStrict, setIsStrict] = useState(false)
-  
-  const debouncedFilters = useDebounce(filters, 500)
-  
+  });
+  const [isStrict, setIsStrict] = useState(false);
+  const debouncedFilters = useDebounce(filters, 500);
+
+  // --- NEW: State for current page ---
+  const [currentPage, setCurrentPage] = useState(1);
+
   const { includeParams, excludeParams } = useMemo(() => {
+    // ... (logika useMemo tetap sama) ...
     return {
       includeParams: Array.from(debouncedFilters.include.keys()),
       excludeParams: Array.from(debouncedFilters.exclude.keys()),
     }
-  }, [debouncedFilters])
+  }, [debouncedFilters]);
+  
+  // --- NEW: Reset page to 1 when filters change ---
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [includeParams, excludeParams, isStrict]);
+
 
   // --- NEW: Responsive Logic ---
   const isDesktop = useMediaQuery("(min-width: 768px)") // md breakpoint
@@ -67,6 +79,8 @@ function Index() {
               includeParams={includeParams}
               excludeParams={excludeParams}
               isStrict={isStrict}
+              currentPage={currentPage}      // <-- Pass new state
+              onPageChange={setCurrentPage} // <-- Pass setter function
             />
           </main>
         </div>
@@ -88,6 +102,8 @@ function Index() {
           includeParams={includeParams}
           excludeParams={excludeParams}
           isStrict={isStrict}
+          currentPage={currentPage}      // <-- Pass new state
+          onPageChange={setCurrentPage} // <-- Pass setter function
         />
       </main>
     </div>
