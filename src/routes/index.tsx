@@ -48,7 +48,7 @@ function Index() {
     // --- DESKTOP LAYOUT ---
     return (
       <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
-        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col">
+        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0"> {/* <-- TAMBAHKAN 'shrink-0' DI SINI */}
           <div className="p-4 border-b">
             <div className="flex items-center justify-between">
               <Label htmlFor="strict-mode-desktop">Mode Strict (Kecocokan Tepat)</Label>
@@ -74,7 +74,7 @@ function Index() {
             excludeMap={filters.exclude}
             onMapChange={setFilters}
           />
-          <main className="flex-grow overflow-y-auto bg-gray-100 p-4">
+          <main className="flex-grow overflow-y-auto bg-gray-100 p-4 scrollbar-gutter-stable"> {/* <-- TAMBAHKAN KELAS DI SINI */}
             <ResultsPanel 
               includeParams={includeParams}
               excludeParams={excludeParams}
@@ -97,7 +97,7 @@ function Index() {
         isStrict={isStrict}
         setIsStrict={setIsStrict}
       />
-      <main className="bg-gray-100 p-4">
+      <main className="bg-gray-100 p-4 scrollbar-gutter-stable"> {/* <-- TAMBAHKAN KELAS DI SINI JUGA */}
         <ResultsPanel 
           includeParams={includeParams}
           excludeParams={excludeParams}
