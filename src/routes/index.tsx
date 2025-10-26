@@ -3,10 +3,11 @@ import { useState, useMemo } from 'react'
 import FilterPanel from '@/components/FilterPanel'
 import ResultsPanel from '@/components/ResultsPanel'
 import QueryBuilder, { type FilterMap } from '@/components/QueryBuilder'
+import MobileFilterSheet from '@/components/MobileFilterSheet'
 import { useDebounce } from '@/hooks/useDebounce'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
-
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -21,14 +22,6 @@ function Index() {
   
   const debouncedFilters = useDebounce(filters, 500)
   
-  // --- NEW: Detect if we are in the debounce waiting period ---
-  const isDebouncing = useMemo(() => {
-    return (
-      JSON.stringify(Array.from(filters.include.keys())) !== JSON.stringify(Array.from(debouncedFilters.include.keys())) ||
-      JSON.stringify(Array.from(filters.exclude.keys())) !== JSON.stringify(Array.from(debouncedFilters.exclude.keys()))
-    );
-  }, [filters, debouncedFilters]);
-
   const { includeParams, excludeParams } = useMemo(() => {
     return {
       includeParams: Array.from(debouncedFilters.include.keys()),
@@ -36,43 +29,67 @@ function Index() {
     }
   }, [debouncedFilters])
 
-  return (
-    <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
-      <aside className="w-1/3 border-r bg-gray-50 overflow-y-auto flex flex-col">
-        <div className="p-4 border-b">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="strict-mode">Mode Strict (Kecocokan Tepat)</Label>
-            <Switch
-              id="strict-mode"
-              checked={isStrict}
-              onCheckedChange={setIsStrict}
+  // --- NEW: Responsive Logic ---
+  const isDesktop = useMediaQuery("(min-width: 768px)") // md breakpoint
+
+  if (isDesktop) {
+    // --- DESKTOP LAYOUT ---
+    return (
+      <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
+        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col">
+          <div className="p-4 border-b">
+            <div className="flex items-center justify-between">
+              <Label htmlFor="strict-mode-desktop">Mode Strict (Kecocokan Tepat)</Label>
+              <Switch
+                id="strict-mode-desktop"
+                checked={isStrict}
+                onCheckedChange={setIsStrict}
+              />
+            </div>
+          </div>
+          <div className="flex-grow overflow-y-auto p-4">
+            <FilterPanel 
+              includeMap={filters.include}
+              excludeMap={filters.exclude}
+              onMapChange={setFilters}
             />
           </div>
-        </div>
-        <div className="flex-grow overflow-y-auto p-4">
-          <FilterPanel 
+        </aside>
+
+        <div className="flex-grow flex flex-col">
+          <QueryBuilder 
             includeMap={filters.include}
             excludeMap={filters.exclude}
             onMapChange={setFilters}
           />
+          <main className="flex-grow overflow-y-auto bg-gray-100 p-4">
+            <ResultsPanel 
+              includeParams={includeParams}
+              excludeParams={excludeParams}
+              isStrict={isStrict}
+            />
+          </main>
         </div>
-      </aside>
-
-      <div className="w-2/3 flex flex-col">
-        <QueryBuilder 
-          includeMap={filters.include}
-          excludeMap={filters.exclude}
-          onMapChange={setFilters}
-        />
-        <main className="flex-grow overflow-y-auto bg-gray-100 p-4">
-          <ResultsPanel 
-            includeParams={includeParams}
-            excludeParams={excludeParams}
-            isStrict={isStrict}
-            isDebouncing={isDebouncing} // <-- PASS THE NEW PROP
-          />
-        </main>
       </div>
+    )
+  }
+
+  // --- MOBILE LAYOUT ---
+  return (
+    <div>
+      <MobileFilterSheet 
+        filters={filters}
+        setFilters={setFilters}
+        isStrict={isStrict}
+        setIsStrict={setIsStrict}
+      />
+      <main className="bg-gray-100 p-4">
+        <ResultsPanel 
+          includeParams={includeParams}
+          excludeParams={excludeParams}
+          isStrict={isStrict}
+        />
+      </main>
     </div>
   )
 }
