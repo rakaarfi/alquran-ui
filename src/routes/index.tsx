@@ -21,6 +21,14 @@ function Index() {
   
   const debouncedFilters = useDebounce(filters, 500)
   
+  // --- NEW: Detect if we are in the debounce waiting period ---
+  const isDebouncing = useMemo(() => {
+    return (
+      JSON.stringify(Array.from(filters.include.keys())) !== JSON.stringify(Array.from(debouncedFilters.include.keys())) ||
+      JSON.stringify(Array.from(filters.exclude.keys())) !== JSON.stringify(Array.from(debouncedFilters.exclude.keys()))
+    );
+  }, [filters, debouncedFilters]);
+
   const { includeParams, excludeParams } = useMemo(() => {
     return {
       includeParams: Array.from(debouncedFilters.include.keys()),
@@ -61,6 +69,7 @@ function Index() {
             includeParams={includeParams}
             excludeParams={excludeParams}
             isStrict={isStrict}
+            isDebouncing={isDebouncing} // <-- PASS THE NEW PROP
           />
         </main>
       </div>

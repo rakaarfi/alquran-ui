@@ -1,14 +1,22 @@
 import { useQuery } from '@tanstack/react-query'
 import type { LearningUnit } from '@/types/api'
 import VerseCard from './VerseCard'
+import { cn } from '@/lib/utils' // <-- IMPORT cn UTILITY
 
 interface ResultsPanelProps {
   includeParams: string[]
   excludeParams: string[]
   isStrict: boolean
+  isDebouncing: boolean // <-- RECEIVE THE NEW PROP
 }
 
-async function fetchFilteredVerses({ includeParams, excludeParams, isStrict }: ResultsPanelProps): Promise<LearningUnit[]> {
+interface FetchFilteredVersesParams {
+  includeParams: string[]
+  excludeParams: string[]
+  isStrict: boolean
+}
+
+async function fetchFilteredVerses({ includeParams, excludeParams, isStrict }: FetchFilteredVersesParams): Promise<LearningUnit[]> {
   if (includeParams.length === 0 && excludeParams.length === 0) {
     return []
   }
@@ -31,7 +39,7 @@ async function fetchFilteredVerses({ includeParams, excludeParams, isStrict }: R
   return res.json()
 }
 
-export default function ResultsPanel({ includeParams, excludeParams, isStrict }: ResultsPanelProps) {
+export default function ResultsPanel({ includeParams, excludeParams, isStrict, isDebouncing }: ResultsPanelProps) {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['filteredVerses', { includeParams, excludeParams, isStrict }],
     queryFn: () => fetchFilteredVerses({ includeParams, excludeParams, isStrict }),
@@ -40,12 +48,19 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict }:
 
   const hasActiveFilter = includeParams.length > 0 || excludeParams.length > 0;
 
+  // --- NEW: Combine loading states ---
+  const showLoading = isLoading || isDebouncing;
+
   return (
-    <div>
-      {isLoading && <p>Mencari ayat...</p>}
+    <div className={cn(
+      "relative", // Needed for spinner overlay if we add one later
+      isDebouncing && "opacity-50 transition-opacity duration-300"
+    )}>
       {isError && <p className="text-red-500">Error: {error.message}</p>}
       
-      {data && data.length > 0 && (
+      {showLoading && !isError && <p>Memperbarui hasil...</p>}
+
+      {!showLoading && !isError && data && data.length > 0 && (
         <div>
           <h3 className="text-lg font-bold mb-4">Ditemukan {data.length} ayat:</h3>
           {data.map(unit => (
@@ -53,12 +68,12 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict }:
           ))}
         </div>
       )}
-
-      {data && data.length === 0 && hasActiveFilter && !isLoading && (
+      
+      {!showLoading && !isError && data && data.length === 0 && hasActiveFilter && (
         <p>Tidak ada ayat yang cocok dengan filter yang dipilih.</p>
       )}
 
-      {!hasActiveFilter && (
+      {!hasActiveFilter && !isError && (
         <p>Pilih satu atau lebih aturan tajwid di panel kiri untuk memulai pencarian.</p>
       )}
     </div>
