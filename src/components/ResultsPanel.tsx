@@ -68,7 +68,11 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
         <div>
           <h3 className="text-lg font-bold mb-4">Ditemukan {data.meta.total_items} ayat:</h3>
           {data.data.map(unit => (
-            <VerseCard key={unit.id} unit={unit} />
+            <VerseCard 
+              key={unit.id} 
+              unit={unit} 
+              activeFilters={includeParams} // <-- TERUSKAN PROP BARU INI
+            />
           ))}
           
           {/* --- NEW: Pagination Component --- */}

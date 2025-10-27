@@ -2,6 +2,7 @@ import { Dispatch, SetStateAction } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { XIcon } from 'lucide-react'
+import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
 
 export type FilterItemType = 'rule' | 'group'
 export type FilterMap = Map<string, FilterItemType>
@@ -51,7 +52,7 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
               <Button variant="ghost" size="sm" className="p-1 h-auto" onClick={() => handleToggle(key, type)}>
                 Sertakan
               </Button>
-              <span className="font-normal">{type === 'group' ? `Grup: ${key}` : key}</span>
+              <span className="font-normal">{type === 'group' ? `Grup: ${humanizeRuleName(key)}` : humanizeRuleName(key)}</span>
               <Button variant="ghost" size="icon" className="p-1 h-auto w-auto" onClick={() => handleRemove('include', key)}>
                 <XIcon className="h-4 w-4" />
               </Button>
@@ -63,7 +64,7 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
               <Button variant="ghost" size="sm" className="p-1 h-auto" onClick={() => handleToggle(key, type)}>
                 Kecualikan
               </Button>
-              <span className="font-normal">{type === 'group' ? `Grup: ${key}` : key}</span>
+              <span className="font-normal">{type === 'group' ? `Grup: ${humanizeRuleName(key)}` : humanizeRuleName(key)}</span>
               <Button variant="ghost" size="icon" className="p-1 h-auto w-auto" onClick={() => handleRemove('exclude', key)}>
                 <XIcon className="h-4 w-4" />
               </Button>

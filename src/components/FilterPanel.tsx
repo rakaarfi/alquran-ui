@@ -3,6 +3,7 @@ import type { RuleGroup } from '@/types/api'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Label } from '@/components/ui/label'
 import { SegmentedControl, type ControlValue } from '@/components/ui/SegmentedControl'
+import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
 import type { FilterMap, FilterItemType } from './QueryBuilder'
 
 interface TajwidRule {
@@ -92,7 +93,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
             <AccordionTrigger>
               <div className="flex items-center justify-between w-full pr-2">
                 <Label className="font-semibold cursor-pointer">
-                  {group.group_name}
+                  {humanizeRuleName(group.group_name)}
                 </Label>
                 <SegmentedControl
                   value={getControlValue(group.group_name)}
@@ -105,7 +106,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
                 {group.members.map((ruleName) => (
                   <div key={ruleName} className="flex items-center justify-between">
                     <Label htmlFor={ruleName} className="font-normal">
-                      {ruleName}
+                      {humanizeRuleName(ruleName)}
                     </Label>
                     <SegmentedControl
                       value={getControlValue(ruleName)}
@@ -127,7 +128,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
                 {individualRules.map((rule) => (
                   <div key={rule.rule_name} className="flex items-center justify-between">
                     <Label htmlFor={rule.rule_name} className="font-normal">
-                      {rule.rule_name}
+                      {humanizeRuleName(rule.rule_name)}
                     </Label>
                     <SegmentedControl
                       value={getControlValue(rule.rule_name)}

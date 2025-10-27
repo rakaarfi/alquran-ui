@@ -1,11 +1,16 @@
 import type { LearningUnit } from '@/types/api'
 import { Badge } from './ui/badge'
+import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
 
 interface VerseCardProps {
   unit: LearningUnit
+  activeFilters: string[] // <-- TERIMA PROP BARU INI
 }
 
-export default function VerseCard({ unit }: VerseCardProps) {
+export default function VerseCard({ unit, activeFilters }: VerseCardProps) {
+  // Buat Set untuk pencarian yang lebih cepat
+  const activeFilterSet = new Set(activeFilters)
+
   return (
     <div className="border rounded-lg p-4 mb-4 bg-white shadow-sm">
       {/* --- NEW: Verse reference header --- */}
@@ -23,11 +28,20 @@ export default function VerseCard({ unit }: VerseCardProps) {
         {unit.text_snippet}
       </p>
       <div className="flex flex-wrap gap-2">
-        {unit.rules.map((rule) => (
-          <Badge key={rule} variant="secondary">
-            {rule.replace(/_/g, ' ')}
-          </Badge>
-        ))}
+        {unit.rules.map((rule) => {
+          // --- LOGIKA BARU UNTUK HIGHLIGHTING ---
+          const isActive = activeFilterSet.has(rule) || 
+                           unit.rules.some(r => activeFilterSet.has(r.split('_')[0])) // Highlight jika grupnya aktif (misal, "idghaam")
+
+          return (
+            <Badge 
+              key={rule} 
+              variant={isActive ? "default" : "secondary"} // <-- GANTI VARIANT SECARA KONDISIONAL
+            >
+              {humanizeRuleName(rule)} {/* <-- GUNAKAN FUNGSI HUMANIZER */}
+            </Badge>
+          )
+        })}
       </div>
     </div>
   )
