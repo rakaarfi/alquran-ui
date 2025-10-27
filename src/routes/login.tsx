@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, useSearch, Link } from '@tanstack/react-r
 import { useEffect, useState } from 'react'
 import { UiNode, UiNodeInputAttributes, LoginFlow } from '@ory/kratos-client'
 import kratos from '@/lib/kratos'
-import { useAuth } from '@/context/AuthContext' // <-- IMPORT HOOK AUTH
+import { useAuth } from '@/context/AuthContext'
 
 export const Route = createFileRoute('/login')({
   component: Login,
@@ -12,7 +12,7 @@ function Login() {
   const navigate = useNavigate()
   const [flow, setFlow] = useState<LoginFlow | null>(null)
   const search = useSearch({ from: '/login' }) as { message?: string }
-  const { refetchSession } = useAuth() // <-- DAPATKAN FUNGSI REFETCH
+  const { refetchSession } = useAuth()
 
   useEffect(() => {
     kratos
@@ -42,11 +42,8 @@ function Login() {
         flow: flow.id,
         updateLoginFlowBody: body as any,
       })
-      .then(async () => { // <-- JADIKAN ASYNC
-        // --- PERBAIKAN KUNCI ---
-        // 1. Panggil refetchSession untuk memperbarui context secara global
+      .then(async () => {
         await refetchSession() 
-        // 2. Setelah context diperbarui, baru navigasi ke dashboard
         navigate({ to: '/dashboard' })
       })
       .catch((err) => {
@@ -62,6 +59,9 @@ function Login() {
     )
   }
 
+  // Ekstrak pesan error global
+  const globalMessages = flow.ui.messages?.map(msg => msg.text) || [];
+
   return (
     <div className="flex justify-center items-center mt-20">
       <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
@@ -75,11 +75,12 @@ function Login() {
                   {search.message}
               </p>
           )}
-          {flow.ui.messages?.map((msg) => (
-            <p key={msg.id} className="text-sm text-red-500 bg-red-50 p-3 rounded-md">
-              {msg.text}
-            </p>
-          ))}
+          {/* Tampilkan pesan error global di atas */}
+          {globalMessages.length > 0 && (
+            <div className="text-sm text-red-500 bg-red-50 p-3 rounded-md space-y-1">
+              {globalMessages.map((msg, index) => <p key={index}>{msg}</p>)}
+            </div>
+          )}
           <input
             type="hidden"
             name="csrf_token"

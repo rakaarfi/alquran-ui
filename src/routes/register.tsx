@@ -2,16 +2,24 @@ import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { UiNode, UiNodeInputAttributes, RegistrationFlow } from '@ory/kratos-client'
 import kratos from '@/lib/kratos'
-import { useAuth } from '@/context/AuthContext' // <-- IMPORT HOOK AUTH
+import { useAuth } from '@/context/AuthContext'
 
 export const Route = createFileRoute('/register')({
   component: Register,
 })
 
+// Helper untuk mengekstrak pesan error untuk field tertentu
+const getFieldMessages = (nodes: UiNode[], fieldName: string): string[] => {
+  return nodes
+    .filter(node => (node.attributes as UiNodeInputAttributes).name === fieldName && node.messages)
+    .flatMap(node => node.messages)
+    .map(msg => msg.text);
+}
+
 function Register() {
   const navigate = useNavigate()
   const [flow, setFlow] = useState<RegistrationFlow | null>(null)
-  const { refetchSession } = useAuth() // <-- DAPATKAN FUNGSI REFETCH
+  const { refetchSession } = useAuth()
 
   useEffect(() => {
     kratos
@@ -35,11 +43,8 @@ function Register() {
         flow: flow.id,
         updateRegistrationFlowBody: body as any, 
       })
-      .then(async () => { // <-- JADIKAN ASYNC
-        // --- PERBAIKAN KUNCI ---
-        // 1. Panggil refetchSession untuk memperbarui context secara global
+      .then(async () => {
         await refetchSession()
-        // 2. Setelah context diperbarui, baru navigasi ke dashboard
         await navigate({ to: '/dashboard' })
       })
       .catch((err) => {
@@ -54,6 +59,10 @@ function Register() {
       (node: UiNode) => (node.attributes as UiNodeInputAttributes).name === name,
     )
   }
+  
+  // Ekstrak pesan error global dan per-field
+  const globalMessages = flow.ui.messages?.map(msg => msg.text) || [];
+  const passwordMessages = getFieldMessages(flow.ui.nodes, 'password');
 
   return (
     <div className="flex justify-center items-center mt-20">
@@ -63,11 +72,12 @@ function Register() {
           <p className="text-gray-600">Enter your details below to register.</p>
         </div>
         <form id="registration-form" onSubmit={handleSubmit} className="space-y-4">
-          {flow.ui.messages?.map((msg) => (
-            <p key={msg.id} className="text-sm text-red-500 bg-red-50 p-3 rounded-md">
-              {msg.text}
-            </p>
-          ))}
+          {/* Tampilkan pesan error global di atas */}
+          {globalMessages.length > 0 && (
+            <div className="text-sm text-red-500 bg-red-50 p-3 rounded-md space-y-1">
+              {globalMessages.map((msg, index) => <p key={index}>{msg}</p>)}
+            </div>
+          )}
           <input
             type="hidden"
             name="csrf_token"
@@ -97,6 +107,12 @@ function Register() {
               required
               className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
             />
+            {/* Tampilkan pesan error spesifik untuk password */}
+            {passwordMessages.length > 0 && (
+              <div className="text-xs text-red-600 pt-1">
+                {passwordMessages.map((msg, index) => <p key={index}>{msg}</p>)}
+              </div>
+            )}
           </div>
           <div className="flex flex-col gap-4">
             <button type="submit" form="registration-form" className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
