@@ -8,14 +8,11 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Toaster } from '@/components/ui/toaster'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-
-import Header from '../components/Header'
-import FilterPanel from '../components/FilterPanel' // TAMBAHKAN IMPORT INI
+import Header from '@/components/Header' // Perbaikan path
+import { AuthProvider } from '@/context/AuthContext' // <-- IMPORT BARU
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
-
 import appCss from '../styles.css?url'
-
 import type { QueryClient } from '@tanstack/react-query'
 
 interface MyRouterContext {
@@ -43,14 +40,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
     ],
   }),
-
   shellComponent: RootDocument,
-  
-  // Tambahkan errorComponent untuk mengatasi notFoundError
-  errorComponent: ({ error }) => (
+  notFoundComponent: () => (
     <div className="p-4 text-center">
-      <h1 className="text-xl font-bold">Error</h1>
-      <p>{error.message}</p>
+      <h1 className="text-xl font-bold">404 - Not Found</h1>
+      <p>Halaman tidak ditemukan.</p>
       <button 
         onClick={() => window.location.assign('/')} 
         className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
@@ -68,21 +62,19 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <Header />
-        {/* Outlet sekarang akan merender seluruh konten halaman, termasuk layoutnya */}
-        <main className="pt-16">
-          <Outlet />
-        </main>
-        <Toaster />
+        {/* AuthProvider membungkus semua yang butuh info login */}
+        <AuthProvider>
+          <Header />
+          <main className="pt-16">
+            <Outlet />
+          </main>
+          <Toaster />
+        </AuthProvider>
+
         <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
+          config={{ position: 'bottom-right' }}
           plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
+            { name: 'Tanstack Router', render: <TanStackRouterDevtoolsPanel /> },
             TanStackQueryDevtools,
           ]}
         />
