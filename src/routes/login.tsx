@@ -22,7 +22,7 @@ function Login() {
         if (err.response?.status === 400 && err.response?.data?.error?.reason?.includes('already logged in')) {
           navigate({ to: '/dashboard', replace: true })
         } else {
-          console.error(err)
+          console.error('Login flow error:', err?.response?.data || err.message || err)
         }
       })
   }, [navigate])

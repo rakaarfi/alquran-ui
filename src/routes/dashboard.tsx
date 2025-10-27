@@ -9,13 +9,14 @@ export const Route = createFileRoute('/dashboard')({
     try {
       // Coba dapatkan sesi. Jika berhasil, lanjutkan.
       await kratos.toSession();
-    } catch {
+    } catch (error) {
       // Jika gagal (melempar error), berarti tidak ada sesi.
       // Lempar 'redirect' untuk mengarahkan pengguna ke halaman login.
+      console.warn('Dashboard access denied:', error?.response?.data || error.message || error);
       throw redirect({ to: '/login' });
     }
   },
-  component: Dashboard, // Pastikan komponen benar-benar terhubung di sini
+  component: Dashboard, // Pastikan komponen benar-benak terhubung di sini
 })
 
 // Ini adalah komponen React yang akan di-render JIKA beforeLoad berhasil

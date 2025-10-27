@@ -25,7 +25,9 @@ function Register() {
     kratos
       .createBrowserRegistrationFlow()
       .then(({ data }) => setFlow(data))
-      .catch((err) => console.error(err))
+      .catch((err) => {
+        console.error('Registration flow error:', err?.response?.data || err.message || err)
+      })
   }, [])
 
   if (!flow) {

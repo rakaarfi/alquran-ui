@@ -22,7 +22,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then(({ data }) => {
         setSession(data);
       })
-      .catch(() => {
+      .catch((error) => {
+        // Handle specific network/axios errors gracefully
+        console.warn('Session fetch failed:', error?.response?.data || error.message || error);
         setSession(null);
       })
       .finally(() => setLoading(false));
@@ -39,7 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Lakukan redirect di level browser untuk memastikan semua state di-reset
       window.location.href = data.logout_url;
     } catch (error) {
-      console.error('Logout failed', error);
+      console.error('Logout failed:', error?.response?.data || error.message || error);
+      // Even if logout flow fails, clear local session and redirect to home
+      setSession(null);
+      window.location.href = '/';
+    } finally {
       setLoading(false);
     }
   };
