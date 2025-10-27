@@ -13,6 +13,11 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardCurriculumsRouteImport } from './routes/dashboard/curriculums'
+import { Route as DashboardCurriculumsIndexRouteImport } from './routes/dashboard/curriculums/index'
+import { Route as DashboardCurriculumsNewRouteImport } from './routes/dashboard/curriculums/new'
+import { Route as DashboardCurriculumsCurriculumIdRouteImport } from './routes/dashboard/curriculums/$curriculumId'
 
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
@@ -34,37 +39,103 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCurriculumsRoute = DashboardCurriculumsRouteImport.update({
+  id: '/curriculums',
+  path: '/curriculums',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCurriculumsIndexRoute =
+  DashboardCurriculumsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardCurriculumsRoute,
+  } as any)
+const DashboardCurriculumsNewRoute = DashboardCurriculumsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => DashboardCurriculumsRoute,
+} as any)
+const DashboardCurriculumsCurriculumIdRoute =
+  DashboardCurriculumsCurriculumIdRouteImport.update({
+    id: '/$curriculumId',
+    path: '/$curriculumId',
+    getParentRoute: () => DashboardCurriculumsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRoute
+  '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRoute
+  '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/dashboard/curriculums': typeof DashboardCurriculumsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRoute
+  '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/register'
+    | '/dashboard/curriculums'
+    | '/dashboard/'
+    | '/dashboard/curriculums/$curriculumId'
+    | '/dashboard/curriculums/new'
+    | '/dashboard/curriculums/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/login' | '/register'
-  id: '__root__' | '/' | '/dashboard' | '/login' | '/register'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/dashboard'
+    | '/dashboard/curriculums/$curriculumId'
+    | '/dashboard/curriculums/new'
+    | '/dashboard/curriculums'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/register'
+    | '/dashboard/curriculums'
+    | '/dashboard/'
+    | '/dashboard/curriculums/$curriculumId'
+    | '/dashboard/curriculums/new'
+    | '/dashboard/curriculums/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DashboardRoute: typeof DashboardRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
 }
@@ -99,12 +170,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/curriculums': {
+      id: '/dashboard/curriculums'
+      path: '/curriculums'
+      fullPath: '/dashboard/curriculums'
+      preLoaderRoute: typeof DashboardCurriculumsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/curriculums/': {
+      id: '/dashboard/curriculums/'
+      path: '/'
+      fullPath: '/dashboard/curriculums/'
+      preLoaderRoute: typeof DashboardCurriculumsIndexRouteImport
+      parentRoute: typeof DashboardCurriculumsRoute
+    }
+    '/dashboard/curriculums/new': {
+      id: '/dashboard/curriculums/new'
+      path: '/new'
+      fullPath: '/dashboard/curriculums/new'
+      preLoaderRoute: typeof DashboardCurriculumsNewRouteImport
+      parentRoute: typeof DashboardCurriculumsRoute
+    }
+    '/dashboard/curriculums/$curriculumId': {
+      id: '/dashboard/curriculums/$curriculumId'
+      path: '/$curriculumId'
+      fullPath: '/dashboard/curriculums/$curriculumId'
+      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdRouteImport
+      parentRoute: typeof DashboardCurriculumsRoute
+    }
   }
 }
 
+interface DashboardCurriculumsRouteChildren {
+  DashboardCurriculumsCurriculumIdRoute: typeof DashboardCurriculumsCurriculumIdRoute
+  DashboardCurriculumsNewRoute: typeof DashboardCurriculumsNewRoute
+  DashboardCurriculumsIndexRoute: typeof DashboardCurriculumsIndexRoute
+}
+
+const DashboardCurriculumsRouteChildren: DashboardCurriculumsRouteChildren = {
+  DashboardCurriculumsCurriculumIdRoute: DashboardCurriculumsCurriculumIdRoute,
+  DashboardCurriculumsNewRoute: DashboardCurriculumsNewRoute,
+  DashboardCurriculumsIndexRoute: DashboardCurriculumsIndexRoute,
+}
+
+const DashboardCurriculumsRouteWithChildren =
+  DashboardCurriculumsRoute._addFileChildren(DashboardCurriculumsRouteChildren)
+
+interface DashboardRouteChildren {
+  DashboardCurriculumsRoute: typeof DashboardCurriculumsRouteWithChildren
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardCurriculumsRoute: DashboardCurriculumsRouteWithChildren,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DashboardRoute: DashboardRoute,
+  DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
 }

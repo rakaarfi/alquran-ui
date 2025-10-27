@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Session } from '@ory/kratos-client';
-import kratos from '@/lib/kratos';
+import { Session } from '@/types/kratos';
+import { toSession, createLogoutFlow } from '@/api/kratos';
 
 interface AuthContextType {
   session: Session | null;
@@ -17,16 +17,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchSession = () => {
     setLoading(true);
-    kratos
-      .toSession()
-      .then(({ data }) => {
-        setSession(data);
-      })
-      .catch((error) => {
-        // Handle specific network/axios errors gracefully
-        console.warn('Session fetch failed:', error?.response?.data || error.message || error);
-        setSession(null);
-      })
+    toSession()
+      .then(data => setSession(data))
+      .catch(() => setSession(null))
       .finally(() => setLoading(false));
   };
 
@@ -37,15 +30,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     setLoading(true);
     try {
-      const { data } = await kratos.createBrowserLogoutFlow();
-      // Lakukan redirect di level browser untuk memastikan semua state di-reset
-      window.location.href = data.logout_url;
+      const { logout_url } = await createLogoutFlow();
+      window.location.href = logout_url;
     } catch (error) {
-      console.error('Logout failed:', error?.response?.data || error.message || error);
-      // Even if logout flow fails, clear local session and redirect to home
-      setSession(null);
-      window.location.href = '/';
-    } finally {
+      console.error('Logout failed', error);
       setLoading(false);
     }
   };
