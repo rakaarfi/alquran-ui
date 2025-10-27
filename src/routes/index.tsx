@@ -22,10 +22,23 @@ function Index() {
     exclude: new Map(),
   });
   const [isStrict, setIsStrict] = useState(false);
+  
+  // Track debouncing state
+  const [isDebouncing, setIsDebouncing] = useState(false);
   const debouncedFilters = useDebounce(filters, 500);
 
   // --- NEW: State for current page ---
   const [currentPage, setCurrentPage] = useState(1);
+
+  // Update debouncing state when filters change
+  useEffect(() => {
+    setIsDebouncing(true);
+    const timer = setTimeout(() => {
+      setIsDebouncing(false);
+    }, 500); // Match the debounce delay
+
+    return () => clearTimeout(timer);
+  }, [filters]);
 
   const { includeParams, excludeParams } = useMemo(() => {
     // ... (logika useMemo tetap sama) ...
@@ -79,6 +92,7 @@ function Index() {
               includeParams={includeParams}
               excludeParams={excludeParams}
               isStrict={isStrict}
+              isDebouncing={isDebouncing}
               currentPage={currentPage}      // <-- Pass new state
               onPageChange={setCurrentPage} // <-- Pass setter function
             />
@@ -102,6 +116,7 @@ function Index() {
           includeParams={includeParams}
           excludeParams={excludeParams}
           isStrict={isStrict}
+          isDebouncing={isDebouncing}
           currentPage={currentPage}      // <-- Pass new state
           onPageChange={setCurrentPage} // <-- Pass setter function
         />
