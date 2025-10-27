@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import type { PaginatedApiResponse } from '@/types/api'
 import VerseCard from './VerseCard'
+import VerseCardSkeleton from './VerseCardSkeleton'
+import EmptyState from './EmptyState'
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from '@/lib/utils'
 import {
   Pagination,
@@ -16,14 +19,14 @@ interface ResultsPanelProps {
   includeParams: string[]
   excludeParams: string[]
   isStrict: boolean
-  isDebouncing?: boolean // Optional, jika masih digunakan
+  isDebouncing: boolean // Prop ini sekarang menjadi kunci utama
   currentPage: number
   onPageChange: (page: number) => void
 }
 
-async function fetchFilteredVerses({ includeParams, excludeParams, isStrict, currentPage }: Omit<ResultsPanelProps, 'onPageChange'>): Promise<PaginatedApiResponse> {
+async function fetchFilteredVerses({ includeParams, excludeParams, isStrict, currentPage }: Omit<ResultsPanelProps, 'onPageChange' | 'isDebouncing'>): Promise<PaginatedApiResponse> {
   if (includeParams.length === 0 && excludeParams.length === 0) {
-    return { data: [], meta: { total_items: 0, total_pages: 0, current_page: 1, per_page: 20 } }
+    return { data: [], meta: { total_items: 0, total_pages: 0, current_page: 1, per_page: 10 } }
   }
   
   const params = new URLSearchParams()
@@ -31,7 +34,7 @@ async function fetchFilteredVerses({ includeParams, excludeParams, isStrict, cur
   if (excludeParams.length > 0) params.append('exclude', excludeParams.join(','))
   if (isStrict) params.append('mode', 'strict')
   params.append('page', currentPage.toString())
-  params.append('limit', '10') // Let's set a fixed limit of 10 per page
+  params.append('limit', '10')
 
   const res = await fetch(`http://localhost:3000/api/v1/filter?${params.toString()}`)
   if (!res.ok) {
@@ -41,14 +44,13 @@ async function fetchFilteredVerses({ includeParams, excludeParams, isStrict, cur
 }
 
 export default function ResultsPanel({ includeParams, excludeParams, isStrict, isDebouncing, currentPage, onPageChange }: ResultsPanelProps) {
-  const { data, isLoading, isError, error } = useQuery({
+  const { data, isError, error, isFetching } = useQuery({
     queryKey: ['filteredVerses', { includeParams, excludeParams, isStrict, currentPage }],
     queryFn: () => fetchFilteredVerses({ includeParams, excludeParams, isStrict, currentPage }),
     placeholderData: (prevData) => prevData,
   })
 
   const hasActiveFilter = includeParams.length > 0 || excludeParams.length > 0;
-  const showLoading = isLoading || isDebouncing;
 
   const handlePageChange = (newPage: number) => {
     if (newPage > 0 && newPage <= (data?.meta.total_pages ?? 0)) {
@@ -56,83 +58,102 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
     }
   }
 
-  return (
-    <div className={cn("relative", isDebouncing && "opacity-50 transition-opacity duration-300")}>
-      {/* ... (Loading, Error, and Message states) ... */}
+  const renderContent = () => {
+    // Priority 1: Handle errors first.
+    if (isError) {
+      return <p className="text-red-500">Error: {error.message}</p>
+    }
 
-      {isError && <p className="text-red-500">Error: {error.message}</p>}
-      
-      {showLoading && !isError && <p>Memperbarui hasil...</p>}
-
-      {!showLoading && !isError && data && data.data.length > 0 && (
+    // Priority 2: Show skeleton INSTANTLY if debouncing, or if it's the initial fetch.
+    // isFetching without isDebouncing covers pagination clicks.
+    if (isDebouncing || (isFetching && !data)) {
+      return (
+        <div>
+          <h3 className="text-lg font-bold mb-4"><Skeleton className="h-7 w-48" /></h3>
+          <VerseCardSkeleton />
+          <VerseCardSkeleton />
+          <VerseCardSkeleton />
+        </div>
+      )
+    }
+    
+    // Priority 3: Handle empty/initial states when not loading.
+    if (!hasActiveFilter) {
+      return <EmptyState type="initial" />
+    }
+    if (data?.data.length === 0) {
+      return <EmptyState type="no-results" />
+    }
+    
+    // Priority 4: Show the actual data.
+    if (data && data.data.length > 0) {
+      return (
         <div>
           <h3 className="text-lg font-bold mb-4">Ditemukan {data.meta.total_items} ayat:</h3>
           {data.data.map(unit => (
-            <VerseCard 
-              key={unit.id} 
-              unit={unit} 
-              activeFilters={includeParams} // <-- TERUSKAN PROP BARU INI
-            />
+            <VerseCard key={unit.id} unit={unit} activeFilters={includeParams} />
           ))}
           
-          {/* --- NEW: Pagination Component --- */}
-          <div className="mt-6">
-            <Pagination>
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious 
-                    href="#" 
-                    onClick={(e) => { e.preventDefault(); handlePageChange(currentPage - 1) }}
-                    className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
-                  />
-                </PaginationItem>
-
-                {/* Simplified page numbers for now */}
-                <PaginationItem>
-                  <PaginationLink href="#" isActive>
-                    {currentPage}
-                  </PaginationLink>
-                </PaginationItem>
-                {data.meta.total_pages > currentPage && (
+          {data.meta.total_pages > 1 && (
+            <div className="mt-6">
+              <Pagination>
+                <PaginationContent>
                   <PaginationItem>
-                    <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1) }}>
-                      {currentPage + 1}
+                    <PaginationPrevious 
+                      href="#" 
+                      onClick={(e) => { e.preventDefault(); handlePageChange(currentPage - 1) }}
+                      className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
+                    />
+                  </PaginationItem>
+
+                  {/* Simplified page numbers for now */}
+                  <PaginationItem>
+                    <PaginationLink href="#" isActive>
+                      {currentPage}
                     </PaginationLink>
                   </PaginationItem>
-                )}
-                {data.meta.total_pages > currentPage + 2 && (
-                   <PaginationItem>
-                    <PaginationEllipsis />
-                  </PaginationItem>
-                )}
-                 {data.meta.total_pages > currentPage + 1 && data.meta.total_pages !== currentPage +1 && (
-                  <PaginationItem>
-                    <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(data.meta.total_pages) }}>
-                      {data.meta.total_pages}
-                    </PaginationLink>
-                  </PaginationItem>
-                )}
+                  {data.meta.total_pages > currentPage && (
+                    <PaginationItem>
+                      <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1) }}>
+                        {currentPage + 1}
+                      </PaginationLink>
+                    </PaginationItem>
+                  )}
+                  {data.meta.total_pages > currentPage + 2 && (
+                     <PaginationItem>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  )}
+                   {data.meta.total_pages > currentPage + 1 && data.meta.total_pages !== currentPage +1 && (
+                    <PaginationItem>
+                      <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(data.meta.total_pages) }}>
+                        {data.meta.total_pages}
+                      </PaginationLink>
+                    </PaginationItem>
+                  )}
 
-                <PaginationItem>
-                  <PaginationNext 
-                    href="#" 
-                    onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1) }}
-                    className={currentPage === data.meta.total_pages ? 'pointer-events-none opacity-50' : ''}
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          </div>
+                  <PaginationItem>
+                    <PaginationNext 
+                      href="#" 
+                      onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1) }}
+                      className={currentPage === data.meta.total_pages ? 'pointer-events-none opacity-50' : ''}
+                    />
+                  </PaginationItem>
+                </PaginationContent>
+              </Pagination>
+            </div>
+          )}
         </div>
-      )}
-      
-      {!showLoading && !isError && data && data.data.length === 0 && hasActiveFilter && (
-        <p>Tidak ada ayat yang cocok dengan filter yang dipilih.</p>
-      )}
+      )
+    }
+    
+    return null; // Fallback
+  }
 
-      {!hasActiveFilter && !isError && (
-        <p>Pilih satu atau lebih aturan tajwid di panel kiri untuk memulai pencarian.</p>
-      )}
+  return (
+    // We no longer need the opacity effect as we are now showing a skeleton instantly.
+    <div className="relative">
+      {renderContent()}
     </div>
   )
 }

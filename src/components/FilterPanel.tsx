@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Label } from '@/components/ui/label'
 import { SegmentedControl, type ControlValue } from '@/components/ui/SegmentedControl'
 import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
+import FilterPanelSkeleton from './FilterPanelSkeleton' // <-- TAMBAHKAN IMPORT INI
 import type { FilterMap, FilterItemType } from './QueryBuilder'
 
 interface TajwidRule {
@@ -82,11 +83,19 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
   const isError = isErrorGroups || isErrorAllRules;
   const error = errorGroups || errorAllRules;
 
+  // --- NEW: Early return for loading state ---
+  if (isLoading) {
+    return <FilterPanelSkeleton />
+  }
+
+  // --- NEW: Early return for error state ---
+  if (isError) {
+    return <p className="text-red-500">Error loading filters: {error?.message}</p>
+  }
+  
   return (
     <div>
       <h2 className="text-lg font-bold mb-4">Aturan Tajwid</h2>
-      {isLoading && <p>Loading...</p>}
-      {isError && <p className="text-red-500">Error: {error?.message}</p>}
       <Accordion type="multiple" className="w-full">
         {groupsData && groupsData.map((group) => (
           <AccordionItem value={group.group_name} key={group.id}>
