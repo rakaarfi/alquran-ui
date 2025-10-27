@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState, useMemo, useEffect } from 'react'
 import type { RuleGroup } from '@/types/api'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { SegmentedControl, type ControlValue } from '@/components/ui/SegmentedControl'
 import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
 import FilterPanelSkeleton from './FilterPanelSkeleton' // <-- TAMBAHKAN IMPORT INI
+import { SearchIcon } from 'lucide-react'
 import type { FilterMap, FilterItemType } from './QueryBuilder'
 
 interface TajwidRule {
@@ -42,16 +45,56 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
     queryFn: fetchAllRules,
   })
 
-  // Data Processing Logic
-  let individualRules: TajwidRule[] = []
-  if (groupsData && allRulesData) {
-    const rulesInGroups = new Set<string>()
-    groupsData.forEach(group => {
-      group.members.forEach(member => rulesInGroups.add(member))
-    })
-    
-    individualRules = allRulesData.filter(rule => !rulesInGroups.has(rule.rule_name))
-  }
+  const [searchTerm, setSearchTerm] = useState('');
+  
+  // --- NEW: State to control open/closed accordion items ---
+  const [openAccordionItems, setOpenAccordionItems] = useState<string[]>([]);
+
+  // --- Filtering Logic with useMemo for performance ---
+  const { filteredGroups, filteredIndividualRules } = useMemo(() => {
+    if (!groupsData || !allRulesData) {
+      return { filteredGroups: [], filteredIndividualRules: [] };
+    }
+
+    const normalizedSearchTerm = searchTerm.toLowerCase();
+
+    // Calculate individual rules first
+    const rulesInGroups = new Set<string>();
+    groupsData.forEach(group => group.members.forEach(member => rulesInGroups.add(member)));
+    const individualRules = allRulesData.filter(rule => !rulesInGroups.has(rule.rule_name));
+
+    if (!normalizedSearchTerm) {
+      return { filteredGroups: groupsData, filteredIndividualRules: individualRules };
+    }
+
+    // Filter groups: show group if group name matches OR any member name matches
+    const filteredGroups = groupsData.filter(group => 
+      humanizeRuleName(group.group_name).toLowerCase().includes(normalizedSearchTerm) ||
+      group.members.some(member => humanizeRuleName(member).toLowerCase().includes(normalizedSearchTerm))
+    );
+
+    // Filter individual rules
+    const filteredIndividualRules = individualRules.filter(rule => 
+      humanizeRuleName(rule.rule_name).toLowerCase().includes(normalizedSearchTerm)
+    );
+
+    return { filteredGroups, filteredIndividualRules };
+  }, [searchTerm, groupsData, allRulesData]);
+
+  // --- NEW: useEffect to automatically open accordions on search ---
+  useEffect(() => {
+    if (searchTerm) {
+      const itemsToOpen = filteredGroups.map(g => g.group_name);
+      if (filteredIndividualRules.length > 0) {
+        itemsToOpen.push('individual-rules');
+      }
+      setOpenAccordionItems(itemsToOpen);
+    } else {
+      // Optional: close all when search is cleared
+      setOpenAccordionItems([]);
+    }
+  }, [searchTerm, filteredGroups, filteredIndividualRules]);
+
 
   const handleSelectionChange = (key: string, type: FilterItemType, value: ControlValue) => {
     onMapChange(prev => {
@@ -83,21 +126,33 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
   const isError = isErrorGroups || isErrorAllRules;
   const error = errorGroups || errorAllRules;
 
-  // --- NEW: Early return for loading state ---
-  if (isLoading) {
-    return <FilterPanelSkeleton />
-  }
-
-  // --- NEW: Early return for error state ---
-  if (isError) {
-    return <p className="text-red-500">Error loading filters: {error?.message}</p>
-  }
+  if (isLoading) return <FilterPanelSkeleton />;
+  if (isError) return <p className="text-red-500">Error loading filters: {error?.message}</p>;
   
   return (
     <div>
       <h2 className="text-lg font-bold mb-4">Aturan Tajwid</h2>
-      <Accordion type="multiple" className="w-full">
-        {groupsData && groupsData.map((group) => (
+
+      {/* --- NEW: Search Input --- */}
+      <div className="relative mb-4">
+        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <Input
+          placeholder="Cari nama aturan..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="pl-10"
+        />
+      </div>
+      
+      {/* --- MODIFIED: Accordion is now a "controlled" component --- */}
+      <Accordion 
+        type="multiple" 
+        className="w-full"
+        value={openAccordionItems}
+        onValueChange={setOpenAccordionItems}
+      >
+        {/* Render Filtered Groups */}
+        {filteredGroups.map((group) => (
           <AccordionItem value={group.group_name} key={group.id}>
             <AccordionTrigger>
               <div className="flex items-center justify-between w-full pr-2">
@@ -128,13 +183,13 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
           </AccordionItem>
         ))}
         
-        {/* Individual Rules Section */}
-        {individualRules.length > 0 && (
+        {/* Render Filtered Individual Rules */}
+        {filteredIndividualRules.length > 0 && (
           <AccordionItem value="individual-rules">
             <AccordionTrigger>Lain-lain</AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col space-y-3 pl-4 pt-2">
-                {individualRules.map((rule) => (
+                {filteredIndividualRules.map((rule) => (
                   <div key={rule.rule_name} className="flex items-center justify-between">
                     <Label htmlFor={rule.rule_name} className="font-normal">
                       {humanizeRuleName(rule.rule_name)}
