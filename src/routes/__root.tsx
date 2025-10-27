@@ -45,6 +45,20 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   }),
 
   shellComponent: RootDocument,
+  
+  // Tambahkan errorComponent untuk mengatasi notFoundError
+  errorComponent: ({ error }) => (
+    <div className="p-4 text-center">
+      <h1 className="text-xl font-bold">Error</h1>
+      <p>{error.message}</p>
+      <button 
+        onClick={() => window.location.assign('/')} 
+        className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+      >
+        Go Home
+      </button>
+    </div>
+  ),
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
