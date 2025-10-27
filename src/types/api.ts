@@ -35,4 +35,21 @@ export interface Curriculum {
   description?: string;
   created_at: string;
   updated_at: string;
+  levels?: Level[];
+}
+
+export interface Level {
+  id: number;
+  curriculum_id: number;
+  name: string;
+  description?: string;
+  level_order: number;
+  created_at: string;
+  updated_at: string;
+  rules: number[];
+}
+
+export interface TajwidRule {
+  id: number;
+  rule_name: string;
 }
