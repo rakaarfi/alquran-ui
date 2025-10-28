@@ -19,6 +19,7 @@ import { Route as DashboardCurriculumsIndexRouteImport } from './routes/dashboar
 import { Route as DashboardCurriculumsNewRouteImport } from './routes/dashboard/curriculums/new'
 import { Route as DashboardCurriculumsCurriculumIdRouteImport } from './routes/dashboard/curriculums/$curriculumId'
 import { Route as DashboardCurriculumsCurriculumIdIndexRouteImport } from './routes/dashboard/curriculums/$curriculumId/index'
+import { Route as DashboardCurriculumsCurriculumIdEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/edit'
 import { Route as DashboardCurriculumsCurriculumIdLevelsNewRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/new'
 import { Route as DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
 
@@ -75,6 +76,12 @@ const DashboardCurriculumsCurriculumIdIndexRoute =
     path: '/',
     getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
   } as any)
+const DashboardCurriculumsCurriculumIdEditRoute =
+  DashboardCurriculumsCurriculumIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
+  } as any)
 const DashboardCurriculumsCurriculumIdLevelsNewRoute =
   DashboardCurriculumsCurriculumIdLevelsNewRouteImport.update({
     id: '/levels/new',
@@ -98,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRouteWithChildren
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
   '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
+  '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
   '/dashboard/curriculums/$curriculumId/': typeof DashboardCurriculumsCurriculumIdIndexRoute
   '/dashboard/curriculums/$curriculumId/levels/new': typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
   '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
@@ -109,6 +117,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
   '/dashboard/curriculums': typeof DashboardCurriculumsIndexRoute
+  '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
   '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdIndexRoute
   '/dashboard/curriculums/$curriculumId/levels/new': typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
   '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
@@ -124,6 +133,7 @@ export interface FileRoutesById {
   '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRouteWithChildren
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
   '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
+  '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
   '/dashboard/curriculums/$curriculumId/': typeof DashboardCurriculumsCurriculumIdIndexRoute
   '/dashboard/curriculums/$curriculumId/levels/new': typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
   '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/dashboard/curriculums/$curriculumId'
     | '/dashboard/curriculums/new'
     | '/dashboard/curriculums/'
+    | '/dashboard/curriculums/$curriculumId/edit'
     | '/dashboard/curriculums/$curriculumId/'
     | '/dashboard/curriculums/$curriculumId/levels/new'
     | '/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dashboard/curriculums/new'
     | '/dashboard/curriculums'
+    | '/dashboard/curriculums/$curriculumId/edit'
     | '/dashboard/curriculums/$curriculumId'
     | '/dashboard/curriculums/$curriculumId/levels/new'
     | '/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
@@ -165,6 +177,7 @@ export interface FileRouteTypes {
     | '/dashboard/curriculums/$curriculumId'
     | '/dashboard/curriculums/new'
     | '/dashboard/curriculums/'
+    | '/dashboard/curriculums/$curriculumId/edit'
     | '/dashboard/curriculums/$curriculumId/'
     | '/dashboard/curriculums/$curriculumId/levels/new'
     | '/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
@@ -249,6 +262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCurriculumsCurriculumIdIndexRouteImport
       parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
     }
+    '/dashboard/curriculums/$curriculumId/edit': {
+      id: '/dashboard/curriculums/$curriculumId/edit'
+      path: '/edit'
+      fullPath: '/dashboard/curriculums/$curriculumId/edit'
+      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdEditRouteImport
+      parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
+    }
     '/dashboard/curriculums/$curriculumId/levels/new': {
       id: '/dashboard/curriculums/$curriculumId/levels/new'
       path: '/levels/new'
@@ -267,6 +287,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface DashboardCurriculumsCurriculumIdRouteChildren {
+  DashboardCurriculumsCurriculumIdEditRoute: typeof DashboardCurriculumsCurriculumIdEditRoute
   DashboardCurriculumsCurriculumIdIndexRoute: typeof DashboardCurriculumsCurriculumIdIndexRoute
   DashboardCurriculumsCurriculumIdLevelsNewRoute: typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
   DashboardCurriculumsCurriculumIdLevelsLidEditRoute: typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
@@ -274,6 +295,8 @@ interface DashboardCurriculumsCurriculumIdRouteChildren {
 
 const DashboardCurriculumsCurriculumIdRouteChildren: DashboardCurriculumsCurriculumIdRouteChildren =
   {
+    DashboardCurriculumsCurriculumIdEditRoute:
+      DashboardCurriculumsCurriculumIdEditRoute,
     DashboardCurriculumsCurriculumIdIndexRoute:
       DashboardCurriculumsCurriculumIdIndexRoute,
     DashboardCurriculumsCurriculumIdLevelsNewRoute:
