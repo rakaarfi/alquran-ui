@@ -50,30 +50,31 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
   // --- NEW: State to control open/closed accordion items ---
   const [openAccordionItems, setOpenAccordionItems] = useState<string[]>([]);
 
-  // --- Filtering Logic with useMemo for performance ---
+  // --- LOGIKA FILTERING BARU DENGAN useMemo UNTUK PERFORMA ---
   const { filteredGroups, filteredIndividualRules } = useMemo(() => {
     if (!groupsData || !allRulesData) {
       return { filteredGroups: [], filteredIndividualRules: [] };
     }
 
-    const normalizedSearchTerm = searchTerm.toLowerCase();
+    const normalizedSearchTerm = searchTerm.toLowerCase().trim();
 
-    // Calculate individual rules first
+    // Dapatkan semua aturan yang merupakan anggota dari suatu grup
     const rulesInGroups = new Set<string>();
     groupsData.forEach(group => group.members.forEach(member => rulesInGroups.add(member)));
+    // Aturan individual adalah aturan yang TIDAK ada di grup mana pun
     const individualRules = allRulesData.filter(rule => !rulesInGroups.has(rule.rule_name));
 
     if (!normalizedSearchTerm) {
       return { filteredGroups: groupsData, filteredIndividualRules: individualRules };
     }
 
-    // Filter groups: show group if group name matches OR any member name matches
+    // Filter grup: tampilkan grup jika nama grup cocok ATAU nama salah satu anggotanya cocok
     const filteredGroups = groupsData.filter(group => 
       humanizeRuleName(group.group_name).toLowerCase().includes(normalizedSearchTerm) ||
       group.members.some(member => humanizeRuleName(member).toLowerCase().includes(normalizedSearchTerm))
     );
 
-    // Filter individual rules
+    // Filter aturan individual
     const filteredIndividualRules = individualRules.filter(rule => 
       humanizeRuleName(rule.rule_name).toLowerCase().includes(normalizedSearchTerm)
     );
@@ -122,41 +123,36 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
     return 'none';
   }
 
-  const isLoading = isLoadingGroups || isLoadingAllRules;
-  const isError = isErrorGroups || isErrorAllRules;
-  const error = errorGroups || errorAllRules;
-
-  if (isLoading) return <FilterPanelSkeleton />;
-  if (isError) return <p className="text-red-500">Error loading filters: {error?.message}</p>;
+  if (isLoadingGroups || isLoadingAllRules) return <FilterPanelSkeleton />;
+  if (isErrorGroups || isErrorAllRules) return <p className="text-red-500">Error loading filters.</p>;
   
   return (
     <div>
-      <h2 className="text-lg font-bold mb-4">Aturan Tajwid</h2>
+      <h2 className="text-lg font-bold mb-4">Tajwid Rules</h2>
 
-      {/* --- NEW: Search Input --- */}
+      {/* --- INPUT PENCARIAN BARU --- */}
       <div className="relative mb-4">
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
         <Input
-          placeholder="Cari nama aturan..."
+          placeholder="Search for a rule..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="pl-10"
         />
       </div>
       
-      {/* --- MODIFIED: Accordion is now a "controlled" component --- */}
+      {/* --- ACCORDION YANG SEKARANG DIKONTROL OLEH STATE --- */}
       <Accordion 
         type="multiple" 
         className="w-full"
         value={openAccordionItems}
         onValueChange={setOpenAccordionItems}
       >
-        {/* Render Filtered Groups */}
         {filteredGroups.map((group) => (
           <AccordionItem value={group.group_name} key={group.id}>
             <AccordionTrigger>
               <div className="flex items-center justify-between w-full pr-2">
-                <Label className="font-semibold cursor-pointer">
+                <Label className="font-semibold cursor-pointer text-left">
                   {humanizeRuleName(group.group_name)}
                 </Label>
                 <SegmentedControl
@@ -169,7 +165,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
               <div className="flex flex-col space-y-3 pl-4 pt-2">
                 {group.members.map((ruleName) => (
                   <div key={ruleName} className="flex items-center justify-between">
-                    <Label htmlFor={ruleName} className="font-normal">
+                    <Label htmlFor={ruleName} className="font-normal text-left">
                       {humanizeRuleName(ruleName)}
                     </Label>
                     <SegmentedControl
@@ -183,15 +179,14 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
           </AccordionItem>
         ))}
         
-        {/* Render Filtered Individual Rules */}
         {filteredIndividualRules.length > 0 && (
           <AccordionItem value="individual-rules">
-            <AccordionTrigger>Lain-lain</AccordionTrigger>
+            <AccordionTrigger>Others</AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col space-y-3 pl-4 pt-2">
                 {filteredIndividualRules.map((rule) => (
                   <div key={rule.rule_name} className="flex items-center justify-between">
-                    <Label htmlFor={rule.rule_name} className="font-normal">
+                    <Label htmlFor={rule.rule_name} className="font-normal text-left">
                       {humanizeRuleName(rule.rule_name)}
                     </Label>
                     <SegmentedControl
@@ -205,6 +200,11 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
           </AccordionItem>
         )}
       </Accordion>
+
+      {/* Pesan jika tidak ada hasil pencarian */}
+      {searchTerm && filteredGroups.length === 0 && filteredIndividualRules.length === 0 && (
+        <p className="text-sm text-gray-500 text-center mt-4">No rules found for "{searchTerm}".</p>
+      )}
     </div>
   )
 }
