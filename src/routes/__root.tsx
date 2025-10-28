@@ -6,7 +6,7 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { Toaster } from '@/components/ui/toaster'
+import { Toaster } from 'sonner'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import Header from '@/components/Header' // Perbaikan path
 import { AuthProvider } from '@/context/AuthContext' // <-- IMPORT BARU

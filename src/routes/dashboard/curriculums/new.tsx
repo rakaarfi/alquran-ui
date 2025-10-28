@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
 
 export const Route = createFileRoute('/dashboard/curriculums/new')({
-  component: NewCurriculumPage,
+    component: NewCurriculumPage,
 })
 
 type NewCurriculumPayload = {
@@ -52,22 +52,22 @@ function NewCurriculumPage() {
                 <form id="new-curriculum-form" onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
                         <label htmlFor="name" className="block text-sm font-medium text-gray-700">Curriculum Name</label>
-                        <input 
-                          id="name" 
-                          name="name" 
-                          required 
-                          disabled={mutation.isPending}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                        <input
+                            id="name"
+                            name="name"
+                            required
+                            disabled={mutation.isPending}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
                         />
                     </div>
                     <div className="space-y-2">
                         <label htmlFor="description" className="block text-sm font-medium text-gray-700">Description (Optional)</label>
-                        <textarea 
-                          id="description" 
-                          name="description" 
-                          disabled={mutation.isPending}
-                          rows={4}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                        <textarea
+                            id="description"
+                            name="description"
+                            disabled={mutation.isPending}
+                            rows={4}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
                         />
                     </div>
                 </form>
@@ -76,9 +76,9 @@ function NewCurriculumPage() {
                 )}
             </div>
             <div className="mt-6">
-                 <button type="submit" form="new-curriculum-form" disabled={mutation.isPending} className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50">
+                <button type="submit" form="new-curriculum-form" disabled={mutation.isPending} className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50">
                     {mutation.isPending ? 'Saving...' : 'Save Curriculum'}
-                 </button>
+                </button>
             </div>
         </div>
     )

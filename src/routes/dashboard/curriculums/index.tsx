@@ -5,7 +5,7 @@ import type { Curriculum } from '@/types/api'
 import { PlusCircleIcon } from 'lucide-react'
 
 export const Route = createFileRoute('/dashboard/curriculums/')({
-  component: CurriculumsPage,
+    component: CurriculumsPage,
 })
 
 const getCurriculums = (): Promise<Curriculum[]> => {
@@ -47,7 +47,7 @@ function CurriculumsPage() {
                                 </p>
                             </div>
                             <div className="p-4 border-t bg-gray-50">
-                                <Link to={`/dashboard/curriculums/${curr.id}`}>
+                                <Link to="/dashboard/curriculums/$curriculumId" params={{ curriculumId: curr.id.toString() }}>
                                     <button className="text-sm border border-gray-300 rounded px-3 py-1 hover:bg-gray-100">
                                         View Details
                                     </button>
