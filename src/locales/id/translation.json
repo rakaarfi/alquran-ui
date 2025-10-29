@@ -46,9 +46,34 @@
       "saveButton": "Simpan Koleksi",
       "savingButton": "Menyimpan..."
     },
+    "actions": {
+      "edit": "Ubah",
+      "delete": "Hapus"
+    },
+    "versesTitle_one": "{{count}} Ayat Tersimpan",
+    "versesTitle_other": "{{count}} Ayat Tersimpan",
+    "notFound": "Koleksi tidak ditemukan.",
+    "detail": {
+      "empty": {
+          "title": "Koleksi Ini Kosong",
+          "description": "Tambahkan ayat dari alat filter untuk memulai.",
+          "cta": "Buka Alat Filter"
+      }
+    },
+    "deleteDialog": {
+      "title": "Apakah Anda yakin?",
+      "description": {
+          "collection": "Ini akan menghapus koleksi \"{{name}}\" secara permanen beserta semua ayat di dalamnya. Aksi ini tidak dapat dibatalkan.",
+          "verse": "Ini akan menghapus ayat {{surah}}:{{verse}} dari koleksi ini."
+      },
+      "cancel": "Batal",
+      "confirm": "Hapus"
+    },
     "toast": {
-      "createdSuccess": "Koleksi berhasil dibuat!",
-      "createdError": "Gagal membuat koleksi"
+      "deletedSuccess": "Koleksi berhasil dihapus.",
+      "deletedError": "Gagal menghapus koleksi",
+      "verseRemovedSuccess": "Ayat berhasil dihapus dari koleksi.",
+      "verseRemovedError": "Gagal menghapus ayat"
     }
   },
   "curriculum": {

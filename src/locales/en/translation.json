@@ -46,9 +46,34 @@
       "saveButton": "Save Collection",
       "savingButton": "Saving..."
     },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "versesTitle_one": "{{count}} Saved Verse",
+    "versesTitle_other": "{{count}} Saved Verses",
+    "notFound": "Collection not found.",
+    "detail": {
+      "empty": {
+          "title": "This Collection is Empty",
+          "description": "Add verses from the filter tool to get started.",
+          "cta": "Go to Filter Tool"
+      }
+    },
+    "deleteDialog": {
+      "title": "Are you sure?",
+      "description": {
+          "collection": "This will permanently delete the collection \"{{name}}\" and all its verses. This action cannot be undone.",
+          "verse": "This will remove the verse {{surah}}:{{verse}} from this collection."
+      },
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
     "toast": {
-      "createdSuccess": "Collection created successfully!",
-      "createdError": "Failed to create collection"
+      "deletedSuccess": "Collection deleted successfully.",
+      "deletedError": "Failed to delete collection",
+      "verseRemovedSuccess": "Verse removed from collection.",
+      "verseRemovedError": "Failed to remove verse"
     }
   },
   "curriculum": {
