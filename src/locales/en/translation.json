@@ -4,13 +4,25 @@
     "login": "Login",
     "register": "Register",
     "dashboard": "Dashboard",
-    "logout": "Logout"
+    "logout": "Logout",
+    "filterTool": "Filter Tool"
   },
   "dashboard": {
     "overview": "Overview",
     "myCurriculums": "My Curriculums",
     "welcome": "Welcome, ",
-    "sessionDetails": "Session Details:"
+    "sessionDetails": "Session Details:",
+    "stats": {
+      "title": "Summary",
+      "totalCurriculums_one": "You have {{count}} curriculum.",
+      "totalCurriculums_other": "You have {{count}} curriculums.",
+      "viewAll": "View All"
+    },
+    "quickAccess": {
+      "title": "Quick Access",
+      "newCurriculum": "Create New Curriculum",
+      "goToFilter": "Open Filter Tool"
+    }
   },
   "curriculum": {
     "title": "My Curriculums",
@@ -28,9 +40,7 @@
       "title": "Are you absolutely sure?",
       "description": "This will permanently delete the curriculum \"{{name}}\" and all its associated levels. This action cannot be undone.",
       "cancel": "Cancel",
-      "confirm": "Delete",
-      "success": "Successfully deleted curriculum {{name}}",
-      "error": "Error deleting curriculum: {{message}}"
+      "confirm": "Delete"
     },
     "new": {
       "title": "Create New Curriculum",
@@ -54,7 +64,7 @@
       "confirm": "Continue"
     },
     "new": {
-      "title": "Add New Level",
+      "title": "Tambah Level Baru",
       "description": "Adding a new level to curriculum \"{{name}}\".",
       "nameLabel": "Level Name",
       "orderLabel": "Level Order",
@@ -76,7 +86,7 @@
   "filterPanel": {
     "title": "Tajwid Rules",
     "searchPlaceholder": "Search for a rule...",
-    "others": "Others",
+    "others": "Lain-lain",
     "noResults": "No rules found for \"{{term}}\"."
   },
   "resultsPanel": {
@@ -88,7 +98,7 @@
     "noResultsDescription": "Try changing or simplifying your filter combination to find results."
   },
   "verseCard": {
-    "rulesLabel": "Tajwid Rules Found:"
+    "rulesLabel": "Aturan Tajwid Ditemukan:"
   },
   "verseDetailModal": {
     "translationTabs": {

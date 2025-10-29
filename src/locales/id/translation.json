@@ -4,13 +4,25 @@
     "login": "Masuk",
     "register": "Daftar",
     "dashboard": "Dasbor",
-    "logout": "Keluar"
+    "logout": "Keluar",
+    "filterTool": "Alat Filter"
   },
   "dashboard": {
     "overview": "Ringkasan",
     "myCurriculums": "Kurikulum Saya",
     "welcome": "Selamat datang, ",
-    "sessionDetails": "Detail Sesi:"
+    "sessionDetails": "Detail Sesi:",
+    "stats": {
+      "title": "Ringkasan",
+      "totalCurriculums_one": "Anda memiliki {{count}} kurikulum.",
+      "totalCurriculums_other": "Anda memiliki {{count}} kurikulum.",
+      "viewAll": "Lihat Semua"
+    },
+    "quickAccess": {
+      "title": "Akses Cepat",
+      "newCurriculum": "Buat Kurikulum Baru",
+      "goToFilter": "Buka Alat Filter"
+    }
   },
   "curriculum": {
     "title": "Kurikulum Saya",
@@ -28,9 +40,7 @@
       "title": "Apakah Anda benar-benar yakin?",
       "description": "Ini akan menghapus kurikulum \"{{name}}\" secara permanen beserta semua level di dalamnya. Aksi ini tidak dapat dibatalkan.",
       "cancel": "Batal",
-      "confirm": "Hapus",
-      "success": "Berhasil menghapus kurikulum {{name}}",
-      "error": "Error menghapus kurikulum: {{message}}"
+      "confirm": "Hapus"
     },
     "new": {
       "title": "Buat Kurikulum Baru",
