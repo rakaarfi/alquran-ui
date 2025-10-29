@@ -13,12 +13,17 @@ export const authenticatedFetch = async (url: string, options: RequestInit = {})
   const response = await fetch(`http://localhost:3000/api/v1${url}`, defaultOptions);
 
   if (!response.ok) {
-    // Coba parse error JSON, jika gagal, berikan error umum
+    // Coba parse error JSON, jika gagal, berikan error umum.
+    // Penting: kita lempar objek JSON sebagai string agar bisa diparse ulang di `onError`.
     try {
       const errorData = await response.json();
-      throw new Error(errorData.error || `Request failed with status ${response.status}`);
-    } catch (e) {
-      throw new Error(`Request failed with status ${response.status}`);
+      throw new Error(JSON.stringify(errorData));
+    } catch (e: any) {
+      // Jika parsing gagal, atau error sudah berupa string JSON
+      if (typeof e.message === 'string' && e.message.startsWith('{')) {
+        throw e; // Lemparkan lagi error yang sudah berupa string JSON
+      }
+      throw new Error(JSON.stringify({ message: `Request failed with status ${response.status}` }));
     }
   }
 
@@ -27,13 +32,9 @@ export const authenticatedFetch = async (url: string, options: RequestInit = {})
     return null;
   }
   
-  // Untuk semua respons 'ok' lainnya (termasuk 200 dan 201), coba parse JSON.
-  // Respons 201 'Created' dari Go Fiber memiliki body text, jadi .json() akan error.
-  // Kita akan menangkap error ini dan menganggapnya sebagai sukses tanpa data.
   try {
     return await response.json();
   } catch (e) {
-    // Ini menangani kasus di mana body bukan JSON yang valid, seperti respons "Created" dari Fiber
     return null;
   }
 };
