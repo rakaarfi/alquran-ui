@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/pagination"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import VerseDetailModal from './VerseDetailModal'
+import { useTranslation } from 'react-i18next';
 
 interface ResultsPanelProps {
   includeParams: string[]
@@ -46,6 +47,7 @@ async function fetchFilteredVerses(
 }
 
 export default function ResultsPanel({ includeParams, excludeParams, isStrict, isDebouncing, currentPage, onPageChange }: ResultsPanelProps) {
+  const { t } = useTranslation();
   const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null);
 
   const { data, isError, error, isFetching } = useQuery({
@@ -78,7 +80,7 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
     if (data?.data) {
       return (
         <div>
-          <h3 className="text-lg font-bold mb-4">Found {data.meta.total_items} verses:</h3>
+          <h3 className="text-lg font-bold mb-4">{t('resultsPanel.found', { count: data.meta.total_items })}</h3>
           {data.data.map(unit => (
             <VerseCard 
               key={unit.id} 

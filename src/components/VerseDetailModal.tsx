@@ -6,6 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { humanizeRuleName } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs" // Tambahkan Tabs
+import { useTranslation } from 'react-i18next';
 
 interface VerseDetailModalProps {
   verseId: number;
@@ -17,6 +18,7 @@ const getVerseDetails = (id: number): Promise<VerseDetail> => {
 }
 
 export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
+  const { t } = useTranslation();
   const { data: verse, isLoading, isError, error } = useQuery({
     queryKey: ['verseDetail', verseId],
     queryFn: () => getVerseDetails(verseId),
@@ -54,8 +56,8 @@ export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
         
         <Tabs defaultValue="id" className="w-full">
           <TabsList>
-            <TabsTrigger value="id">Indonesia</TabsTrigger>
-            <TabsTrigger value="en">English</TabsTrigger>
+            <TabsTrigger value="id">{t('verseDetailModal.translationTabs.indonesia')}</TabsTrigger>
+            <TabsTrigger value="en">{t('verseDetailModal.translationTabs.english')}</TabsTrigger>
           </TabsList>
           <TabsContent value="id" className="border-t pt-4">
             <p className="text-lg italic text-gray-700">"{verse.translation_id}"</p>
@@ -66,14 +68,14 @@ export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
         </Tabs>
         
         <div>
-          <h4 className="font-semibold mb-2">Tajwid Rules Found:</h4>
+          <h4 className="font-semibold mb-2">{t('verseDetailModal.rulesLabel')}</h4>
           <div className="flex flex-wrap gap-2">
             {verse.tajwid_rules.length > 0 ? (
               verse.tajwid_rules.map(rule => (
                 <Badge key={rule} variant="secondary">{humanizeRuleName(rule)}</Badge>
               ))
             ) : (
-              <p className="text-sm text-gray-500">No specific rules found in this verse.</p>
+              <p className="text-sm text-gray-500">{t('verseDetailModal.noRules')}</p>
             )}
           </div>
         </div>

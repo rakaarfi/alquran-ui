@@ -1,20 +1,23 @@
 import { SearchIcon, InboxIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next';
 
 interface EmptyStateProps {
   type: 'initial' | 'no-results'
 }
 
 export default function EmptyState({ type }: EmptyStateProps) {
+  const { t } = useTranslation();
+
   const messages = {
     initial: {
       icon: <SearchIcon className="h-12 w-12 text-gray-400" />,
-      title: "Mulai Pencarian Anda",
-      description: "Pilih satu atau lebih aturan tajwid di panel kiri untuk melihat ayat-ayat yang relevan.",
+      title: t('resultsPanel.initialTitle'),
+      description: t('resultsPanel.initialDescription'),
     },
     'no-results': {
       icon: <InboxIcon className="h-12 w-12 text-gray-400" />,
-      title: "Tidak Ada Hasil Ditemukan",
-      description: "Coba ubah atau sederhanakan kombinasi filter Anda untuk menemukan hasil.",
+      title: t('resultsPanel.noResultsTitle'),
+      description: t('resultsPanel.noResultsDescription'),
     },
   }
 

@@ -10,6 +10,8 @@ import { Toaster } from 'sonner'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import Header from '@/components/Header' // Perbaikan path
 import { AuthProvider } from '@/context/AuthContext' // <-- IMPORT BARU
+import '../i18n';
+import { Suspense } from 'react';
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
@@ -62,6 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <Suspense fallback={<div>Loading...</div>}>
         {/* AuthProvider membungkus semua yang butuh info login */}
         <AuthProvider>
           <Header />
@@ -79,6 +82,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           ]}
         />
         <ReactQueryDevtools buttonPosition="bottom-left" />
+        </Suspense>
         <Scripts />
       </body>
     </html>

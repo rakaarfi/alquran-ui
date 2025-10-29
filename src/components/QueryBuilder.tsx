@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { XIcon, RotateCcw } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
+import { useTranslation } from 'react-i18next';
 
 export type FilterItemType = 'rule' | 'group'
 export type FilterMap = Map<string, FilterItemType>
@@ -15,6 +16,7 @@ interface QueryBuilderProps {
 }
 
 export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: QueryBuilderProps) {
+  const { t } = useTranslation();
   const handleRemove = (mapType: 'include' | 'exclude', key: string) => {
     onMapChange(prev => {
       const newMap = new Map(prev[mapType])
@@ -50,7 +52,7 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
     <div className="p-4 border-b min-h-[80px] flex items-start justify-between gap-4">
       <div className="flex-grow">
         {!hasFilters && (
-          <p className="text-sm text-gray-500">Kueri Anda akan muncul di sini saat Anda memilih filter.</p>
+          <p className="text-sm text-gray-500">{t('queryBuilder.placeholder')}</p>
         )}
         {hasFilters && (
           <div className="flex flex-wrap items-center gap-2">
@@ -92,7 +94,7 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Hapus semua filter</p>
+              <p>{t('options.resetFilters')}</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>

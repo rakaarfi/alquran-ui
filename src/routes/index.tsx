@@ -8,65 +8,69 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
-// Mungkin tidak perlu di sini, tapi di ResultsPanel
-// import { Pagination } from '@/components/ui/pagination';
+import { useTranslation } from 'react-i18next'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { InfoIcon } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
   component: Index,
 })
 
 function Index() {
-  // ... (state filters, isStrict, debouncing tetap sama) ...
+  const { t } = useTranslation();
   const [filters, setFilters] = useState<{ include: FilterMap; exclude: FilterMap }>({
     include: new Map(),
     exclude: new Map(),
   });
   const [isStrict, setIsStrict] = useState(false);
-  
-  // Track debouncing state
   const [isDebouncing, setIsDebouncing] = useState(false);
   const debouncedFilters = useDebounce(filters, 500);
-
-  // --- NEW: State for current page ---
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Update debouncing state when filters change
   useEffect(() => {
     setIsDebouncing(true);
-    const timer = setTimeout(() => {
-      setIsDebouncing(false);
-    }, 500); // Match the debounce delay
-
+    const timer = setTimeout(() => setIsDebouncing(false), 500);
     return () => clearTimeout(timer);
   }, [filters]);
 
   const { includeParams, excludeParams } = useMemo(() => {
-    // ... (logika useMemo tetap sama) ...
     return {
       includeParams: Array.from(debouncedFilters.include.keys()),
       excludeParams: Array.from(debouncedFilters.exclude.keys()),
     }
   }, [debouncedFilters]);
   
-  // --- NEW: Reset page to 1 when filters change ---
   useEffect(() => {
     setCurrentPage(1);
   }, [includeParams, excludeParams, isStrict]);
 
+  const isDesktop = useMediaQuery("(min-width: 768px)")
 
-  // --- NEW: Responsive Logic ---
-  const isDesktop = useMediaQuery("(min-width: 768px)") // md breakpoint
+  const StrictModeToggle = (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="flex items-center space-x-2">
+            <Label htmlFor="strict-mode-toggle">{t('options.strictMode')}</Label>
+            <InfoIcon className="h-4 w-4 text-gray-400" />
+          </div>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{t('options.strictModeTooltip')}</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
 
   if (isDesktop) {
-    // --- DESKTOP LAYOUT ---
     return (
       <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
-        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0"> {/* <-- TAMBAHKAN 'shrink-0' DI SINI */}
+        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0">
           <div className="p-4 border-b">
             <div className="flex items-center justify-between">
-              <Label htmlFor="strict-mode-desktop">Mode Strict (Kecocokan Tepat)</Label>
+              {StrictModeToggle}
               <Switch
-                id="strict-mode-desktop"
+                id="strict-mode-toggle"
                 checked={isStrict}
                 onCheckedChange={setIsStrict}
               />
@@ -80,21 +84,20 @@ function Index() {
             />
           </div>
         </aside>
-
         <div className="flex-grow flex flex-col">
           <QueryBuilder 
             includeMap={filters.include}
             excludeMap={filters.exclude}
             onMapChange={setFilters}
           />
-          <main className="flex-grow overflow-y-auto bg-gray-100 p-4 scrollbar-gutter-stable"> {/* <-- TAMBAHKAN KELAS DI SINI */}
+          <main className="flex-grow overflow-y-auto bg-gray-100 p-4 scrollbar-gutter-stable">
             <ResultsPanel 
               includeParams={includeParams}
               excludeParams={excludeParams}
               isStrict={isStrict}
               isDebouncing={isDebouncing}
-              currentPage={currentPage}      // <-- Pass new state
-              onPageChange={setCurrentPage} // <-- Pass setter function
+              currentPage={currentPage}
+              onPageChange={setCurrentPage}
             />
           </main>
         </div>
@@ -102,7 +105,6 @@ function Index() {
     )
   }
 
-  // --- MOBILE LAYOUT ---
   return (
     <div>
       <MobileFilterSheet 
@@ -111,14 +113,14 @@ function Index() {
         isStrict={isStrict}
         setIsStrict={setIsStrict}
       />
-      <main className="bg-gray-100 p-4 scrollbar-gutter-stable"> {/* <-- TAMBAHKAN KELAS DI SINI JUGA */}
+      <main className="bg-gray-100 p-4 scrollbar-gutter-stable">
         <ResultsPanel 
           includeParams={includeParams}
           excludeParams={excludeParams}
           isStrict={isStrict}
           isDebouncing={isDebouncing}
-          currentPage={currentPage}      // <-- Pass new state
-          onPageChange={setCurrentPage} // <-- Pass setter function
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
         />
       </main>
     </div>

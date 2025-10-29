@@ -1,0 +1,101 @@
+{
+  "appName": "Al-Quran Tajwid Filter",
+  "nav": {
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "overview": "Overview",
+    "myCurriculums": "My Curriculums",
+    "welcome": "Welcome, ",
+    "sessionDetails": "Session Details:"
+  },
+  "curriculum": {
+    "title": "My Curriculums",
+    "createNew": "Create New",
+    "loading": "Loading curriculums...",
+    "error": "Error: {{message}}",
+    "created": "Created",
+    "viewDetails": "View Details",
+    "noDescription": "No description provided.",
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "deleteDialog": {
+      "title": "Are you absolutely sure?",
+      "description": "This will permanently delete the curriculum \"{{name}}\" and all its associated levels. This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "success": "Successfully deleted curriculum {{name}}",
+      "error": "Error deleting curriculum: {{message}}"
+    },
+    "new": {
+      "title": "Create New Curriculum",
+      "description": "Fill in the details for your new curriculum.",
+      "nameLabel": "Curriculum Name",
+      "descriptionLabel": "Description (Optional)",
+      "saveButton": "Save Curriculum",
+      "savingButton": "Saving..."
+    },
+    "edit": {
+      "title": "Edit Curriculum",
+      "description": "Update the details for your curriculum.",
+      "saveButton": "Save Changes"
+    }
+  },
+  "level": {
+    "title": "Levels",
+    "addNew": "Add New Level",
+    "deleteDialog": {
+      "description": "This action cannot be undone. This will permanently delete the level \"{{name}}\".",
+      "confirm": "Continue"
+    },
+    "new": {
+      "title": "Add New Level",
+      "description": "Adding a new level to curriculum \"{{name}}\".",
+      "nameLabel": "Level Name",
+      "orderLabel": "Level Order",
+      "rulesLabel": "Select Tajwid Rules",
+      "saveButton": "Save Level"
+    },
+    "edit": {
+      "title": "Edit Level",
+      "description": "Editing level \"{{name}}\""
+    }
+  },
+  "queryBuilder": {
+    "placeholder": "Your selected filters will appear here."
+  },
+  "options": {
+    "strictMode": "Exact Match Mode",
+    "strictModeTooltip": "Finds verses containing ONLY the selected rules."
+  },
+  "filterPanel": {
+    "title": "Tajwid Rules",
+    "searchPlaceholder": "Search for a rule...",
+    "others": "Others",
+    "noResults": "No rules found for \"{{term}}\"."
+  },
+  "resultsPanel": {
+    "found_one": "Found {{count}} verse:",
+    "found_other": "Found {{count}} verses:",
+    "initialTitle": "Start Your Search",
+    "initialDescription": "Select one or more tajwid rules in the left panel to see relevant verses.",
+    "noResultsTitle": "No Results Found",
+    "noResultsDescription": "Try changing or simplifying your filter combination to find results."
+  },
+  "verseCard": {
+    "rulesLabel": "Tajwid Rules Found:"
+  },
+  "verseDetailModal": {
+    "translationTabs": {
+      "indonesia": "Indonesia",
+      "english": "English"
+    },
+    "rulesLabel": "Tajwid Rules Found:",
+    "noRules": "No specific rules found in this verse."
+  }
+}

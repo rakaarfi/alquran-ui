@@ -1,0 +1,101 @@
+{
+  "appName": "Filter Tajwid Al-Quran",
+  "nav": {
+    "login": "Masuk",
+    "register": "Daftar",
+    "dashboard": "Dasbor",
+    "logout": "Keluar"
+  },
+  "dashboard": {
+    "overview": "Ringkasan",
+    "myCurriculums": "Kurikulum Saya",
+    "welcome": "Selamat datang, ",
+    "sessionDetails": "Detail Sesi:"
+  },
+  "curriculum": {
+    "title": "Kurikulum Saya",
+    "createNew": "Buat Baru",
+    "loading": "Memuat kurikulum...",
+    "error": "Error: {{message}}",
+    "created": "Dibuat",
+    "viewDetails": "Lihat Detail",
+    "noDescription": "Tidak ada deskripsi.",
+    "actions": {
+      "edit": "Ubah",
+      "delete": "Hapus"
+    },
+    "deleteDialog": {
+      "title": "Apakah Anda benar-benar yakin?",
+      "description": "Ini akan menghapus kurikulum \"{{name}}\" secara permanen beserta semua level di dalamnya. Aksi ini tidak dapat dibatalkan.",
+      "cancel": "Batal",
+      "confirm": "Hapus",
+      "success": "Berhasil menghapus kurikulum {{name}}",
+      "error": "Error menghapus kurikulum: {{message}}"
+    },
+    "new": {
+      "title": "Buat Kurikulum Baru",
+      "description": "Isi detail untuk kurikulum baru Anda.",
+      "nameLabel": "Nama Kurikulum",
+      "descriptionLabel": "Deskripsi (Opsional)",
+      "saveButton": "Simpan Kurikulum",
+      "savingButton": "Menyimpan..."
+    },
+    "edit": {
+      "title": "Ubah Kurikulum",
+      "description": "Perbarui detail kurikulum Anda.",
+      "saveButton": "Simpan Perubahan"
+    }
+  },
+  "level": {
+    "title": "Level",
+    "addNew": "Tambah Level Baru",
+    "deleteDialog": {
+      "description": "Aksi ini tidak dapat dibatalkan. Ini akan menghapus level \"{{name}}\" secara permanen.",
+      "confirm": "Lanjutkan"
+    },
+    "new": {
+      "title": "Tambah Level Baru",
+      "description": "Menambahkan level baru ke kurikulum \"{{name}}\".",
+      "nameLabel": "Nama Level",
+      "orderLabel": "Urutan Level",
+      "rulesLabel": "Pilih Aturan Tajwid",
+      "saveButton": "Simpan Level"
+    },
+    "edit": {
+      "title": "Ubah Level",
+      "description": "Mengubah level \"{{name}}\""
+    }
+  },
+  "queryBuilder": {
+    "placeholder": "Filter yang Anda pilih akan muncul di sini."
+  },
+  "options": {
+    "strictMode": "Mode Tepat",
+    "strictModeTooltip": "Temukan ayat yang HANYA mengandung aturan yang dipilih."
+  },
+  "filterPanel": {
+    "title": "Aturan Tajwid",
+    "searchPlaceholder": "Cari nama aturan...",
+    "others": "Lain-lain",
+    "noResults": "Aturan tidak ditemukan untuk \"{{term}}\"."
+  },
+  "resultsPanel": {
+    "found_one": "Ditemukan {{count}} ayat:",
+    "found_other": "Ditemukan {{count}} ayat:",
+    "initialTitle": "Mulai Pencarian Anda",
+    "initialDescription": "Pilih satu atau lebih aturan tajwid di panel kiri untuk melihat ayat-ayat yang relevan.",
+    "noResultsTitle": "Tidak Ada Hasil Ditemukan",
+    "noResultsDescription": "Coba ubah atau sederhanakan kombinasi filter Anda untuk menemukan hasil."
+  },
+  "verseCard": {
+    "rulesLabel": "Aturan Tajwid Ditemukan:"
+  },
+  "verseDetailModal": {
+    "translationTabs": {
+      "indonesia": "Indonesia",
+      "english": "Inggris"
+    },
+    "rulesLabel": "Aturan Tajwid Ditemukan:",
+    "noRules": "Tidak ada aturan spesifik yang ditemukan pada ayat ini."
+  }
+}

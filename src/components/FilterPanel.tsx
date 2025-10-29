@@ -9,6 +9,7 @@ import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
 import FilterPanelSkeleton from './FilterPanelSkeleton' // <-- TAMBAHKAN IMPORT INI
 import { SearchIcon } from 'lucide-react'
 import type { FilterMap, FilterItemType } from './QueryBuilder'
+import { useTranslation } from 'react-i18next'
 
 interface TajwidRule {
   id: number
@@ -35,6 +36,7 @@ interface FilterPanelProps {
 }
 
 export default function FilterPanel({ includeMap, excludeMap, onMapChange }: FilterPanelProps) {
+  const { t } = useTranslation();
   const { data: groupsData, isLoading: isLoadingGroups, isError: isErrorGroups, error: errorGroups } = useQuery({
     queryKey: ['ruleGroups'],
     queryFn: fetchRuleGroups,
@@ -128,13 +130,13 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
   
   return (
     <div>
-      <h2 className="text-lg font-bold mb-4">Tajwid Rules</h2>
+      <h2 className="text-lg font-bold mb-4">{t('filterPanel.title')}</h2>
 
       {/* --- INPUT PENCARIAN BARU --- */}
       <div className="relative mb-4">
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
         <Input
-          placeholder="Search for a rule..."
+          placeholder={t('filterPanel.searchPlaceholder')}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="pl-10"
@@ -181,7 +183,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
         
         {filteredIndividualRules.length > 0 && (
           <AccordionItem value="individual-rules">
-            <AccordionTrigger>Others</AccordionTrigger>
+            <AccordionTrigger>{t('filterPanel.others')}</AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col space-y-3 pl-4 pt-2">
                 {filteredIndividualRules.map((rule) => (
@@ -203,7 +205,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
 
       {/* Pesan jika tidak ada hasil pencarian */}
       {searchTerm && filteredGroups.length === 0 && filteredIndividualRules.length === 0 && (
-        <p className="text-sm text-gray-500 text-center mt-4">No rules found for "{searchTerm}".</p>
+        <p className="text-sm text-gray-500 text-center mt-4">{t('filterPanel.noResults', { term: searchTerm })}</p>
       )}
     </div>
   )
