@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, useSearch, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { KratosFlow, UiNode } from '@/types/kratos'
-import { createLoginFlow, updateFlow, toSession } from '@/api/kratos'
+import { createLoginFlow, updateFlow } from '@/api/kratos'
 import { useAuth } from '@/context/AuthContext'
 
 export const Route = createFileRoute('/login')({
@@ -12,17 +12,16 @@ function Login() {
   const navigate = useNavigate()
   const [flow, setFlow] = useState<KratosFlow | null>(null)
   const search = useSearch({ from: '/login' }) as { message?: string }
-  const { refetchSession } = useAuth()
+  const { session, refetchSession } = useAuth()
 
   useEffect(() => {
-    toSession().then(() => {
-      // Jika sudah ada sesi, langsung redirect
-      navigate({ to: '/dashboard', replace: true });
-    }).catch(() => {
-      // Jika tidak ada sesi, baru buat login flow
-      createLoginFlow().then(setFlow).catch(console.error);
-    })
-  }, [navigate])
+    if (session) {
+      navigate({ to: "/dashboard", replace: true });
+      return;
+    }
+    // Jika tidak ada sesi, baru buat login flow
+    createLoginFlow().then(setFlow).catch(console.error);
+  }, [navigate, session])
 
   if (!flow) {
     return <div className="text-center mt-10">Loading...</div>

@@ -7,6 +7,24 @@
     "logout": "Keluar",
     "filterTool": "Alat Filter"
   },
+  "freemium": {
+      "usage": "Digunakan: {{count}} dari {{limit}}",
+      "collectionLimitTooltip": "Anda telah mencapai batas koleksi untuk paket Gratis.",
+      "features": {
+        "collections": "Koleksi Tanpa Batas",
+        "verses": "Ayat Tanpa Batas per Koleksi"
+      }
+    },
+    "upgradeModal": {
+      "title": "Buka {{feature}} dengan Pro",
+      "description": "Tingkatkan akun Anda untuk mendapatkan akses ke semua fitur premium dan optimalkan alur kerja mengajar Anda.",
+      "proFeaturesTitle": "Dengan akun Pro, Anda mendapatkan:",
+      "feature1": "Koleksi dan ayat tanpa batas.",
+      "feature2": "Ekspor koleksi ke PDF & Word untuk siswa Anda.",
+      "feature3": "Pencarian teks tingkat lanjut.",
+      "feature4": "Bagikan koleksi dengan tautan publik.",
+      "cta": "Tingkatkan ke Pro (Segera Hadir)"
+    },
   "dashboard": {
     "overview": "Ringkasan",
     "myCurriculums": "Kurikulum Saya",

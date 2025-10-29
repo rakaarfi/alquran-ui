@@ -7,6 +7,24 @@
     "logout": "Logout",
     "filterTool": "Filter Tool"
   },
+  "freemium": {
+      "usage": "Usage: {{count}} of {{limit}}",
+      "collectionLimitTooltip": "You have reached the collection limit for the Free plan.",
+      "features": {
+        "collections": "Unlimited Collections",
+        "verses": "Unlimited Verses per Collection"
+      }
+    },
+    "upgradeModal": {
+      "title": "Unlock {{feature}} with Pro",
+      "description": "Upgrade your account to get access to all premium features and enhance your teaching workflow.",
+      "proFeaturesTitle": "With a Pro account, you get:",
+      "feature1": "Unlimited collections and verses.",
+      "feature2": "Export collections to PDF & Word for your students.",
+      "feature3": "Advanced full-text search.",
+      "feature4": "Share collections with a public link.",
+      "cta": "Upgrade to Pro (Coming Soon)"
+    },
   "dashboard": {
     "overview": "Overview",
     "myCurriculums": "My Curriculums",
