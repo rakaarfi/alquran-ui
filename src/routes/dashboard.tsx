@@ -32,6 +32,10 @@ function DashboardLayout() {
             <BookMarkedIcon className="h-4 w-4" />
             <span>{t('dashboard.myCurriculums')}</span>
           </Link>
+          <Link to="/dashboard/collections" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
+            <BookMarkedIcon className="h-4 w-4" />
+            <span>{t('dashboard.myCollections')}</span>
+          </Link>
         </nav>
       </aside>
       <main className="flex-1 overflow-y-auto p-6 bg-gray-100">

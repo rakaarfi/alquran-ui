@@ -10,6 +10,7 @@
   "dashboard": {
     "overview": "Ringkasan",
     "myCurriculums": "Kurikulum Saya",
+    "myCollections": "Koleksi Saya",
     "welcome": "Selamat datang, ",
     "sessionDetails": "Detail Sesi:",
     "stats": {
@@ -22,6 +23,32 @@
       "title": "Akses Cepat",
       "newCurriculum": "Buat Kurikulum Baru",
       "goToFilter": "Buka Alat Filter"
+    }
+  },
+  "collection": {
+    "title": "Koleksi Saya",
+    "createNew": "Buat Baru",
+    "loading": "Memuat koleksi...",
+    "error": "Error: {{message}}",
+    "created": "Dibuat",
+    "viewDetails": "Lihat Detail",
+    "noDescription": "Tidak ada deskripsi.",
+    "empty": {
+      "title": "Belum Ada Koleksi",
+      "description": "Anda belum membuat koleksi ayat apapun.",
+      "cta": "Buat Koleksi Pertama Anda"
+    },
+    "new": {
+      "title": "Buat Koleksi Baru",
+      "description": "Beri nama dan deskripsi (opsional) untuk koleksi baru Anda.",
+      "nameLabel": "Nama Koleksi",
+      "descriptionLabel": "Deskripsi (Opsional)",
+      "saveButton": "Simpan Koleksi",
+      "savingButton": "Menyimpan..."
+    },
+    "toast": {
+      "createdSuccess": "Koleksi berhasil dibuat!",
+      "createdError": "Gagal membuat koleksi"
     }
   },
   "curriculum": {

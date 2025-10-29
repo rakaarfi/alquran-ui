@@ -10,6 +10,7 @@
   "dashboard": {
     "overview": "Overview",
     "myCurriculums": "My Curriculums",
+    "myCollections": "My Collections",
     "welcome": "Welcome, ",
     "sessionDetails": "Session Details:",
     "stats": {
@@ -22,6 +23,32 @@
       "title": "Quick Access",
       "newCurriculum": "Create New Curriculum",
       "goToFilter": "Open Filter Tool"
+    }
+  },
+  "collection": {
+    "title": "My Collections",
+    "createNew": "Create New",
+    "loading": "Loading collections...",
+    "error": "Error: {{message}}",
+    "created": "Created",
+    "viewDetails": "View Details",
+    "noDescription": "No description provided.",
+    "empty": {
+      "title": "No Collections Yet",
+      "description": "You haven't created any collections of verses.",
+      "cta": "Create Your First Collection"
+    },
+    "new": {
+      "title": "Create New Collection",
+      "description": "Give your new collection a name and an optional description.",
+      "nameLabel": "Collection Name",
+      "descriptionLabel": "Description (Optional)",
+      "saveButton": "Save Collection",
+      "savingButton": "Saving..."
+    },
+    "toast": {
+      "createdSuccess": "Collection created successfully!",
+      "createdError": "Failed to create collection"
     }
   },
   "curriculum": {
