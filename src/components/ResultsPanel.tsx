@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import type { PaginatedApiResponse } from '@/types/api'
+import type { PaginatedApiResponse, Collection } from '@/types/api'
 import VerseCard from './VerseCard'
 import VerseCardSkeleton from './VerseCardSkeleton'
 import EmptyState from './EmptyState'
@@ -25,6 +25,9 @@ interface ResultsPanelProps {
   isDebouncing: boolean
   currentPage: number
   onPageChange: (page: number) => void
+  collections: Collection[] | undefined
+  onAddToCollection: ({ collectionId, verseId }: { collectionId: number; verseId: number }) => void
+  isAddingToCollection: boolean
 }
 
 async function fetchFilteredVerses(
@@ -46,7 +49,7 @@ async function fetchFilteredVerses(
   return res.json()
 }
 
-export default function ResultsPanel({ includeParams, excludeParams, isStrict, isDebouncing, currentPage, onPageChange }: ResultsPanelProps) {
+export default function ResultsPanel({ includeParams, excludeParams, isStrict, isDebouncing, currentPage, onPageChange, collections, onAddToCollection, isAddingToCollection }: ResultsPanelProps) {
   const { t } = useTranslation();
   const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null);
 
@@ -86,6 +89,9 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
               key={unit.id} 
               unit={unit} 
               activeFilters={includeParams} 
+              collections={collections}
+              onAddToCollection={onAddToCollection}
+              isAddingToCollection={isAddingToCollection}
               onClick={() => setSelectedVerseId(unit.verse_id)}
             />
           ))}

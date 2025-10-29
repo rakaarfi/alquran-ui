@@ -1,5 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useMemo, useEffect } from 'react'
+import { useQuery, useMutation } from '@tanstack/react-query'
+import { authenticatedFetch } from '@/api/client'
+import type { Collection } from '@/types/api'
+import { useAuth } from '@/context/AuthContext'
+import { toast } from 'sonner'
 import FilterPanel from '@/components/FilterPanel'
 import ResultsPanel from '@/components/ResultsPanel'
 import QueryBuilder, { type FilterMap } from '@/components/QueryBuilder'
@@ -16,8 +21,25 @@ export const Route = createFileRoute('/')({
   component: Index,
 })
 
+// --- API Functions ---
+const getCollections = (): Promise<Collection[]> => authenticatedFetch('/collections');
+
+// Tipe data untuk respons potensial dari API
+type AddVerseResponse = {
+  status?: string;
+  message?: string;
+} | null;
+
+const addVerseToCollection = ({ collectionId, verseId }: { collectionId: number, verseId: number }): Promise<AddVerseResponse> => {
+  return authenticatedFetch(`/collections/${collectionId}/verses`, {
+    method: 'POST',
+    body: JSON.stringify({ verse_id: verseId }),
+  });
+}
+
 function Index() {
   const { t } = useTranslation();
+  const { session } = useAuth();
   const [filters, setFilters] = useState<{ include: FilterMap; exclude: FilterMap }>({
     include: new Map(),
     exclude: new Map(),
@@ -26,6 +48,29 @@ function Index() {
   const [isDebouncing, setIsDebouncing] = useState(false);
   const debouncedFilters = useDebounce(filters, 500);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const { data: collections } = useQuery({
+    queryKey: ['collections'],
+    queryFn: getCollections,
+    enabled: !!session,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  // --- LOGIKA MUTATION YANG DIPERBARUI ---
+  const addToCollectionMutation = useMutation({
+    mutationFn: addVerseToCollection,
+    onSuccess: (data) => {
+      // Periksa data yang dikembalikan dari API
+      if (data?.status === 'exists') {
+        toast.info(t('verseCard.toast.alreadyExists'));
+      } else {
+        toast.success(t('verseCard.toast.addedSuccess'));
+      }
+    },
+    onError: (err) => {
+      toast.error(`${t('verseCard.toast.addedError')}: ${err.message}`);
+    },
+  });
 
   useEffect(() => {
     setIsDebouncing(true);
@@ -98,6 +143,9 @@ function Index() {
               isDebouncing={isDebouncing}
               currentPage={currentPage}
               onPageChange={setCurrentPage}
+              collections={session ? collections : undefined}
+              onAddToCollection={addToCollectionMutation.mutate}
+              isAddingToCollection={addToCollectionMutation.isPending}
             />
           </main>
         </div>
@@ -121,6 +169,9 @@ function Index() {
           isDebouncing={isDebouncing}
           currentPage={currentPage}
           onPageChange={setCurrentPage}
+          collections={session ? collections : undefined}
+          onAddToCollection={addToCollectionMutation.mutate}
+          isAddingToCollection={addToCollectionMutation.isPending}
         />
       </main>
     </div>

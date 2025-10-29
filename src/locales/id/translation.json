@@ -150,7 +150,14 @@
     "noResultsDescription": "Coba ubah atau sederhanakan kombinasi filter Anda untuk menemukan hasil."
   },
   "verseCard": {
-    "rulesLabel": "Aturan Tajwid Ditemukan:"
+    "rulesLabel": "Aturan Tajwid Ditemukan:",
+    "addToCollection": "Simpan ke Koleksi",
+    "createCollectionPrompt": "Buat koleksi baru...",
+    "toast": {
+      "addedSuccess": "Ayat berhasil ditambahkan ke koleksi!",
+      "addedError": "Gagal menambahkan ayat",
+      "alreadyExists": "Ayat ini sudah ada di dalam koleksi."
+    }
   },
   "verseDetailModal": {
     "translationTabs": {

@@ -150,7 +150,14 @@
     "noResultsDescription": "Try changing or simplifying your filter combination to find results."
   },
   "verseCard": {
-    "rulesLabel": "Aturan Tajwid Ditemukan:"
+    "rulesLabel": "Aturan Tajwid Ditemukan:",
+    "addToCollection": "Add to Collection",
+    "createCollectionPrompt": "Create a new collection...",
+    "toast": {
+      "addedSuccess": "Verse added to collection!",
+      "addedError": "Failed to add verse",
+      "alreadyExists": "This verse is already in the collection."
+    }
   },
   "verseDetailModal": {
     "translationTabs": {
