@@ -27,7 +27,6 @@ export interface PaginatedApiResponse {
   data: LearningUnit[]
   meta: PaginationMeta
 }
-
 export interface Curriculum {
   id: number;
   user_id: string;
@@ -52,4 +51,16 @@ export interface Level {
 export interface TajwidRule {
   id: number;
   rule_name: string;
+}
+
+export interface VerseDetail {
+  id: number;
+  surah_id: number;
+  verse_number: number;
+  text_uthmani: string;
+  translation_id: string;
+  translation_en: string;
+  surah_name: string;
+  surah_arabic_name: string;
+  tajwid_rules: string[];
 }

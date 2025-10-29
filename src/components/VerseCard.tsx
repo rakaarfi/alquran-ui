@@ -5,14 +5,15 @@ import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
 interface VerseCardProps {
   unit: LearningUnit
   activeFilters: string[] // <-- TERIMA PROP BARU INI
+  onClick: () => void;
 }
 
-export default function VerseCard({ unit, activeFilters }: VerseCardProps) {
+export default function VerseCard({ unit, activeFilters, onClick }: VerseCardProps) {
   // Buat Set untuk pencarian yang lebih cepat
   const activeFilterSet = new Set(activeFilters)
 
   return (
-    <div className="border rounded-lg p-4 mb-4 bg-white shadow-sm">
+    <div className="border rounded-lg p-4 mb-4 bg-white shadow-sm hover:shadow-md hover:border-blue-300 transition-all cursor-pointer" onClick={onClick}>
       {/* --- NEW: Verse reference header --- */}
       <div className="mb-3 pb-2 border-b">
         <h4 className="font-semibold text-gray-800">

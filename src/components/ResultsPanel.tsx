@@ -1,10 +1,10 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { PaginatedApiResponse } from '@/types/api'
 import VerseCard from './VerseCard'
 import VerseCardSkeleton from './VerseCardSkeleton'
 import EmptyState from './EmptyState'
 import { Skeleton } from "@/components/ui/skeleton"
-import { cn } from '@/lib/utils'
 import {
   Pagination,
   PaginationContent,
@@ -14,17 +14,21 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
+import VerseDetailModal from './VerseDetailModal'
 
 interface ResultsPanelProps {
   includeParams: string[]
   excludeParams: string[]
   isStrict: boolean
-  isDebouncing: boolean // Prop ini sekarang menjadi kunci utama
+  isDebouncing: boolean
   currentPage: number
   onPageChange: (page: number) => void
 }
 
-async function fetchFilteredVerses({ includeParams, excludeParams, isStrict, currentPage }: Omit<ResultsPanelProps, 'onPageChange' | 'isDebouncing'>): Promise<PaginatedApiResponse> {
+async function fetchFilteredVerses(
+  { includeParams, excludeParams, isStrict, currentPage }: Omit<ResultsPanelProps, 'onPageChange' | 'isDebouncing'>
+): Promise<PaginatedApiResponse> {
   if (includeParams.length === 0 && excludeParams.length === 0) {
     return { data: [], meta: { total_items: 0, total_pages: 0, current_page: 1, per_page: 10 } }
   }
@@ -37,13 +41,13 @@ async function fetchFilteredVerses({ includeParams, excludeParams, isStrict, cur
   params.append('limit', '10')
 
   const res = await fetch(`http://localhost:3000/api/v1/filter?${params.toString()}`)
-  if (!res.ok) {
-    throw new Error('Network response was not ok')
-  }
+  if (!res.ok) { throw new Error('Network response was not ok') }
   return res.json()
 }
 
 export default function ResultsPanel({ includeParams, excludeParams, isStrict, isDebouncing, currentPage, onPageChange }: ResultsPanelProps) {
+  const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null);
+
   const { data, isError, error, isFetching } = useQuery({
     queryKey: ['filteredVerses', { includeParams, excludeParams, isStrict, currentPage }],
     queryFn: () => fetchFilteredVerses({ includeParams, excludeParams, isStrict, currentPage }),
@@ -57,41 +61,31 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
       onPageChange(newPage);
     }
   }
-
+  
   const renderContent = () => {
-    // Priority 1: Handle errors first.
-    if (isError) {
-      return <p className="text-red-500">Error: {error.message}</p>
-    }
-
-    // Priority 2: Show skeleton INSTANTLY if debouncing, or if it's the initial fetch.
-    // isFetching without isDebouncing covers pagination clicks.
+    if (isError) return <p className="text-red-500">Error: {error.message}</p>
     if (isDebouncing || (isFetching && !data)) {
       return (
         <div>
           <h3 className="text-lg font-bold mb-4"><Skeleton className="h-7 w-48" /></h3>
-          <VerseCardSkeleton />
-          <VerseCardSkeleton />
-          <VerseCardSkeleton />
+          <VerseCardSkeleton /><VerseCardSkeleton /><VerseCardSkeleton />
         </div>
       )
     }
+    if (!hasActiveFilter) return <EmptyState type="initial" />
+    if (data?.data.length === 0) return <EmptyState type="no-results" />
     
-    // Priority 3: Handle empty/initial states when not loading.
-    if (!hasActiveFilter) {
-      return <EmptyState type="initial" />
-    }
-    if (data?.data.length === 0) {
-      return <EmptyState type="no-results" />
-    }
-    
-    // Priority 4: Show the actual data.
-    if (data && data.data.length > 0) {
+    if (data?.data) {
       return (
         <div>
-          <h3 className="text-lg font-bold mb-4">Ditemukan {data.meta.total_items} ayat:</h3>
+          <h3 className="text-lg font-bold mb-4">Found {data.meta.total_items} verses:</h3>
           {data.data.map(unit => (
-            <VerseCard key={unit.id} unit={unit} activeFilters={includeParams} />
+            <VerseCard 
+              key={unit.id} 
+              unit={unit} 
+              activeFilters={includeParams} 
+              onClick={() => setSelectedVerseId(unit.verse_id)}
+            />
           ))}
           
           {data.meta.total_pages > 1 && (
@@ -101,12 +95,13 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
                   <PaginationItem>
                     <PaginationPrevious 
                       href="#" 
-                      onClick={(e) => { e.preventDefault(); handlePageChange(currentPage - 1) }}
-                      className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(currentPage - 1);
+                      }} 
+                      className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''} 
                     />
                   </PaginationItem>
-
-                  {/* Simplified page numbers for now */}
                   <PaginationItem>
                     <PaginationLink href="#" isActive>
                       {currentPage}
@@ -114,29 +109,43 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
                   </PaginationItem>
                   {data.meta.total_pages > currentPage && (
                     <PaginationItem>
-                      <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1) }}>
+                      <PaginationLink 
+                        href="#" 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handlePageChange(currentPage + 1);
+                        }}
+                      >
                         {currentPage + 1}
                       </PaginationLink>
                     </PaginationItem>
                   )}
                   {data.meta.total_pages > currentPage + 2 && (
-                     <PaginationItem>
+                    <PaginationItem>
                       <PaginationEllipsis />
                     </PaginationItem>
                   )}
-                   {data.meta.total_pages > currentPage + 1 && data.meta.total_pages !== currentPage +1 && (
+                  {data.meta.total_pages > currentPage + 1 && data.meta.total_pages !== currentPage + 1 && (
                     <PaginationItem>
-                      <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(data.meta.total_pages) }}>
+                      <PaginationLink 
+                        href="#" 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handlePageChange(data.meta.total_pages);
+                        }}
+                      >
                         {data.meta.total_pages}
                       </PaginationLink>
                     </PaginationItem>
                   )}
-
                   <PaginationItem>
                     <PaginationNext 
                       href="#" 
-                      onClick={(e) => { e.preventDefault(); handlePageChange(currentPage + 1) }}
-                      className={currentPage === data.meta.total_pages ? 'pointer-events-none opacity-50' : ''}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(currentPage + 1);
+                      }} 
+                      className={currentPage === data.meta.total_pages ? 'pointer-events-none opacity-50' : ''} 
                     />
                   </PaginationItem>
                 </PaginationContent>
@@ -146,14 +155,17 @@ export default function ResultsPanel({ includeParams, excludeParams, isStrict, i
         </div>
       )
     }
-    
-    return null; // Fallback
+    return null;
   }
 
   return (
-    // We no longer need the opacity effect as we are now showing a skeleton instantly.
-    <div className="relative">
+    <>
       {renderContent()}
-    </div>
+      <Dialog open={!!selectedVerseId} onOpenChange={(open) => !open && setSelectedVerseId(null)}>
+        <DialogContent className="sm:max-w-3xl">
+          {selectedVerseId && <VerseDetailModal verseId={selectedVerseId} />}
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
