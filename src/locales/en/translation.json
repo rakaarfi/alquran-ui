@@ -69,6 +69,12 @@
         "cta": "Find More Verses"
       }
     },
+    "edit": {
+      "title": "Edit Collection",
+      "description": "Update the name and description for your collection.",
+      "saveButton": "Save Changes",
+      "savingButton": "Saving..."
+    },
     "deleteDialog": {
       "title": "Are you sure?",
       "description": {
@@ -79,10 +85,14 @@
       "confirm": "Delete"
     },
     "toast": {
+      "createdSuccess": "Collection created successfully!",
+      "createdError": "Failed to create collection",
       "deletedSuccess": "Collection deleted successfully.",
       "deletedError": "Failed to delete collection",
       "verseRemovedSuccess": "Verse removed from collection.",
-      "verseRemovedError": "Failed to remove verse"
+      "verseRemovedError": "Failed to remove verse",
+      "updatedSuccess": "Collection updated successfully!",
+      "updatedError": "Failed to update collection"
     }
   },
   "curriculum": {

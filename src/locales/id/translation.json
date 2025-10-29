@@ -55,9 +55,9 @@
     "notFound": "Koleksi tidak ditemukan.",
     "detail": {
       "empty": {
-          "title": "Koleksi Ini Kosong",
-          "description": "Tambahkan ayat dari alat filter untuk memulai.",
-          "cta": "Buka Alat Filter"
+        "title": "Koleksi Ini Kosong",
+        "description": "Tambahkan ayat dari alat filter untuk memulai.",
+        "cta": "Buka Alat Filter"
       },
       "guide": {
         "title": "Cara Menambahkan Ayat ke Koleksi Ini",
@@ -69,20 +69,30 @@
         "cta": "Cari Ayat Lain"
       }
     },
+    "edit": {
+      "title": "Ubah Koleksi",
+      "description": "Perbarui nama dan deskripsi untuk koleksi Anda.",
+      "saveButton": "Simpan Perubahan",
+      "savingButton": "Menyimpan..."
+    },
     "deleteDialog": {
       "title": "Apakah Anda yakin?",
       "description": {
-          "collection": "Ini akan menghapus koleksi \"{{name}}\" secara permanen beserta semua ayat di dalamnya. Aksi ini tidak dapat dibatalkan.",
-          "verse": "Ini akan menghapus ayat {{surah}}:{{verse}} dari koleksi ini."
+        "collection": "Ini akan menghapus koleksi \"{{name}}\" secara permanen beserta semua ayat di dalamnya. Aksi ini tidak dapat dibatalkan.",
+        "verse": "Ini akan menghapus ayat {{surah}}:{{verse}} dari koleksi ini."
       },
       "cancel": "Batal",
       "confirm": "Hapus"
     },
     "toast": {
+      "createdSuccess": "Koleksi berhasil dibuat!",
+      "createdError": "Gagal membuat koleksi",
       "deletedSuccess": "Koleksi berhasil dihapus.",
       "deletedError": "Gagal menghapus koleksi",
       "verseRemovedSuccess": "Ayat berhasil dihapus dari koleksi.",
-      "verseRemovedError": "Gagal menghapus ayat"
+      "verseRemovedError": "Gagal menghapus ayat",
+      "updatedSuccess": "Koleksi berhasil diperbarui!",
+      "updatedError": "Gagal memperbarui koleksi"
     }
   },
   "curriculum": {

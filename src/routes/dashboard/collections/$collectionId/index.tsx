@@ -102,8 +102,10 @@ function CollectionDetailPage() {
                 <p className="text-lg text-gray-600 mt-1">{collection.description}</p>
             </div>
             <div className="flex gap-2">
-                <Button variant="outline" size="sm" disabled>
-                    <PencilIcon className="mr-2 h-4 w-4" />{t('collection.actions.edit')}
+                <Button asChild variant="outline" size="sm">
+                    <Link to="/dashboard/collections/$collectionId/edit" params={{ collectionId }}>
+                        <PencilIcon className="mr-2 h-4 w-4" />{t('collection.actions.edit')}
+                    </Link>
                 </Button>
                 <Button variant="destructive" size="sm" onClick={openDeleteCollectionDialog}>
                     <Trash2Icon className="mr-2 h-4 w-4" />{t('collection.actions.delete')}

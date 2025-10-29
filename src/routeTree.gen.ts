@@ -25,6 +25,7 @@ import { Route as DashboardCollectionsCollectionIdRouteImport } from './routes/d
 import { Route as DashboardCurriculumsCurriculumIdIndexRouteImport } from './routes/dashboard/curriculums/$curriculumId/index'
 import { Route as DashboardCollectionsCollectionIdIndexRouteImport } from './routes/dashboard/collections/$collectionId/index'
 import { Route as DashboardCurriculumsCurriculumIdEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/edit'
+import { Route as DashboardCollectionsCollectionIdEditRouteImport } from './routes/dashboard/collections/$collectionId/edit'
 import { Route as DashboardCurriculumsCurriculumIdLevelsNewRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/new'
 import { Route as DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
 
@@ -115,6 +116,12 @@ const DashboardCurriculumsCurriculumIdEditRoute =
     path: '/edit',
     getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
   } as any)
+const DashboardCollectionsCollectionIdEditRoute =
+  DashboardCollectionsCollectionIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => DashboardCollectionsCollectionIdRoute,
+  } as any)
 const DashboardCurriculumsCurriculumIdLevelsNewRoute =
   DashboardCurriculumsCurriculumIdLevelsNewRouteImport.update({
     id: '/levels/new',
@@ -142,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
   '/dashboard/collections/': typeof DashboardCollectionsIndexRoute
   '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
+  '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
   '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
   '/dashboard/collections/$collectionId/': typeof DashboardCollectionsCollectionIdIndexRoute
   '/dashboard/curriculums/$curriculumId/': typeof DashboardCurriculumsCurriculumIdIndexRoute
@@ -157,6 +165,7 @@ export interface FileRoutesByTo {
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
   '/dashboard/collections': typeof DashboardCollectionsIndexRoute
   '/dashboard/curriculums': typeof DashboardCurriculumsIndexRoute
+  '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
   '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdIndexRoute
   '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdIndexRoute
@@ -178,6 +187,7 @@ export interface FileRoutesById {
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
   '/dashboard/collections/': typeof DashboardCollectionsIndexRoute
   '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
+  '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
   '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
   '/dashboard/collections/$collectionId/': typeof DashboardCollectionsCollectionIdIndexRoute
   '/dashboard/curriculums/$curriculumId/': typeof DashboardCurriculumsCurriculumIdIndexRoute
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/dashboard/curriculums/new'
     | '/dashboard/collections/'
     | '/dashboard/curriculums/'
+    | '/dashboard/collections/$collectionId/edit'
     | '/dashboard/curriculums/$curriculumId/edit'
     | '/dashboard/collections/$collectionId/'
     | '/dashboard/curriculums/$curriculumId/'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/dashboard/curriculums/new'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
+    | '/dashboard/collections/$collectionId/edit'
     | '/dashboard/curriculums/$curriculumId/edit'
     | '/dashboard/collections/$collectionId'
     | '/dashboard/curriculums/$curriculumId'
@@ -235,6 +247,7 @@ export interface FileRouteTypes {
     | '/dashboard/curriculums/new'
     | '/dashboard/collections/'
     | '/dashboard/curriculums/'
+    | '/dashboard/collections/$collectionId/edit'
     | '/dashboard/curriculums/$curriculumId/edit'
     | '/dashboard/collections/$collectionId/'
     | '/dashboard/curriculums/$curriculumId/'
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCurriculumsCurriculumIdEditRouteImport
       parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
     }
+    '/dashboard/collections/$collectionId/edit': {
+      id: '/dashboard/collections/$collectionId/edit'
+      path: '/edit'
+      fullPath: '/dashboard/collections/$collectionId/edit'
+      preLoaderRoute: typeof DashboardCollectionsCollectionIdEditRouteImport
+      parentRoute: typeof DashboardCollectionsCollectionIdRoute
+    }
     '/dashboard/curriculums/$curriculumId/levels/new': {
       id: '/dashboard/curriculums/$curriculumId/levels/new'
       path: '/levels/new'
@@ -381,11 +401,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface DashboardCollectionsCollectionIdRouteChildren {
+  DashboardCollectionsCollectionIdEditRoute: typeof DashboardCollectionsCollectionIdEditRoute
   DashboardCollectionsCollectionIdIndexRoute: typeof DashboardCollectionsCollectionIdIndexRoute
 }
 
 const DashboardCollectionsCollectionIdRouteChildren: DashboardCollectionsCollectionIdRouteChildren =
   {
+    DashboardCollectionsCollectionIdEditRoute:
+      DashboardCollectionsCollectionIdEditRoute,
     DashboardCollectionsCollectionIdIndexRoute:
       DashboardCollectionsCollectionIdIndexRoute,
   }
