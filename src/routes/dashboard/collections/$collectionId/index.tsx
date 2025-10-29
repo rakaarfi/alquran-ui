@@ -19,19 +19,19 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Badge } from '@/components/ui/badge'
 import { humanizeRuleName } from '@/lib/utils'
+import { EmptyStateWithGuide } from '@/components/EmptyStateWithGuide'
+import { InfoCard } from '@/components/InfoCard'
 
 export const Route = createFileRoute('/dashboard/collections/$collectionId/')({
   component: CollectionDetailPage,
 })
 
-// --- Fetcher Functions ---
 const getCollectionDetails = (id: string): Promise<Collection> => authenticatedFetch(`/collections/${id}`);
 const deleteCollection = (id: string): Promise<null> => authenticatedFetch(`/collections/${id}`, { method: 'DELETE' });
 const removeVerseFromCollection = ({ collectionId, verseId }: { collectionId: string, verseId: number }): Promise<null> => {
   return authenticatedFetch(`/collections/${collectionId}/verses/${verseId}`, { method: 'DELETE' });
 }
 
-// --- Tipe untuk State Dialog ---
 type DialogTarget = 
   | { type: 'collection' }
   | { type: 'verse'; item: VerseDetail };
@@ -42,17 +42,14 @@ function CollectionDetailPage() {
   const { collectionId } = Route.useParams();
   const queryClient = useQueryClient();
 
-  // --- REFAKTOR STATE DIALOG ---
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [dialogTarget, setDialogTarget] = useState<DialogTarget | null>(null);
 
-  // --- Queries ---
   const { data: collection, isLoading, isError, error } = useQuery({
     queryKey: ['collection', collectionId],
     queryFn: () => getCollectionDetails(collectionId),
   });
 
-  // --- Mutations ---
   const deleteCollectionMutation = useMutation({
     mutationFn: deleteCollection,
     onSuccess: () => {
@@ -74,7 +71,6 @@ function CollectionDetailPage() {
     onSettled: () => setIsDialogOpen(false),
   });
   
-  // --- Helper Functions to open dialog ---
   const openDeleteCollectionDialog = () => {
     setDialogTarget({ type: 'collection' });
     setIsDialogOpen(true);
@@ -85,7 +81,6 @@ function CollectionDetailPage() {
     setIsDialogOpen(true);
   }
 
-  // --- Render Logic ---
   if (isLoading) return <div>{t('collection.loading')}</div>
   if (isError) return <p className="text-red-500">{t('collection.error', { message: error.message })}</p>
   if (!collection) return <p>{t('collection.notFound')}</p>
@@ -117,9 +112,14 @@ function CollectionDetailPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold border-b pb-2">
-            {t('collection.versesTitle', { count: verses.length })}
-          </h2>
+          {verses.length > 0 && (
+            <>
+              <InfoCard />
+              <h2 className="text-2xl font-semibold border-b pb-2 !mt-6">
+                {t('collection.versesTitle', { count: verses.length })}
+              </h2>
+            </>
+          )}
           
           {verses.length > 0 ? (
             <div className="space-y-4">
@@ -150,18 +150,11 @@ function CollectionDetailPage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 border-2 border-dashed rounded-lg">
-                <h3 className="text-lg font-semibold">{t('collection.detail.empty.title')}</h3>
-                <p className="text-gray-500 mt-2">{t('collection.detail.empty.description')}</p>
-                <Button asChild className="mt-4" variant="outline">
-                    <Link to="/">{t('collection.detail.empty.cta')}</Link>
-                </Button>
-            </div>
+            <EmptyStateWithGuide />
           )}
         </div>
       </div>
 
-      {/* --- Dialog dengan Logika Baru --- */}
       <AlertDialog 
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
@@ -169,9 +162,7 @@ function CollectionDetailPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('collection.deleteDialog.title')}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {dialogDescription}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{dialogDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t('collection.deleteDialog.cancel')}</AlertDialogCancel>

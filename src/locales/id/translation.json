@@ -58,6 +58,15 @@
           "title": "Koleksi Ini Kosong",
           "description": "Tambahkan ayat dari alat filter untuk memulai.",
           "cta": "Buka Alat Filter"
+      },
+      "guide": {
+        "title": "Cara Menambahkan Ayat ke Koleksi Ini",
+        "step1": "Buka Alat Filter untuk mencari ayat dengan aturan tajwid tertentu.",
+        "step2": "Klik tombol <b>+ Simpan ke Koleksi</b> pada kartu ayat mana pun dan pilih nama koleksi ini."
+      },
+      "infoCard": {
+        "text": "Mencari contoh lainnya?",
+        "cta": "Cari Ayat Lain"
       }
     },
     "deleteDialog": {

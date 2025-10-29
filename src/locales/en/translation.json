@@ -58,6 +58,15 @@
           "title": "This Collection is Empty",
           "description": "Add verses from the filter tool to get started.",
           "cta": "Go to Filter Tool"
+      },
+      "guide": {
+        "title": "How to Add Verses to This Collection",
+        "step1": "Go to the Filter Tool to search for verses with specific tajwid rules.",
+        "step2": "Click the <b>+ Add to Collection</b> button on any verse card and select the name of this collection."
+      },
+      "infoCard": {
+        "text": "Looking for more examples?",
+        "cta": "Find More Verses"
       }
     },
     "deleteDialog": {
