@@ -145,3 +145,16 @@ code {
     scrollbar-gutter: stable;
   }
 }
+
+/* Custom Font Face for Arabic Text */
+@font-face {
+  font-family: 'KFGQPC Uthmanic Script HAFS';
+  src: url('/fonts/KFGQPC-Uthmanic-Script-HAFS-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-arabic {
+  font-family: 'KFGQPC Uthmanic Script HAFS', serif;
+}

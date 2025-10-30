@@ -6,7 +6,7 @@ import type { Collection, VerseDetail } from '@/types/api'
 import { Button } from '@/components/ui/button'
 import { toast } from "sonner"
 import { useTranslation } from 'react-i18next'
-import { Trash2Icon, PencilIcon, XCircleIcon } from 'lucide-react'
+import { Trash2Icon, PencilIcon, XCircleIcon, DownloadIcon } from 'lucide-react'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,6 +21,7 @@ import { Badge } from '@/components/ui/badge'
 import { humanizeRuleName } from '@/lib/utils'
 import { EmptyStateWithGuide } from '@/components/EmptyStateWithGuide'
 import { InfoCard } from '@/components/InfoCard'
+import { ExportModal } from '@/components/ExportModal' // <-- Import baru
 
 export const Route = createFileRoute('/dashboard/collections/$collectionId/')({
   component: CollectionDetailPage,
@@ -31,19 +32,16 @@ const deleteCollection = (id: string): Promise<null> => authenticatedFetch(`/col
 const removeVerseFromCollection = ({ collectionId, verseId }: { collectionId: string, verseId: number }): Promise<null> => {
   return authenticatedFetch(`/collections/${collectionId}/verses/${verseId}`, { method: 'DELETE' });
 }
-
-type DialogTarget = 
-  | { type: 'collection' }
-  | { type: 'verse'; item: VerseDetail };
+type DialogTarget = | { type: 'collection' } | { type: 'verse'; item: VerseDetail };
 
 function CollectionDetailPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { collectionId } = Route.useParams();
   const queryClient = useQueryClient();
-
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [dialogTarget, setDialogTarget] = useState<DialogTarget | null>(null);
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false); // <-- State baru untuk modal ekspor
 
   const { data: collection, isLoading, isError, error } = useQuery({
     queryKey: ['collection', collectionId],
@@ -58,7 +56,7 @@ function CollectionDetailPage() {
       navigate({ to: '/dashboard/collections' });
     },
     onError: (err) => toast.error(`${t('collection.toast.deletedError')}: ${err.message}`),
-    onSettled: () => setIsDialogOpen(false),
+    onSettled: () => setIsDeleteDialogOpen(false),
   });
 
   const removeVerseMutation = useMutation({
@@ -68,17 +66,12 @@ function CollectionDetailPage() {
       toast.success(t('collection.toast.verseRemovedSuccess'));
     },
     onError: (err) => toast.error(`${t('collection.toast.verseRemovedError')}: ${err.message}`),
-    onSettled: () => setIsDialogOpen(false),
+    onSettled: () => setIsDeleteDialogOpen(false),
   });
-  
-  const openDeleteCollectionDialog = () => {
-    setDialogTarget({ type: 'collection' });
-    setIsDialogOpen(true);
-  }
 
-  const openRemoveVerseDialog = (verse: VerseDetail) => {
-    setDialogTarget({ type: 'verse', item: verse });
-    setIsDialogOpen(true);
+  const openDeleteDialog = (target: DialogTarget) => {
+    setDialogTarget(target);
+    setIsDeleteDialogOpen(true);
   }
 
   if (isLoading) return <div>{t('collection.loading')}</div>
@@ -86,33 +79,30 @@ function CollectionDetailPage() {
   if (!collection) return <p>{t('collection.notFound')}</p>
 
   const verses = collection.verses || [];
-  
-  const dialogDescription = dialogTarget?.type === 'collection'
-    ? t('collection.deleteDialog.description.collection', { name: collection.name })
-    : dialogTarget?.type === 'verse'
-    ? t('collection.deleteDialog.description.verse', { surah: dialogTarget.item.surah_name, verse: dialogTarget.item.verse_number })
-    : '';
+  const dialogDescription = dialogTarget?.type === 'collection' ? t('collection.deleteDialog.description.collection', { name: collection.name }) : dialogTarget?.type === 'verse' ? t('collection.deleteDialog.description.verse', { surah: dialogTarget.item.surah_name, verse: dialogTarget.item.verse_number }) : '';
 
   return (
     <>
       <div className="space-y-6">
         <div className="flex justify-between items-start">
-            <div>
-                <h1 className="text-3xl font-bold">{collection.name}</h1>
-                <p className="text-lg text-gray-600 mt-1">{collection.description}</p>
-            </div>
-            <div className="flex gap-2">
-                <Button asChild variant="outline" size="sm">
-                    <Link to="/dashboard/collections/$collectionId/edit" params={{ collectionId }}>
-                        <PencilIcon className="mr-2 h-4 w-4" />{t('collection.actions.edit')}
-                    </Link>
-                </Button>
-                <Button variant="destructive" size="sm" onClick={openDeleteCollectionDialog}>
-                    <Trash2Icon className="mr-2 h-4 w-4" />{t('collection.actions.delete')}
-                </Button>
-            </div>
+          <div>
+            <h1 className="text-3xl font-bold">{collection.name}</h1>
+            <p className="text-lg text-gray-600 mt-1">{collection.description}</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => setIsExportModalOpen(true)}>
+                <DownloadIcon className="mr-2 h-4 w-4" />Export
+            </Button>
+            <Button asChild variant="outline" size="sm">
+                <Link to="/dashboard/collections/$collectionId/edit" params={{ collectionId }}>
+                    <PencilIcon className="mr-2 h-4 w-4" />{t('collection.actions.edit')}
+                </Link>
+            </Button>
+            <Button variant="destructive" size="sm" onClick={() => openDeleteDialog({ type: 'collection' })}>
+                <Trash2Icon className="mr-2 h-4 w-4" />{t('collection.actions.delete')}
+            </Button>
+          </div>
         </div>
-
         <div className="space-y-4">
           {verses.length > 0 && (
             <>
@@ -132,7 +122,7 @@ function CollectionDetailPage() {
                       variant="ghost" 
                       size="icon" 
                       className="h-8 w-8 text-red-500 hover:bg-red-50 hover:text-red-600"
-                      onClick={() => openRemoveVerseDialog(verse)}
+                      onClick={() => openDeleteDialog({ type: 'verse', item: verse })}
                     >
                       <XCircleIcon className="h-5 w-5" />
                     </Button>
@@ -140,7 +130,7 @@ function CollectionDetailPage() {
                   <div className="mb-3 pb-2 border-b">
                     <h4 className="font-semibold text-gray-800">{verse.surah_name} [{verse.surah_id}:{verse.verse_number}]</h4>
                   </div>
-                  <p className="text-2xl text-right font-serif leading-relaxed mb-4" dir="rtl" lang="ar">
+                  <p className="text-2xl text-right font-arabic leading-relaxed mb-4" dir="rtl" lang="ar">
                     {verse.text_uthmani}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -157,17 +147,16 @@ function CollectionDetailPage() {
         </div>
       </div>
 
-      <AlertDialog 
-        open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
-      >
+      <ExportModal isOpen={isExportModalOpen} onOpenChange={setIsExportModalOpen} collectionName={collection.name} />
+
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('collection.deleteDialog.title')}</AlertDialogTitle>
             <AlertDialogDescription>{dialogDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t('collection.deleteDialog.cancel')}</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (dialogTarget?.type === 'collection') {

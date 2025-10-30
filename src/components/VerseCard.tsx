@@ -66,7 +66,7 @@ export default function VerseCard({ unit, activeFilters, collections, onAddToCol
           </h4>
         </div>
 
-        <p className="text-2xl text-right font-serif leading-relaxed my-4" dir="rtl" lang="ar">
+        <p className="text-2xl text-right font-arabic leading-relaxed my-4" dir="rtl" lang="ar">
           {unit.text_snippet}
         </p>
         <div className="flex flex-wrap gap-2">
