@@ -128,14 +128,36 @@ code {
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+==========================================================================
+PUSAT KONTROL FONT ARAB (UI WEB)
+==========================================================================
+Untuk mencoba font Arab baru:
+1. Letakkan file font baru (misalnya, 'MyNewFont.otf') di `public/fonts`.
+2. Ubah `font-family` dan `src` di bawah ini.
+3. Buka `tailwind.config.ts` dan pastikan nama `fontFamily.arabic`
+   cocok dengan `font-family` yang Anda definisikan di sini.
+==========================================================================
+*/
 @layer base {
+  @font-face {
+    font-family: 'Amiri';
+    src: url('/fonts/Amiri-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  .font-arabic {
+    font-family: 'Amiri', serif;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
     cursor: pointer;
   }
 }
@@ -144,17 +166,4 @@ code {
   .scrollbar-gutter-stable {
     scrollbar-gutter: stable;
   }
-}
-
-/* Custom Font Face for Arabic Text */
-@font-face {
-  font-family: 'KFGQPC Uthmanic Script HAFS';
-  src: url('/fonts/KFGQPC-Uthmanic-Script-HAFS-Regular.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-.font-arabic {
-  font-family: 'KFGQPC Uthmanic Script HAFS', serif;
 }
