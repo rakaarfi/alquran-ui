@@ -18,6 +18,7 @@ import { Route as DashboardCurriculumsRouteImport } from './routes/dashboard/cur
 import { Route as DashboardCollectionsRouteImport } from './routes/dashboard/collections'
 import { Route as DashboardCurriculumsIndexRouteImport } from './routes/dashboard/curriculums/index'
 import { Route as DashboardCollectionsIndexRouteImport } from './routes/dashboard/collections/index'
+import { Route as ShareCollectionsTokenRouteImport } from './routes/share/collections/$token'
 import { Route as DashboardCurriculumsNewRouteImport } from './routes/dashboard/curriculums/new'
 import { Route as DashboardCurriculumsCurriculumIdRouteImport } from './routes/dashboard/curriculums/$curriculumId'
 import { Route as DashboardCollectionsNewRouteImport } from './routes/dashboard/collections/new'
@@ -76,6 +77,11 @@ const DashboardCollectionsIndexRoute =
     path: '/',
     getParentRoute: () => DashboardCollectionsRoute,
   } as any)
+const ShareCollectionsTokenRoute = ShareCollectionsTokenRouteImport.update({
+  id: '/share/collections/$token',
+  path: '/share/collections/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardCurriculumsNewRoute = DashboardCurriculumsNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
   '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRouteWithChildren
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/share/collections/$token': typeof ShareCollectionsTokenRoute
   '/dashboard/collections/': typeof DashboardCollectionsIndexRoute
   '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
   '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/share/collections/$token': typeof ShareCollectionsTokenRoute
   '/dashboard/collections': typeof DashboardCollectionsIndexRoute
   '/dashboard/curriculums': typeof DashboardCurriculumsIndexRoute
   '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
   '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRouteWithChildren
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/share/collections/$token': typeof ShareCollectionsTokenRoute
   '/dashboard/collections/': typeof DashboardCollectionsIndexRoute
   '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
   '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/$curriculumId'
     | '/dashboard/curriculums/new'
+    | '/share/collections/$token'
     | '/dashboard/collections/'
     | '/dashboard/curriculums/'
     | '/dashboard/collections/$collectionId/edit'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/new'
+    | '/share/collections/$token'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
     | '/dashboard/collections/$collectionId/edit'
@@ -245,6 +256,7 @@ export interface FileRouteTypes {
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/$curriculumId'
     | '/dashboard/curriculums/new'
+    | '/share/collections/$token'
     | '/dashboard/collections/'
     | '/dashboard/curriculums/'
     | '/dashboard/collections/$collectionId/edit'
@@ -260,6 +272,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  ShareCollectionsTokenRoute: typeof ShareCollectionsTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -326,6 +339,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/collections/'
       preLoaderRoute: typeof DashboardCollectionsIndexRouteImport
       parentRoute: typeof DashboardCollectionsRoute
+    }
+    '/share/collections/$token': {
+      id: '/share/collections/$token'
+      path: '/share/collections/$token'
+      fullPath: '/share/collections/$token'
+      preLoaderRoute: typeof ShareCollectionsTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/dashboard/curriculums/new': {
       id: '/dashboard/curriculums/new'
@@ -495,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  ShareCollectionsTokenRoute: ShareCollectionsTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
