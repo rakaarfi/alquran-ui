@@ -6,29 +6,35 @@ import type { Collection, VerseDetail } from '@/types/api'
 import { Button } from '@/components/ui/button'
 import { toast } from "sonner"
 import { useTranslation } from 'react-i18next'
-import { Trash2Icon, PencilIcon, XCircleIcon, DownloadIcon, MoreHorizontal } from 'lucide-react'
+import { Trash2Icon, PencilIcon, XCircleIcon, DownloadIcon, MoreHorizontal, Share2Icon } from 'lucide-react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Badge } from '@/components/ui/badge'
 import { humanizeRuleName } from '@/lib/utils'
+import { useAuth } from '@/context/AuthContext'
 import { EmptyStateWithGuide } from '@/components/EmptyStateWithGuide'
 import { InfoCard } from '@/components/InfoCard'
 import { ExportModal } from '@/components/ExportModal'
+import { ShareModal } from '@/components/ShareModal' // <-- Import baru
 
 export const Route = createFileRoute('/dashboard/collections/$collectionId/')({
   component: CollectionDetailPage,
 })
 
+// --- API Functions ---
 const getCollectionDetails = (id: string): Promise<Collection> => authenticatedFetch(`/collections/${id}`);
 const deleteCollection = (id: string): Promise<null> => authenticatedFetch(`/collections/${id}`, { method: 'DELETE' });
 const removeVerseFromCollection = ({ collectionId, verseId }: { collectionId: string, verseId: number }): Promise<null> => {
   return authenticatedFetch(`/collections/${collectionId}/verses/${verseId}`, { method: 'DELETE' });
 }
+const enableSharing = (id: string): Promise<{ share_token: string }> => authenticatedFetch(`/collections/${id}/share`, { method: 'POST' });
+const disableSharing = (id: string): Promise<null> => authenticatedFetch(`/collections/${id}/share`, { method: 'DELETE' });
 
 type DialogTarget = | { type: 'collection' } | { type: 'verse'; item: VerseDetail };
 
 function CollectionDetailPage() {
   const { t } = useTranslation();
+  const { session } = useAuth();
   const { collectionId } = Route.useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -36,12 +42,14 @@ function CollectionDetailPage() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [dialogTarget, setDialogTarget] = useState<DialogTarget | null>(null);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false); // <-- State baru
 
   const { data: collection, isLoading, isError, error } = useQuery({
     queryKey: ['collection', collectionId],
     queryFn: () => getCollectionDetails(collectionId),
   });
 
+  // --- Mutations ---
   const { mutate: deleteCollectionMutate } = useMutation({
     mutationFn: deleteCollection,
     onSuccess: () => {
@@ -63,14 +71,38 @@ function CollectionDetailPage() {
     onError: (err) => toast.error(`${t('collection.toast.verseRemovedError')}: ${err.message}`),
   });
   
+  const { mutate: enableShareMutate, isPending: isGeneratingLink } = useMutation({
+    mutationFn: enableSharing,
+    onSuccess: (data) => {
+      queryClient.setQueryData(['collection', collectionId], (oldData: Collection | undefined) => 
+        oldData ? { ...oldData, share_token: data.share_token } : oldData
+      );
+      toast.success("Public link has been generated!");
+    },
+    onError: (err) => toast.error(`Error: ${err.message}`),
+  });
+
+  const { mutate: disableShareMutate, isPending: isDisablingLink } = useMutation({
+    mutationFn: disableSharing,
+    onSuccess: () => {
+      queryClient.setQueryData(['collection', collectionId], (oldData: Collection | undefined) => 
+        oldData ? { ...oldData, share_token: null } : oldData
+      );
+      toast.info("Public link has been disabled.");
+      setIsShareModalOpen(false);
+    },
+    onError: (err) => toast.error(`Error: ${err.message}`),
+  });
+
   const openDeleteDialog = (target: DialogTarget) => {
     setDialogTarget(target);
     setIsDeleteDialogOpen(true);
   }
 
-  if (isLoading) return <div>{t('collection.loading')}</div>
-  if (isError) return <p className="text-red-500">{t('collection.error', { message: error.message })}</p>
-  if (!collection) return <p>{t('collection.notFound')}</p>
+  // --- Render Logic ---
+  if (isLoading) return <div>{t('collection.loading')}</div>;
+  if (isError) return <p className="text-red-500">{t('collection.error', { message: error.message })}</p>;
+  if (!collection) return <p>{t('collection.notFound')}</p>;
 
   const verses = collection.verses || [];
   const dialogDescription = dialogTarget?.type === 'collection' ? t('collection.deleteDialog.description.collection', { name: collection.name }) : dialogTarget?.type === 'verse' ? t('collection.deleteDialog.description.verse', { surah: dialogTarget.item.surah_name, verse: dialogTarget.item.verse_number }) : '';
@@ -84,6 +116,11 @@ function CollectionDetailPage() {
             <p className="text-lg text-gray-600 mt-1">{collection.description}</p>
           </div>
           <div className="flex gap-2">
+            {session?.role === 'pro' && (
+              <Button variant="outline" onClick={() => setIsShareModalOpen(true)}>
+                <Share2Icon className="mr-2 h-4 w-4" />Share
+              </Button>
+            )}
             <Button onClick={() => setIsExportModalOpen(true)}>
                 <DownloadIcon className="mr-2 h-4 w-4" />Export
             </Button>
@@ -105,7 +142,6 @@ function CollectionDetailPage() {
           </div>
         </div>
         
-        {/* ... sisa kode tidak berubah ... */}
         <div className="space-y-4">
           {verses.length > 0 && (
             <>
@@ -124,7 +160,7 @@ function CollectionDetailPage() {
                     <Button 
                       variant="ghost" 
                       size="icon" 
-                      className="h-8 w-8 text-red-500 hover:bg-red-500 hover:text-white"
+                      className="h-8 w-8 text-red-500 hover:bg-red-50 hover:text-red-600"
                       onClick={() => openDeleteDialog({ type: 'verse', item: verse })}
                     >
                       <XCircleIcon className="h-5 w-5" />
@@ -151,7 +187,18 @@ function CollectionDetailPage() {
       </div>
 
       {isExportModalOpen && <ExportModal isOpen={isExportModalOpen} onOpenChange={setIsExportModalOpen} collectionId={parseInt(collectionId)} collectionName={collection.name} />}
-
+      {isShareModalOpen && (
+        <ShareModal 
+          isOpen={isShareModalOpen} 
+          onOpenChange={setIsShareModalOpen} 
+          collectionName={collection.name}
+          shareToken={collection.share_token || null}
+          onGenerateLink={() => enableShareMutate(collectionId)}
+          onDisableLink={() => disableShareMutate(collectionId)}
+          isGenerating={isGeneratingLink}
+          isDisabling={isDisablingLink}
+        />
+      )}
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

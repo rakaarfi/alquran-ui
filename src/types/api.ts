@@ -34,6 +34,7 @@ export interface Collection {
   description?: string;
   created_at: string;
   updated_at: string;
+  share_token?: string | null;
   verses?: VerseDetail[];
 }
 
