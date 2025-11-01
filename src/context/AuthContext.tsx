@@ -1,80 +1,78 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  ReactNode,
-} from 'react'
-import { Session } from '@/types/kratos'
-import { toSession, createLogoutFlow } from '@/api/kratos'
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { Loader2 } from 'lucide-react';
 
-// Tipe baru untuk data sesi yang lebih bersih
 export interface AppSession {
-  email: string
-  role: 'free' | 'pro' | string // string sebagai fallback
+  email: string;
+  role: 'free' | 'pro' | 'admin' | string;
 }
 
 interface AuthContextType {
-  session: AppSession | null
-  loading: boolean
-  logout: () => Promise<void>
-  refetchSession: () => void
+  session: AppSession | null;
+  loading: boolean;
+  logout: () => Promise<void>;
+  refetchSession: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Helper untuk memproses data dari /me
-const processSessionData = (data: any): AppSession => {
-  return {
-    email: data.email || 'Unknown Email',
-    role: data.role || 'free',
-  }
-}
+const processSessionData = (data: any): AppSession => ({
+  email: data.email || "Unknown Email",
+  role: data.role || "free",
+});
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<AppSession | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [session, setSession] = useState<AppSession | null>(null);
+  const [loading, setLoading] = useState(true); // Mulai dengan loading = true
 
   const fetchSession = () => {
-    setLoading(true)
-    // Kita gunakan endpoint /me dari backend kita, bukan /sessions/whoami dari Kratos
-    // karena /me sudah memiliki logika fallback untuk role.
+    setLoading(true);
     fetch('http://localhost:3000/api/v1/me', { credentials: 'include' })
-      .then((res) => {
-        if (!res.ok) throw new Error('Not authenticated')
-        return res.json()
+      .then(res => {
+        if (!res.ok) throw new Error('Not authenticated');
+        return res.json();
       })
-      .then((data) => setSession(processSessionData(data)))
+      .then(data => setSession(processSessionData(data)))
       .catch(() => setSession(null))
-      .finally(() => setLoading(false))
-  }
+      .finally(() => setLoading(false));
+  };
 
   useEffect(() => {
-    fetchSession()
-  }, [])
+    fetchSession();
+  }, []);
 
   const logout = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
-      const { logout_url } = await createLogoutFlow()
-      // Bersihkan sesi lokal sebelum redirect untuk UX yang lebih cepat
-      setSession(null)
-      window.location.href = logout_url
+      // Kita tidak perlu menunggu createLogoutFlow, langsung redirect saja
+      // untuk pengalaman pengguna yang lebih cepat.
+      setSession(null);
+      window.location.href = 'http://localhost:4433/self-service/logout/browser';
     } catch (error) {
-      console.error('Logout failed', error)
-      setLoading(false)
+      console.error('Logout failed', error);
+      setLoading(false);
     }
+  };
+  
+  const value = { session, loading, logout, refetchSession: fetchSession };
+
+  // --- PERUBAHAN UTAMA ---
+  // Jika masih melakukan pengecekan sesi awal, tampilkan loading screen.
+  // Ini mencegah sisa aplikasi dirender sebelum kita tahu status login pengguna.
+  if (loading) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
   }
 
-  const value = { session, loading, logout, refetchSession: fetchSession }
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext)
+  const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider')
+    throw new Error('useAuth must be used within an AuthProvider');
   }
-  return context
+  return context;
 }

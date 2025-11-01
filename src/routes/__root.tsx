@@ -3,7 +3,7 @@ import {
   Outlet,
   Scripts,
   createRootRouteWithContext,
-  useRouterState, // <-- Import baru
+  useRouterState,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
@@ -31,7 +31,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
   }),
-  shellComponent: RootDocument,
+  component: RootComponent, // Menggunakan `component` bukan `shellComponent`
   notFoundComponent: () => (
     <div className="p-4 text-center">
       <h1 className="text-xl font-bold">404 - Not Found</h1>
@@ -43,42 +43,33 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   ),
 })
 
-function RootDocument({ children }: { children: React.ReactNode }) {
-  // Gunakan hook untuk mendapatkan path URL saat ini
+function RootComponent() {
+  // Gunakan hook untuk mendapatkan path URL saat ini dengan cara yang aman
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // Tentukan apakah kita berada di halaman berbagi
   const isSharePage = pathname.startsWith('/share');
 
   return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <Suspense fallback={<div>Loading...</div>}>
-          <AuthProvider>
-            {/* Hanya tampilkan Header jika BUKAN halaman berbagi */}
-            {!isSharePage && <Header />}
-            
-            {/* Main content akan menyesuaikan padding atasnya */}
-            <main className={!isSharePage ? 'pt-16' : ''}>
-              <Outlet />
-            </main>
-            <Toaster />
-          </AuthProvider>
+    <>
+      <HeadContent />
+      <Suspense fallback={<div>Loading...</div>}>
+        <AuthProvider>
+          {!isSharePage && <Header />}
+          <main className={!isSharePage ? 'pt-16' : ''}>
+            <Outlet />
+          </main>
+          <Toaster />
+        </AuthProvider>
 
-          {/* Devtools bisa tetap ada, mereka tidak akan muncul di produksi */}
-          <TanStackDevtools
-            config={{ position: 'bottom-right' }}
-            plugins={[
-              { name: 'Tanstack Router', render: <TanStackRouterDevtoolsPanel /> },
-              TanStackQueryDevtools,
-            ]}
-          />
-          <ReactQueryDevtools buttonPosition="bottom-left" />
-        </Suspense>
-        <Scripts />
-      </body>
-    </html>
+        <TanStackDevtools
+          config={{ position: 'bottom-right' }}
+          plugins={[
+            { name: 'Tanstack Router', render: <TanStackRouterDevtoolsPanel /> },
+            TanStackQueryDevtools,
+          ]}
+        />
+        <ReactQueryDevtools buttonPosition="bottom-left" />
+      </Suspense>
+      <Scripts />
+    </>
   )
 }

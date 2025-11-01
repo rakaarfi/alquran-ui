@@ -1,21 +1,38 @@
-import { createFileRoute, Link, Outlet, redirect } from '@tanstack/react-router'
-import { toSession } from '@/api/kratos'
-import { BookMarkedIcon, LayoutDashboardIcon, SlidersHorizontalIcon } from 'lucide-react'
+import { createFileRoute, Link, Outlet, Navigate } from '@tanstack/react-router'
+import { useAuth } from '@/context/AuthContext'
+import { BookMarkedIcon, LayoutDashboardIcon, SlidersHorizontalIcon, ShieldIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Loader2 } from 'lucide-react'
+
+// Komponen wrapper untuk proteksi
+function ProtectedRoute() {
+  const { session, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <Navigate to="/login" />;
+  }
+  
+  // Jika sesi ada, render layout dan rute anaknya
+  return <DashboardLayout />;
+}
 
 export const Route = createFileRoute('/dashboard')({
-  beforeLoad: async () => {
-    try {
-      await toSession();
-    } catch {
-      throw redirect({ to: '/login' });
-    }
-  },
-  component: DashboardLayout,
+  // Tidak ada lagi `beforeLoad` di sini
+  component: ProtectedRoute,
 })
 
 function DashboardLayout() {
   const { t } = useTranslation();
+  const { session } = useAuth();
+
   return (
     <div className="flex h-[calc(100vh-4rem)]">
       <aside className="w-64 border-r bg-gray-50 p-4">
@@ -24,7 +41,7 @@ function DashboardLayout() {
             <SlidersHorizontalIcon className="h-4 w-4" />
             <span>{t('nav.filterTool')}</span>
           </Link>
-          <Link to="/dashboard" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
+          <Link to="/dashboard" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }} exact>
             <LayoutDashboardIcon className="h-4 w-4" />
             <span>{t('dashboard.overview')}</span>
           </Link>
@@ -36,6 +53,18 @@ function DashboardLayout() {
             <BookMarkedIcon className="h-4 w-4" />
             <span>{t('dashboard.myCollections')}</span>
           </Link>
+
+          {session?.role === 'admin' && (
+            <>
+              <div className="mt-4 pt-4 border-t">
+                <h3 className="px-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Admin</h3>
+              </div>
+              <Link to="/dashboard/admin-users" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
+                <ShieldIcon className="h-4 w-4" />
+                <span>User Management</span>
+              </Link>
+            </>
+          )}
         </nav>
       </aside>
       <main className="flex-1 overflow-y-auto p-6 bg-gray-100">

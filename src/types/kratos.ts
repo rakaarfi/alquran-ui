@@ -20,6 +20,21 @@ export interface KratosFlow {
   };
 }
 
+export interface KratosIdentity {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  schema_id: string;
+  schema_url: string;
+  state: string;
+  state_changed_at: string;
+  traits: {
+    email: string;
+    name?: { first?: string; last?: string };
+    role?: "free" | "pro" | "admin";
+  };
+}
+
 export interface Session {
   id: string;
   active: boolean;
@@ -29,6 +44,7 @@ export interface Session {
     traits: {
       email: string;
       name?: { first?: string; last?: string };
+      role?: "free" | "pro" | "admin";
     };
   };
 }
