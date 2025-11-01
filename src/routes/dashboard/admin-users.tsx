@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute, Navigate, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Navigate } from '@tanstack/react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
 import type { KratosIdentity } from '@/types/kratos'
@@ -12,25 +12,21 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
 import { useAuth } from '@/context/AuthContext'
+import { useTranslation } from 'react-i18next' // <-- Import baru
+import type { AppSession } from '@/context/AuthContext'
 
 function AdminRoute() {
     const { session } = useAuth();
-
     if (session?.role !== 'admin') {
-        // Jika bukan admin, redirect.
         return <Navigate to="/dashboard" />;
     }
-    
-    // Jika admin, render halaman sebenarnya.
     return <AdminUsersPage />;
 }
 
 export const Route = createFileRoute('/dashboard/admin-users')({
-  // Tidak ada lagi `beforeLoad`
   component: AdminRoute,
 })
 
-// ... (sisa kode komponen AdminUsersPage tidak berubah)
 const getUsers = (): Promise<KratosIdentity[]> => authenticatedFetch('/admin/users');
 const updateUserRole = ({ userId, role }: { userId: string, role: string }): Promise<KratosIdentity> => {
   return authenticatedFetch(`/admin/users/${userId}`, {
@@ -38,20 +34,24 @@ const updateUserRole = ({ userId, role }: { userId: string, role: string }): Pro
     body: JSON.stringify({ role }),
   });
 }
+
 function AdminUsersPage() {
+  const { t } = useTranslation(); // <-- Gunakan hook
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<KratosIdentity | null>(null);
   const [newRole, setNewRole] = useState<'free' | 'pro' | 'admin'>('free');
+
   const { data: users, isLoading } = useQuery({
     queryKey: ['admin-users'],
     queryFn: getUsers,
   });
+
   const { mutate: updateRoleMutate, isPending: isUpdating } = useMutation({
     mutationFn: updateUserRole,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-users'] });
-      toast.success(`Role for ${selectedUser?.traits.email} updated successfully!`);
+      toast.success(t('admin.toast.roleUpdated', { email: selectedUser?.traits.email }));
       setIsModalOpen(false);
       setSelectedUser(null);
     },
@@ -59,12 +59,14 @@ function AdminUsersPage() {
       toast.error(`Failed to update role: ${err.message}`);
     }
   });
+
   const openRoleModal = (user: KratosIdentity) => {
     setSelectedUser(user);
     const currentRole = user.traits.role || 'free';
     setNewRole(currentRole === 'admin' ? 'admin' : currentRole === 'pro' ? 'pro' : 'free');
     setIsModalOpen(true);
   }
+  
   const handleRoleUpdate = () => {
     if (selectedUser) {
       updateRoleMutate({ userId: selectedUser.id, role: newRole });
@@ -73,19 +75,19 @@ function AdminUsersPage() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold mb-4">User Management</h2>
+      <h2 className="text-xl font-semibold mb-4">{t('admin.users.title')}</h2>
       <div className="border rounded-lg bg-white">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Email</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Created At</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>{t('admin.users.email')}</TableHead>
+              <TableHead>{t('admin.users.role')}</TableHead>
+              <TableHead>{t('admin.users.createdAt')}</TableHead>
+              <TableHead className="text-right">{t('admin.users.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {isLoading && <TableRow><TableCell colSpan={4} className="text-center">Loading users...</TableCell></TableRow>}
+            {isLoading && <TableRow><TableCell colSpan={4} className="text-center">{t('admin.users.loading')}</TableCell></TableRow>}
             {users?.map(user => (
               <TableRow key={user.id}>
                 <TableCell>{user.traits.email}</TableCell>
@@ -98,7 +100,7 @@ function AdminUsersPage() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => openRoleModal(user)}>
-                        Change Role
+                        {t('admin.users.changeRole')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -108,30 +110,31 @@ function AdminUsersPage() {
           </TableBody>
         </Table>
       </div>
+      
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Change Role for {selectedUser?.traits.email}</DialogTitle>
+            <DialogTitle>{t('admin.roleModal.title', { email: selectedUser?.traits.email })}</DialogTitle>
           </DialogHeader>
           <div className="py-4">
             <RadioGroup value={newRole} onValueChange={(value: 'free' | 'pro' | 'admin') => setNewRole(value)}>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="free" id="role-free" />
-                <Label htmlFor="role-free">Free</Label>
+                <Label htmlFor="role-free">{t('admin.roleModal.free')}</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="pro" id="role-pro" />
-                <Label htmlFor="role-pro">Pro</Label>
+                <Label htmlFor="role-pro">{t('admin.roleModal.pro')}</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="admin" id="role-admin" />
-                <Label htmlFor="role-admin">Admin</Label>
+                <Label htmlFor="role-admin">{t('admin.roleModal.admin')}</Label>
               </div>
             </RadioGroup>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-            <Button onClick={handleRoleUpdate} disabled={isUpdating}>Save Changes</Button>
+            <Button variant="outline" onClick={() => setIsModalOpen(false)}>{t('admin.roleModal.cancel')}</Button>
+            <Button onClick={handleRoleUpdate} disabled={isUpdating}>{t('admin.roleModal.save')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

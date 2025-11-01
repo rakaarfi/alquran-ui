@@ -25,6 +25,32 @@
       "feature4": "Bagikan koleksi dengan tautan publik.",
       "cta": "Tingkatkan ke Pro (Segera Hadir)"
     },
+  "admin": {
+    "title": "Panel Admin",
+    "users": {
+      "title": "Manajemen Pengguna",
+      "loading": "Memuat pengguna...",
+      "email": "Email",
+      "role": "Peran",
+      "createdAt": "Dibuat Pada",
+      "actions": "Aksi",
+      "changeRole": "Ubah Peran"
+    },
+    "roleModal": {
+      "title": "Ubah Peran untuk {{email}}",
+      "free": "Gratis",
+      "pro": "Pro",
+      "admin": "Admin",
+      "cancel": "Batal",
+      "save": "Simpan Perubahan"
+    },
+    "toast": {
+      "roleUpdated": "Peran untuk {{email}} berhasil diperbarui!"
+    },
+    "sidebar": {
+      "userManagement": "Manajemen Pengguna"
+    }
+  },
   "dashboard": {
     "overview": "Ringkasan",
     "myCurriculums": "Kurikulum Saya",
@@ -184,7 +210,7 @@
     "initialTitle": "Mulai Pencarian Anda",
     "initialDescription": "Pilih satu atau lebih aturan tajwid di panel kiri untuk melihat ayat-ayat yang relevan.",
     "noResultsTitle": "Tidak Ada Hasil Ditemukan",
-    "noResultsDescription": "Coba ubah atau sederhanakan kombinasi filter Anda untuk menemukan hasil."
+    "noResultsDescription": "Coba ubah atau sederkan kombinasi filter Anda untuk menemukan hasil."
   },
   "verseCard": {
     "rulesLabel": "Aturan Tajwid Ditemukan:",

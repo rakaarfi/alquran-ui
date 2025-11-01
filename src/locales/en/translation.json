@@ -25,6 +25,32 @@
       "feature4": "Share collections with a public link.",
       "cta": "Upgrade to Pro (Coming Soon)"
     },
+  "admin": {
+    "title": "Admin Panel",
+    "users": {
+      "title": "User Management",
+      "loading": "Loading users...",
+      "email": "Email",
+      "role": "Role",
+      "createdAt": "Created At",
+      "actions": "Actions",
+      "changeRole": "Change Role"
+    },
+    "roleModal": {
+      "title": "Change Role for {{email}}",
+      "free": "Free",
+      "pro": "Pro",
+      "admin": "Admin",
+      "cancel": "Cancel",
+      "save": "Save Changes"
+    },
+    "toast": {
+      "roleUpdated": "Role for {{email}} updated successfully!"
+    },
+    "sidebar": {
+      "userManagement": "User Management"
+    }
+  },
   "dashboard": {
     "overview": "Overview",
     "myCurriculums": "My Curriculums",

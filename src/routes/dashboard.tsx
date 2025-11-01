@@ -61,7 +61,7 @@ function DashboardLayout() {
               </div>
               <Link to="/dashboard/admin-users" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
                 <ShieldIcon className="h-4 w-4" />
-                <span>User Management</span>
+                <span>{t('admin.sidebar.userManagement')}</span>
               </Link>
             </>
           )}
