@@ -12,6 +12,7 @@ export interface UiNode {
 
 export interface KratosFlow {
   id: string;
+  state?: string; // State can be 'sent_email' for recovery flows
   ui: {
     action: string;
     method: string;

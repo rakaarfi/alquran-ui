@@ -30,7 +30,7 @@ function Login() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const body = Object.fromEntries(new FormData(e.currentTarget).entries())
-    updateFlow(flow.id, 'login', body)
+    updateFlow(flow, body)
       .then(async () => {
         await refetchSession() 
         navigate({ to: '/dashboard' })
@@ -83,14 +83,17 @@ function Login() {
               className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 pt-2">
               <button type="submit" form="login-form" className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                 Login
               </button>
-               <p className="text-sm text-center text-gray-500">
+              <div className="flex justify-between items-center">
+                <p className="text-sm text-gray-500">
                   Don't have an account?{' '}
                   <Link to="/register" className="font-semibold text-blue-600 hover:underline">Register</Link>
-              </p>
+                </p>
+                <Link to="/recovery" className="text-sm font-semibold text-blue-600 hover:underline">Forgot password?</Link>
+              </div>
           </div>
         </form>
       </div>

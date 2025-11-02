@@ -36,7 +36,7 @@ function Register() {
     const formData = new FormData(form)
     const body = Object.fromEntries(formData.entries())
 
-    updateFlow(flow.id, 'registration', body)
+    updateFlow(flow, body)
       .then(async () => {
         await refetchSession()
         await navigate({ to: '/dashboard' })

@@ -2,6 +2,7 @@ import { KratosFlow, Session } from '@/types/kratos';
 
 const KRATOS_PUBLIC_URL = 'http://localhost:4433';
 
+// kratosFetch sekarang menjadi fungsi internal, tidak diekspor
 const kratosFetch = async (path: string, options: RequestInit = {}) => {
   const url = `${KRATOS_PUBLIC_URL}${path}`;
   const defaultOptions: RequestInit = {
@@ -18,7 +19,6 @@ const kratosFetch = async (path: string, options: RequestInit = {}) => {
 
   if (!response.ok) {
     const errorData = await response.json();
-    // Lempar error agar bisa ditangkap oleh Tanstack Query atau .catch()
     throw { status: response.status, data: errorData };
   }
   
@@ -29,13 +29,36 @@ const kratosFetch = async (path: string, options: RequestInit = {}) => {
 
 export const createLoginFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/login/browser');
 export const createRegistrationFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/registration/browser');
+export const createRecoveryFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/recovery/browser');
 export const toSession = (): Promise<Session> => kratosFetch('/sessions/whoami');
+export const createLogoutFlow = (): Promise<{ logout_url: string }> => kratosFetch('/self-service/logout/browser');
 
-export const updateFlow = (flowId: string, endpoint: 'login' | 'registration', body: object): Promise<any> => {
-  return kratosFetch(`/self-service/${endpoint}?flow=${flowId}`, {
+/**
+ * REFACTORED: Mengirimkan pembaruan flow ke Kratos.
+ * Fungsi ini sekarang menggunakan URL `action` dari objek flow,
+ * yang merupakan cara yang benar dan andal untuk mengirimkan data form.
+ * @param flow - Objek KratosFlow yang aktif.
+ * @param body - Payload dari form yang akan dikirim.
+ */
+export const updateFlow = (flow: KratosFlow, body: object): Promise<any> => {
+  // `flow.ui.action` berisi URL lengkap yang benar untuk pengiriman.
+  const actionUrl = new URL(flow.ui.action);
+
+  // Kita gunakan fetch biasa di sini karena URL sudah lengkap,
+  // tapi dengan opsi yang sama seperti kratosFetch.
+  return fetch(actionUrl.href, {
     method: 'POST',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
     body: JSON.stringify(body),
+  }).then(async (res) => {
+    if (!res.ok) {
+      const errorData = await res.json();
+      throw { status: res.status, data: errorData };
+    }
+    return res.json();
   });
 };
-
-export const createLogoutFlow = (): Promise<{ logout_url: string }> => kratosFetch('/self-service/logout/browser');
