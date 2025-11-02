@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as LoginRouteImport } from './routes/login'
@@ -32,6 +33,11 @@ import { Route as DashboardCollectionsCollectionIdEditRouteImport } from './rout
 import { Route as DashboardCurriculumsCurriculumIdLevelsNewRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/new'
 import { Route as DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
 
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/settings': typeof SettingsRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
@@ -182,6 +189,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/settings': typeof SettingsRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard': typeof DashboardIndexRoute
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/settings': typeof SettingsRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recovery'
     | '/register'
+    | '/settings'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recovery'
     | '/register'
+    | '/settings'
     | '/dashboard/admin-users'
     | '/dashboard'
     | '/dashboard/collections/new'
@@ -272,6 +283,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recovery'
     | '/register'
+    | '/settings'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
@@ -297,11 +309,19 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
+  SettingsRoute: typeof SettingsRoute
   ShareCollectionsTokenRoute: typeof ShareCollectionsTokenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -557,6 +577,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,
+  SettingsRoute: SettingsRoute,
   ShareCollectionsTokenRoute: ShareCollectionsTokenRoute,
 }
 export const routeTree = rootRouteImport
