@@ -30,6 +30,7 @@ const kratosFetch = async (path: string, options: RequestInit = {}) => {
 export const createLoginFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/login/browser');
 export const createRegistrationFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/registration/browser');
 export const createRecoveryFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/recovery/browser');
+export const createSettingsFlow = (): Promise<KratosFlow> => kratosFetch('/self-service/settings/browser');
 export const toSession = (): Promise<Session> => kratosFetch('/sessions/whoami');
 export const createLogoutFlow = (): Promise<{ logout_url: string }> => kratosFetch('/self-service/logout/browser');
 

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Loader2 } from 'lucide-react';
+import { createLogoutFlow } from '@/api/kratos';
 
 export interface AppSession {
   email: string;
@@ -9,6 +9,7 @@ export interface AppSession {
 interface AuthContextType {
   session: AppSession | null;
   loading: boolean;
+  isHydrated: boolean;
   logout: () => Promise<void>;
   refetchSession: () => void;
 }
@@ -22,7 +23,8 @@ const processSessionData = (data: any): AppSession => ({
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AppSession | null>(null);
-  const [loading, setLoading] = useState(true); // Mulai dengan loading = true
+  const [loading, setLoading] = useState(false); // Changed: start as false for SSR consistency
+  const [isHydrated, setIsHydrated] = useState(false);
 
   const fetchSession = () => {
     setLoading(true);
@@ -36,35 +38,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   };
 
+  // First useEffect: Mark as hydrated
   useEffect(() => {
-    fetchSession();
+    setIsHydrated(true);
   }, []);
 
+  // Second useEffect: Fetch session only after hydration
+  useEffect(() => {
+    if (isHydrated) {
+      fetchSession();
+    }
+  }, [isHydrated]);
+
   const logout = async () => {
-    setLoading(true);
     try {
-      // Kita tidak perlu menunggu createLogoutFlow, langsung redirect saja
-      // untuk pengalaman pengguna yang lebih cepat.
+      const { logout_url } = await createLogoutFlow();
       setSession(null);
-      window.location.href = 'http://localhost:4433/self-service/logout/browser';
+      window.location.href = logout_url;
     } catch (error) {
       console.error('Logout failed', error);
-      setLoading(false);
+      setSession(null);
+      window.location.reload();
     }
   };
   
-  const value = { session, loading, logout, refetchSession: fetchSession };
-
-  // --- PERUBAHAN UTAMA ---
-  // Jika masih melakukan pengecekan sesi awal, tampilkan loading screen.
-  // Ini mencegah sisa aplikasi dirender sebelum kita tahu status login pengguna.
-  if (loading) {
-    return (
-      <div className="flex h-screen w-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    );
-  }
+  const value = { session, loading, isHydrated, logout, refetchSession: fetchSession };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

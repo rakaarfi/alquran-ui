@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
 import { Route as DashboardCurriculumsRouteImport } from './routes/dashboard/curriculums'
 import { Route as DashboardCollectionsRouteImport } from './routes/dashboard/collections'
 import { Route as DashboardAdminUsersRouteImport } from './routes/dashboard/admin-users'
@@ -66,6 +67,11 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardCurriculumsRoute = DashboardCurriculumsRouteImport.update({
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
+  '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard': typeof DashboardIndexRoute
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
+  '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
+    | '/dashboard/settings'
     | '/dashboard/'
     | '/dashboard/collections/$collectionId'
     | '/dashboard/collections/new'
@@ -264,6 +274,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/settings'
     | '/dashboard/admin-users'
+    | '/dashboard/settings'
     | '/dashboard'
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/new'
@@ -287,6 +298,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
+    | '/dashboard/settings'
     | '/dashboard/'
     | '/dashboard/collections/$collectionId'
     | '/dashboard/collections/new'
@@ -362,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/settings': {
+      id: '/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof DashboardSettingsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/curriculums': {
@@ -557,6 +576,7 @@ interface DashboardRouteChildren {
   DashboardAdminUsersRoute: typeof DashboardAdminUsersRoute
   DashboardCollectionsRoute: typeof DashboardCollectionsRouteWithChildren
   DashboardCurriculumsRoute: typeof DashboardCurriculumsRouteWithChildren
+  DashboardSettingsRoute: typeof DashboardSettingsRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
@@ -564,6 +584,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAdminUsersRoute: DashboardAdminUsersRoute,
   DashboardCollectionsRoute: DashboardCollectionsRouteWithChildren,
   DashboardCurriculumsRoute: DashboardCurriculumsRouteWithChildren,
+  DashboardSettingsRoute: DashboardSettingsRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 

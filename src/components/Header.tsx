@@ -8,12 +8,15 @@ import { StarIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default function Header() {
-  const { session, loading, logout } = useAuth()
+  const { session, loading, isHydrated, logout } = useAuth()
   const { t } = useTranslation()
 
   const handleLogout = () => {
     logout();
   }
+
+  // Determine what to show: before hydration, show neutral skeleton
+  const showAuthState = isHydrated;
 
   return (
     <header className="fixed top-0 left-0 right-0 h-16 bg-gray-800 text-white flex items-center p-4 z-50 shadow-md">
@@ -23,9 +26,18 @@ export default function Header() {
         </Link>
         <div className="flex items-center gap-4">
           <LanguageToggle />
-          {loading ? (
+          
+          {!showAuthState ? (
+            // Skeleton: shown during SSR and before hydration
+            <div className="flex items-center gap-4">
+              <div className="h-4 w-16 bg-gray-700 rounded animate-pulse"></div>
+              <div className="h-8 w-20 bg-gray-700 rounded animate-pulse"></div>
+            </div>
+          ) : loading ? (
+            // Loading state: shown after hydration when fetching
             <span className="text-sm text-gray-300">Loading...</span>
           ) : session ? (
+            // Authenticated state
             <div className="flex items-center gap-4">
               <Link to="/dashboard" className="hover:text-gray-300 text-sm font-medium">
                 {t('nav.dashboard')}
@@ -53,6 +65,7 @@ export default function Header() {
               </Button>
             </div>
           ) : (
+            // Unauthenticated state
             <>
               <Link to="/login" className="hover:text-gray-300 text-sm font-medium">
                 {t('nav.login')}

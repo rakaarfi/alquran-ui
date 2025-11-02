@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, Navigate } from '@tanstack/react-router'
 import { useAuth } from '@/context/AuthContext'
-import { BookMarkedIcon, LayoutDashboardIcon, SlidersHorizontalIcon, ShieldIcon } from 'lucide-react'
+import { BookMarkedIcon, LayoutDashboardIcon, SettingsIcon, SlidersHorizontalIcon, ShieldIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
 
@@ -41,7 +41,7 @@ function DashboardLayout() {
             <SlidersHorizontalIcon className="h-4 w-4" />
             <span>{t('nav.filterTool')}</span>
           </Link>
-          <Link to="/dashboard" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }} exact>
+          <Link to="/dashboard" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }} activeOptions={{ exact: true }}>
             <LayoutDashboardIcon className="h-4 w-4" />
             <span>{t('dashboard.overview')}</span>
           </Link>
@@ -52,6 +52,10 @@ function DashboardLayout() {
           <Link to="/dashboard/collections" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
             <BookMarkedIcon className="h-4 w-4" />
             <span>{t('dashboard.myCollections')}</span>
+          </Link>
+          <Link to="/dashboard/settings" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
+            <SettingsIcon className="h-4 w-4" />
+            <span>Account Settings</span>
           </Link>
 
           {session?.role === 'admin' && (
