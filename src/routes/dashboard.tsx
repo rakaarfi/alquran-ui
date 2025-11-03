@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, Navigate } from '@tanstack/react-router'
 import { useAuth } from '@/context/AuthContext'
-import { BookMarkedIcon, LayoutDashboardIcon, SettingsIcon, SlidersHorizontalIcon, ShieldIcon } from 'lucide-react'
+import { BookMarkedIcon, LayoutDashboardIcon, SlidersHorizontalIcon, ShieldIcon, SettingsIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
 
@@ -8,24 +8,26 @@ import { Loader2 } from 'lucide-react'
 function ProtectedRoute() {
   const { session, loading } = useAuth();
 
+  // --- LOGIKA KUNCI YANG DIPERBAIKI ---
+  // 1. Jika masih loading, TAMPILKAN LOADER, jangan redirect.
   if (loading) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center">
+      <div className="flex h-[calc(100vh-4rem)] w-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     );
   }
 
+  // 2. Jika sudah tidak loading dan TIDAK ADA sesi, baru redirect.
   if (!session) {
     return <Navigate to="/login" />;
   }
   
-  // Jika sesi ada, render layout dan rute anaknya
+  // 3. Jika sudah tidak loading dan ADA sesi, render layout dan rute anaknya.
   return <DashboardLayout />;
 }
 
 export const Route = createFileRoute('/dashboard')({
-  // Tidak ada lagi `beforeLoad` di sini
   component: ProtectedRoute,
 })
 
@@ -41,7 +43,7 @@ function DashboardLayout() {
             <SlidersHorizontalIcon className="h-4 w-4" />
             <span>{t('nav.filterTool')}</span>
           </Link>
-          <Link to="/dashboard" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }} activeOptions={{ exact: true }}>
+          <Link to="/dashboard" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeOptions={{ exact: true }} activeProps={{ className: 'bg-gray-200 font-semibold' }}>
             <LayoutDashboardIcon className="h-4 w-4" />
             <span>{t('dashboard.overview')}</span>
           </Link>
@@ -57,7 +59,6 @@ function DashboardLayout() {
             <SettingsIcon className="h-4 w-4" />
             <span>Account Settings</span>
           </Link>
-
           {session?.role === 'admin' && (
             <>
               <div className="mt-4 pt-4 border-t">
