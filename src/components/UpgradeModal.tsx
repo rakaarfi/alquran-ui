@@ -6,7 +6,8 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui/button';
+import { Link } from '@tanstack/react-router'
 import { CheckCircle2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -56,8 +57,10 @@ export function UpgradeModal({
           </ul>
         </div>
         <DialogFooter>
-          <Button className="w-full" onClick={() => onOpenChange(false)}>
-            {t('upgradeModal.cta')}
+          <Button asChild className="w-full">
+            <Link to="/pricing">
+              {t('upgradeModal.cta')}
+            </Link>
           </Button>
         </DialogFooter>
       </DialogContent>
