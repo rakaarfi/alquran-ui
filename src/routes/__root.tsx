@@ -49,8 +49,9 @@ function AppShell() {
   const isSharePage = pathname.startsWith('/share');
   const { loading, isHydrated } = useAuth();
 
-  // Determine if we should show loading: only show after hydration and when actually loading
-  const shouldShowLoading = isHydrated && loading;
+  // PERUBAHAN UTAMA: Tentukan kapan overlay harus terlihat
+  // Hanya tampilkan setelah hidrasi awal DAN jika ada proses loading (misal: refetch)
+  const shouldShowLoadingOverlay = isHydrated && loading;
 
   return (
     <>
@@ -58,12 +59,12 @@ function AppShell() {
       {!isSharePage && <Header />}
       
       <main className={!isSharePage ? 'pt-16' : ''}>
-        {/* Loading overlay: always present in DOM, but hidden via CSS when not needed */}
+        {/* Loading overlay non-blocking */}
         <div 
           className="fixed inset-0 bg-white bg-opacity-75 z-50 flex items-center justify-center transition-opacity duration-200"
           style={{ 
-            opacity: shouldShowLoading ? 1 : 0,
-            pointerEvents: shouldShowLoading ? 'auto' : 'none'
+            opacity: shouldShowLoadingOverlay ? 1 : 0,
+            pointerEvents: shouldShowLoadingOverlay ? 'auto' : 'none'
           }}
         >
           <Loader2 className="h-8 w-8 animate-spin" />

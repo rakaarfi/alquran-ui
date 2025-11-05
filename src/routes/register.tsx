@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { KratosFlow, UiNode } from '@/types/kratos'
 import { createRegistrationFlow, updateFlow } from '@/api/kratos'
+import { toast } from 'sonner'
 import { useAuth } from '@/context/AuthContext'
 
 export const Route = createFileRoute('/register')({
@@ -37,12 +38,12 @@ function Register() {
     const body = Object.fromEntries(formData.entries())
 
     updateFlow(flow, body)
-      .then(async () => {
+      .then(async (res) => {
         await refetchSession()
-        await navigate({ to: '/dashboard' })
+        if (res?.session) { await refetchSession(); await navigate({ to: '/dashboard' }); } else { navigate({ to: '/verify' }); }
       })
       .catch((err) => {
-        if (err.data) {
+        if (err?.status === 400) { toast.error('Registration failed', { description: err.data.ui.messages?.[0]?.text }); setFlow(err.data); } else if (err?.data) {
           setFlow(err.data)
         }
       })

@@ -29,6 +29,8 @@ export interface KratosIdentity {
   schema_url: string;
   state: string;
   state_changed_at: string;
+  verifiable_addresses?: Array<{ id: string; value: string; verified: boolean; via: string; verified_at: string | null; status: string; }>;
+  verifiable_addresses?: Array<{ id: string; value: string; verified: boolean; via: string; verified_at: string | null; status: string; }>;
   traits: {
     email: string;
     name?: { first?: string; last?: string };
