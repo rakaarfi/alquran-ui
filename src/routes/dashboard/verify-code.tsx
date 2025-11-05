@@ -55,7 +55,16 @@ function VerifyCodePage() {
     }
   }
   
-  const errorMessage = error ? (JSON.parse(error.message).error || "An unknown error occurred") : null;
+  // Cek error dengan lebih aman
+  let errorMessage: string | null = null;
+  if (error) {
+    try {
+      const errorData = JSON.parse(error.message);
+      errorMessage = errorData.error || "An unknown error occurred";
+    } catch (e) {
+      errorMessage = "An unknown error occurred";
+    }
+  }
 
   return (
     <div className="max-w-md mx-auto">
