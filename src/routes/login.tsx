@@ -1,102 +1,81 @@
-import { createFileRoute, useNavigate, useSearch, Link } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { KratosFlow, UiNode } from '@/types/kratos'
-import { createLoginFlow, updateFlow } from '@/api/kratos'
+import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
+import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
+import { supabase } from '@/lib/supabaseClient'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Loader2 } from 'lucide-react'
 
 export const Route = createFileRoute('/login')({
-  component: Login,
+  component: LoginPage,
 })
 
-function Login() {
+function LoginPage() {
   const navigate = useNavigate()
-  const [flow, setFlow] = useState<KratosFlow | null>(null)
-  const search = useSearch({ from: '/login' }) as { message?: string }
-  const { session, refetchSession } = useAuth()
+  const { session } = useAuth()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     if (session) {
       navigate({ to: "/dashboard", replace: true });
-      return;
     }
-    // Jika tidak ada sesi, baru buat login flow
-    createLoginFlow().then(setFlow).catch(console.error);
-  }, [navigate, session])
+  }, [session, navigate])
 
-  if (!flow) {
-    return <div className="text-center mt-10">Loading...</div>
-  }
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const body = Object.fromEntries(new FormData(e.currentTarget).entries())
-    updateFlow(flow, body)
-      .then(async () => {
-        await refetchSession() 
-        navigate({ to: '/dashboard' })
-      })
-      .catch((err) => {
-        if (err.data) {
-          setFlow(err.data)
-        }
-      })
-  }
-  
-  const findNode = (name: string) => flow.ui.nodes.find(node => node.attributes.name === name);
-  const globalMessages = flow.ui.messages?.map(msg => msg.text) || [];
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    setLoading(false);
+    if (error) {
+      setError(error.message);
+    } else {
+      // onAuthStateChange di AuthContext akan menangani navigasi
+    }
+  };
 
   return (
     <div className="flex justify-center items-center mt-20">
-      <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold">Login</h2>
-          <p className="text-gray-600">Enter your credentials to access your account.</p>
-        </div>
-        <form id="login-form" onSubmit={handleSubmit} className="space-y-4">
-          {search.message && (
-              <p className="text-sm text-green-600 bg-green-50 p-3 rounded-md">{search.message}</p>
-          )}
-          {globalMessages.length > 0 && (
-            <div className="text-sm text-red-500 bg-red-50 p-3 rounded-md space-y-1">
-              {globalMessages.map((msg, index) => <p key={index}>{msg}</p>)}
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Login</CardTitle>
+          <CardDescription>Enter your credentials to access your account.</CardDescription>
+        </CardHeader>
+        <form onSubmit={handleSubmit}>
+          <CardContent className="space-y-4">
+            {error && <p className="text-sm text-red-500 bg-red-50 p-3 rounded-md">{error}</p>}
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" name="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} disabled={loading} />
             </div>
-          )}
-          <input type="hidden" name="csrf_token" defaultValue={findNode('csrf_token')?.attributes.value} />
-          <input type="hidden" name="method" value="password" />
-          <div className="space-y-2">
-            <label htmlFor="identifier" className="block text-sm font-medium text-gray-700">Email</label>
-            <input 
-              id="identifier" 
-              type="email" 
-              name="identifier" 
-              required 
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-          <div className="space-y-2">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
-            <input 
-              id="password" 
-              type="password" 
-              name="password" 
-              required 
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-          <div className="flex flex-col gap-4 pt-2">
-              <button type="submit" form="login-form" className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-                Login
-              </button>
-              <div className="flex justify-between items-center">
-                <p className="text-sm text-gray-500">
-                  Don't have an account?{' '}
-                  <Link to="/register" className="font-semibold text-blue-600 hover:underline">Register</Link>
-                </p>
-                <Link to="/recovery" className="text-sm font-semibold text-blue-600 hover:underline">Forgot password?</Link>
-              </div>
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input id="password" type="password" name="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} disabled={loading} />
+            </div>
+          </CardContent>
+          <CardFooter className="flex flex-col gap-4 pt-4">
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {loading ? "Logging in..." : "Login"}
+            </Button>
+            <div className="flex justify-between items-center w-full text-sm">
+              <p className="text-gray-500">
+                Don't have an account?{' '}
+                <Link to="/register" className="font-semibold text-blue-600 hover:underline">Register</Link>
+              </p>
+              {/* <Link to="/recovery" className="font-semibold text-blue-600 hover:underline">Forgot password?</Link> */}
+            </div>
+          </CardFooter>
         </form>
-      </div>
+      </Card>
     </div>
   )
 }

@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyCodeRouteImport } from './routes/verify-code'
 import { Route as VerifyRouteImport } from './routes/verify'
-import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -20,7 +19,6 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardVerifyCodeRouteImport } from './routes/dashboard/verify-code'
-import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
 import { Route as DashboardCurriculumsRouteImport } from './routes/dashboard/curriculums'
 import { Route as DashboardCollectionsRouteImport } from './routes/dashboard/collections'
 import { Route as DashboardAdminUsersRouteImport } from './routes/dashboard/admin-users'
@@ -46,11 +44,6 @@ const VerifyCodeRoute = VerifyCodeRouteImport.update({
 const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
   path: '/verify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -91,11 +84,6 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
 const DashboardVerifyCodeRoute = DashboardVerifyCodeRouteImport.update({
   id: '/verify-code',
   path: '/verify-code',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardCurriculumsRoute = DashboardCurriculumsRouteImport.update({
@@ -196,13 +184,11 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
-  '/settings': typeof SettingsRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
-  '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/verify-code': typeof DashboardVerifyCodeRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
@@ -225,11 +211,9 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
-  '/settings': typeof SettingsRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
-  '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/verify-code': typeof DashboardVerifyCodeRoute
   '/dashboard': typeof DashboardIndexRoute
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
@@ -252,13 +236,11 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
-  '/settings': typeof SettingsRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
-  '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/verify-code': typeof DashboardVerifyCodeRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
@@ -284,13 +266,11 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/recovery'
     | '/register'
-    | '/settings'
     | '/verify'
     | '/verify-code'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
-    | '/dashboard/settings'
     | '/dashboard/verify-code'
     | '/dashboard/'
     | '/dashboard/collections/$collectionId'
@@ -313,11 +293,9 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/recovery'
     | '/register'
-    | '/settings'
     | '/verify'
     | '/verify-code'
     | '/dashboard/admin-users'
-    | '/dashboard/settings'
     | '/dashboard/verify-code'
     | '/dashboard'
     | '/dashboard/collections/new'
@@ -339,13 +317,11 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/recovery'
     | '/register'
-    | '/settings'
     | '/verify'
     | '/verify-code'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
-    | '/dashboard/settings'
     | '/dashboard/verify-code'
     | '/dashboard/'
     | '/dashboard/collections/$collectionId'
@@ -370,7 +346,6 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
-  SettingsRoute: typeof SettingsRoute
   VerifyRoute: typeof VerifyRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
   ShareCollectionsTokenRoute: typeof ShareCollectionsTokenRoute
@@ -390,13 +365,6 @@ declare module '@tanstack/react-router' {
       path: '/verify'
       fullPath: '/verify'
       preLoaderRoute: typeof VerifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -453,13 +421,6 @@ declare module '@tanstack/react-router' {
       path: '/verify-code'
       fullPath: '/dashboard/verify-code'
       preLoaderRoute: typeof DashboardVerifyCodeRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/settings': {
-      id: '/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof DashboardSettingsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/curriculums': {
@@ -655,7 +616,6 @@ interface DashboardRouteChildren {
   DashboardAdminUsersRoute: typeof DashboardAdminUsersRoute
   DashboardCollectionsRoute: typeof DashboardCollectionsRouteWithChildren
   DashboardCurriculumsRoute: typeof DashboardCurriculumsRouteWithChildren
-  DashboardSettingsRoute: typeof DashboardSettingsRoute
   DashboardVerifyCodeRoute: typeof DashboardVerifyCodeRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
@@ -664,7 +624,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAdminUsersRoute: DashboardAdminUsersRoute,
   DashboardCollectionsRoute: DashboardCollectionsRouteWithChildren,
   DashboardCurriculumsRoute: DashboardCurriculumsRouteWithChildren,
-  DashboardSettingsRoute: DashboardSettingsRoute,
   DashboardVerifyCodeRoute: DashboardVerifyCodeRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
@@ -680,7 +639,6 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,
-  SettingsRoute: SettingsRoute,
   VerifyRoute: VerifyRoute,
   VerifyCodeRoute: VerifyCodeRoute,
   ShareCollectionsTokenRoute: ShareCollectionsTokenRoute,

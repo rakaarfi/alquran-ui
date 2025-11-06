@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, Navigate } from '@tanstack/react-router'
 import { useAuth } from '@/context/AuthContext'
-import { BookMarkedIcon, LayoutDashboardIcon, SlidersHorizontalIcon, ShieldIcon, SettingsIcon } from 'lucide-react'
+import { BookMarkedIcon, LayoutDashboardIcon, SlidersHorizontalIcon, ShieldIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { VerificationBanner } from '@/components/VerificationBanner'
 import { Loader2 } from 'lucide-react'
@@ -11,10 +11,9 @@ export const Route = createFileRoute('/dashboard')({
 
 function DashboardLayout() {
   const { t } = useTranslation();
-  // PERUBAHAN UTAMA: Kita hanya butuh session dan isHydrated di sini
   const { session, isHydrated } = useAuth();
 
-  // 1. Selama hidrasi, tampilkan loader. Ini mencegah redirect prematur.
+  // 1. Selama hidrasi (pengecekan sesi awal), tampilkan loader. Ini mencegah redirect prematur.
   if (!isHydrated) {
     return (
       <div className="flex h-[calc(100vh-4rem)] w-full items-center justify-center">
@@ -49,10 +48,7 @@ function DashboardLayout() {
             <BookMarkedIcon className="h-4 w-4" />
             <span>{t('dashboard.myCurriculums')}</span>
           </Link>
-          <Link to="/dashboard/settings" className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200" activeProps={{ className: 'bg-gray-200 font-semibold' }}>
-            <SettingsIcon className="h-4 w-4" />
-            <span>Account Settings</span>
-          </Link>
+          {/* Tautan Settings akan kita tambahkan kembali nanti */}
           {session?.role === 'admin' && (
             <>
               <div className="mt-4 pt-4 border-t"><h3 className="px-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Admin</h3></div>

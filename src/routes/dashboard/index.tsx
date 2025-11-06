@@ -47,8 +47,8 @@ function DashboardIndex() {
         <h1 className="text-3xl font-bold">{t('dashboard.overview')}</h1>
         <p className="mt-2 text-lg text-gray-600">
           {t('dashboard.welcome')}
-          {/* PERUBAHAN DI SINI: Menggunakan `session.email` secara langsung */}
-          <span className="font-semibold">{session.email}</span>!
+          {/* PERUBAHAN DI SINI: Menggunakan `session.user.email` secara langsung */}
+          <span className="font-semibold">{session.user.email}</span>!
         </p>
       </div>
 
