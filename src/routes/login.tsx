@@ -14,7 +14,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { supabase } from '@/lib/supabaseClient'
 import { Loader2 } from 'lucide-react'
-import { PasswordInput } from '@/components/ui/PasswordInput' // 1. Impor komponen baru
+import { PasswordInput } from '@/components/ui/PasswordInput'
+import GoogleIcon from '@/components/ui/GoogleIcon' // Import ikon Google
+import { toast } from 'sonner'
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
@@ -27,6 +29,7 @@ function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
 
   useEffect(() => {
     if (session) {
@@ -48,8 +51,19 @@ function LoginPage() {
     }
   }
 
+  const handleGoogleLogin = async () => {
+    setGoogleLoading(true)
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+    })
+    if (error) {
+      toast.error('Google login failed', { description: error.message })
+      setGoogleLoading(false)
+    }
+  }
+
   return (
-    <div className="flex justify-center items-center mt-20">
+    <div className="flex justify-center items-center mt-20 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Login</CardTitle>
@@ -57,13 +71,36 @@ function LoginPage() {
             Enter your credentials to access your account.
           </CardDescription>
         </CardHeader>
-        <form onSubmit={handleSubmit}>
-          <CardContent className="space-y-4">
-            {error && (
-              <p className="text-sm text-red-500 bg-red-50 p-3 rounded-md">
-                {error}
-              </p>
+        <CardContent className="space-y-4">
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={handleGoogleLogin}
+            disabled={googleLoading || loading}
+          >
+            {googleLoading ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <GoogleIcon className="mr-2 h-4 w-4" />
             )}
+            Continue with Google
+          </Button>
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2 text-muted-foreground">
+                Or continue with
+              </span>
+            </div>
+          </div>
+          {error && (
+            <p className="text-sm text-red-500 bg-red-50 p-3 rounded-md">
+              {error}
+            </p>
+          )}
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -74,12 +111,11 @@ function LoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
+                disabled={loading || googleLoading}
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              {/* 2. Gunakan PasswordInput */}
               <PasswordInput
                 id="password"
                 name="password"
@@ -87,34 +123,38 @@ function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                disabled={loading}
+                disabled={loading || googleLoading}
               />
             </div>
-          </CardContent>
-          <CardFooter className="flex flex-col gap-4 pt-4">
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={loading || googleLoading}
+            >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {loading ? 'Logging in...' : 'Login'}
+              {loading ? 'Logging in...' : 'Login with Email'}
             </Button>
-            <div className="flex justify-between items-center w-full text-sm">
-              <p className="text-gray-500">
-                Don't have an account?{' '}
-                <Link
-                  to="/register"
-                  className="font-semibold text-blue-600 hover:underline"
-                >
-                  Register
-                </Link>
-              </p>
+          </form>
+        </CardContent>
+        <CardFooter className="flex flex-col gap-4 pt-4">
+          <div className="flex justify-between items-center w-full text-sm">
+            <p className="text-gray-500">
+              Don't have an account?{' '}
               <Link
-                to="/recovery"
+                to="/register"
                 className="font-semibold text-blue-600 hover:underline"
               >
-                Forgot password?
+                Register
               </Link>
-            </div>
-          </CardFooter>
-        </form>
+            </p>
+            <Link
+              to="/recovery"
+              className="font-semibold text-blue-600 hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
+        </CardFooter>
       </Card>
     </div>
   )
