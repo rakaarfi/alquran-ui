@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useState, useEffect, useRef } from 'react' // Tambahkan useRef
+import { useState, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -9,12 +9,12 @@ import {
   CardTitle,
   CardFooter,
 } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { supabase } from '@/lib/supabaseClient'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { toast } from 'sonner'
+import { PasswordInput } from '@/components/ui/PasswordInput' // Impor komponen baru
 
 export const Route = createFileRoute('/update-password')({
   component: UpdatePasswordPage,
@@ -24,24 +24,27 @@ function UpdatePasswordPage() {
   const navigate = useNavigate()
   const { session, isHydrated } = useAuth()
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('') // State baru
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const initialCheckPerformed = useRef(false) // Tambahkan ref flag
+  const initialCheckPerformed = useRef(false)
 
   useEffect(() => {
-    // Hanya jalankan pengecekan ini jika hidrasi selesai DAN pengecekan awal belum dilakukan
     if (isHydrated && !initialCheckPerformed.current) {
       if (!session) {
         toast.error('Invalid or expired password recovery link.')
         navigate({ to: '/login' })
       }
-      // Tandai bahwa pengecekan awal sudah selesai
       initialCheckPerformed.current = true
     }
   }, [session, isHydrated, navigate])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
     setError(null)
     setLoading(true)
 
@@ -52,7 +55,7 @@ function UpdatePasswordPage() {
       setError(error.message)
     } else {
       toast.success('Password updated successfully!')
-      await supabase.auth.signOut() // signOut akan memicu useEffect, tapi flag akan mencegahnya
+      await supabase.auth.signOut()
       navigate({ to: '/login' })
     }
   }
@@ -83,14 +86,23 @@ function UpdatePasswordPage() {
             )}
             <div className="space-y-2">
               <Label htmlFor="password">New Password</Label>
-              <Input
+              <PasswordInput
                 id="password"
-                type="password"
-                name="password"
                 required
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="confirm-password">Confirm New Password</Label>
+              <PasswordInput
+                id="confirm-password"
+                required
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={loading}
               />
             </div>
