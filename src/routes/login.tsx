@@ -71,7 +71,7 @@ function LoginPage() {
                 Don't have an account?{' '}
                 <Link to="/register" className="font-semibold text-blue-600 hover:underline">Register</Link>
               </p>
-              {/* <Link to="/recovery" className="font-semibold text-blue-600 hover:underline">Forgot password?</Link> */}
+              <Link to="/recovery" className="font-semibold text-blue-600 hover:underline">Forgot password?</Link>
             </div>
           </CardFooter>
         </form>

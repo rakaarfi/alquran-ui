@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyCodeRouteImport } from './routes/verify-code'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as UpdatePasswordRouteImport } from './routes/update-password'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -44,6 +45,11 @@ const VerifyCodeRoute = VerifyCodeRouteImport.update({
 const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
   path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpdatePasswordRoute = UpdatePasswordRouteImport.update({
+  id: '/update-password',
+  path: '/update-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/update-password': typeof UpdatePasswordRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/update-password': typeof UpdatePasswordRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/update-password': typeof UpdatePasswordRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/recovery'
     | '/register'
+    | '/update-password'
     | '/verify'
     | '/verify-code'
     | '/dashboard/admin-users'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/recovery'
     | '/register'
+    | '/update-password'
     | '/verify'
     | '/verify-code'
     | '/dashboard/admin-users'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/recovery'
     | '/register'
+    | '/update-password'
     | '/verify'
     | '/verify-code'
     | '/dashboard/admin-users'
@@ -346,6 +358,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
+  UpdatePasswordRoute: typeof UpdatePasswordRoute
   VerifyRoute: typeof VerifyRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
   ShareCollectionsTokenRoute: typeof ShareCollectionsTokenRoute
@@ -365,6 +378,13 @@ declare module '@tanstack/react-router' {
       path: '/verify'
       fullPath: '/verify'
       preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/update-password': {
+      id: '/update-password'
+      path: '/update-password'
+      fullPath: '/update-password'
+      preLoaderRoute: typeof UpdatePasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -639,6 +659,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,
+  UpdatePasswordRoute: UpdatePasswordRoute,
   VerifyRoute: VerifyRoute,
   VerifyCodeRoute: VerifyCodeRoute,
   ShareCollectionsTokenRoute: ShareCollectionsTokenRoute,
