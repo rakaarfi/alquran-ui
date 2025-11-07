@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,7 +16,7 @@ import { useAuth } from '@/context/AuthContext'
 import { supabase } from '@/lib/supabaseClient'
 import { Loader2 } from 'lucide-react'
 import { ReauthModal } from '@/components/ReauthModal'
-import { PasswordInput } from '@/components/ui/PasswordInput' // Impor komponen baru
+import { PasswordInput } from '@/components/ui/PasswordInput'
 
 export const Route = createFileRoute('/dashboard/settings')({
   component: SettingsPage,
@@ -29,13 +29,16 @@ function SettingsPage() {
   const [emailLoading, setEmailLoading] = useState(false)
 
   const [newPassword, setNewPassword] = useState('')
-  const [confirmNewPassword, setConfirmNewPassword] = useState('') // State baru
+  const [confirmNewPassword, setConfirmNewPassword] = useState('')
   const [passwordLoading, setPasswordLoading] = useState(false)
 
   const [isReauthModalForEmailOpen, setIsReauthModalForEmailOpen] =
     useState(false)
   const [isReauthModalForPasswordOpen, setIsReauthModalForPasswordOpen] =
     useState(false)
+
+  // Cek apakah pengguna login via provider OAuth (seperti Google)
+  const isOAuthUser = session?.user.app_metadata.provider === 'google'
 
   const performEmailUpdate = async () => {
     setEmailLoading(true)
@@ -54,6 +57,7 @@ function SettingsPage() {
 
   const handleEmailUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isOAuthUser) return // Tambahan keamanan
     if (!newEmail || newEmail === session?.user.email) {
       toast.info('Please enter a new, different email address.')
       return
@@ -106,12 +110,18 @@ function SettingsPage() {
 
         <Card>
           <form onSubmit={handleEmailUpdate}>
-            {/* ... Form Email tidak berubah ... */}
             <CardHeader>
               <CardTitle>Change Email</CardTitle>
-              <CardDescription>
-                Your current email is <strong>{session?.user.email}</strong>.
-              </CardDescription>
+              {isOAuthUser ? (
+                <CardDescription className="text-sm text-yellow-800 bg-yellow-50 p-3 rounded-md border border-yellow-200">
+                  Your email is managed by your Google account. To change it,
+                  please update it within your Google settings.
+                </CardDescription>
+              ) : (
+                <CardDescription>
+                  Your current email is <strong>{session?.user.email}</strong>.
+                </CardDescription>
+              )}
             </CardHeader>
             <CardContent className="space-y-2">
               <Label htmlFor="new-email">New Email Address</Label>
@@ -121,11 +131,11 @@ function SettingsPage() {
                 required
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
-                disabled={emailLoading}
+                disabled={emailLoading || isOAuthUser} // Nonaktifkan jika pengguna OAuth
               />
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={emailLoading}>
+              <Button type="submit" disabled={emailLoading || isOAuthUser}>
                 {emailLoading && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}
@@ -135,13 +145,15 @@ function SettingsPage() {
           </form>
         </Card>
 
+        {/* Form Ubah Password tidak perlu dinonaktifkan. Pengguna Google bisa membuat password. */}
         <Card>
           <form onSubmit={handlePasswordUpdate}>
             <CardHeader>
               <CardTitle>Change Password</CardTitle>
               <CardDescription>
-                Choose a new, strong password. You will be logged out after this
-                action.
+                {isOAuthUser
+                  ? 'You are currently logged in with Google. Setting a password will allow you to log in with email and password as well.'
+                  : 'Choose a new, strong password. You will be logged out after this action.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -176,7 +188,7 @@ function SettingsPage() {
                 {passwordLoading && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}
-                Update Password
+                {isOAuthUser ? 'Set Password' : 'Update Password'}
               </Button>
             </CardFooter>
           </form>
@@ -194,7 +206,9 @@ function SettingsPage() {
         isOpen={isReauthModalForPasswordOpen}
         onOpenChange={setIsReauthModalForPasswordOpen}
         onSuccess={performPasswordUpdate}
-        actionDescription="changing your password"
+        actionDescription={
+          isOAuthUser ? 'setting a password' : 'changing your password'
+        }
       />
     </>
   )
