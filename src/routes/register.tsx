@@ -56,10 +56,8 @@ function RegisterPage() {
     if (error) {
       setError(error.message)
     } else {
-      toast.success('Registration successful!', {
-        description: 'Please check your email to verify your account.',
-      })
-      navigate({ to: '/login' })
+      // Alihkan ke halaman /verify dengan menyertakan email
+      navigate({ to: '/verify', search: { email } })
     }
   }
 
