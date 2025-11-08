@@ -1,30 +1,50 @@
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Button } from "./ui/button"
-import { FilterIcon, InfoIcon } from "lucide-react"
-import FilterPanel from "./FilterPanel"
-import QueryBuilder, { type FilterMap } from "./QueryBuilder"
-import { Dispatch, SetStateAction } from "react"
-import { Switch } from "./ui/switch"
-import { Label } from "./ui/label"
-import { useTranslation } from "react-i18next"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
+import { Button } from './ui/button'
+import { FilterIcon, InfoIcon } from 'lucide-react'
+import FilterPanel from './FilterPanel'
+import QueryBuilder, { type FilterMap } from './QueryBuilder'
+import { Dispatch, SetStateAction } from 'react'
+import { Switch } from './ui/switch'
+import { Label } from './ui/label'
+import { useTranslation } from 'react-i18next'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 
 interface MobileFilterSheetProps {
   filters: { include: FilterMap; exclude: FilterMap }
-  setFilters: Dispatch<SetStateAction<{ include: FilterMap; exclude: FilterMap }>>
+  setFilters: Dispatch<
+    SetStateAction<{ include: FilterMap; exclude: FilterMap }>
+  >
   isStrict: boolean
   setIsStrict: Dispatch<SetStateAction<boolean>>
 }
 
-export default function MobileFilterSheet({ filters, setFilters, isStrict, setIsStrict }: MobileFilterSheetProps) {
-  const { t } = useTranslation();
+export default function MobileFilterSheet({
+  filters,
+  setFilters,
+  isStrict,
+  setIsStrict,
+}: MobileFilterSheetProps) {
+  const { t } = useTranslation()
 
   const StrictModeToggle = (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
           <div className="flex items-center space-x-2">
-            <Label htmlFor="strict-mode-mobile">{t('options.strictMode')}</Label>
+            <Label htmlFor="strict-mode-mobile">
+              {t('options.strictMode')}
+            </Label>
             <InfoIcon className="h-4 w-4 text-gray-400" />
           </div>
         </TooltipTrigger>
@@ -33,7 +53,7 @@ export default function MobileFilterSheet({ filters, setFilters, isStrict, setIs
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
-  );
+  )
 
   return (
     <Sheet>
@@ -44,10 +64,10 @@ export default function MobileFilterSheet({ filters, setFilters, isStrict, setIs
       </SheetTrigger>
       <SheetContent className="w-full sm:w-[540px] flex flex-col">
         <SheetHeader>
-          <SheetTitle>Filters & Options</SheetTitle>
+          <SheetTitle>{t('mobileFilterSheet.title')}</SheetTitle>
         </SheetHeader>
         <div className="flex-grow overflow-y-auto">
-          <QueryBuilder 
+          <QueryBuilder
             includeMap={filters.include}
             excludeMap={filters.exclude}
             onMapChange={setFilters}
@@ -63,7 +83,7 @@ export default function MobileFilterSheet({ filters, setFilters, isStrict, setIs
             </div>
           </div>
           <div className="p-4">
-            <FilterPanel 
+            <FilterPanel
               includeMap={filters.include}
               excludeMap={filters.exclude}
               onMapChange={setFilters}

@@ -3,72 +3,97 @@ import { useAuth } from '@/context/AuthContext'
 import LanguageToggle from './LanguageToggle'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { StarIcon, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton' // <-- IMPORT BARU
+import { Skeleton } from '@/components/ui/skeleton'
 
 export default function Header() {
   const { session, loading, isHydrated, logout } = useAuth()
   const { t } = useTranslation()
 
   const handleLogout = () => {
-    logout();
+    logout()
   }
-  
+
   const renderAuthStatus = () => {
-    // Selama SSR atau sebelum hidrasi, tampilkan skeleton
     if (!isHydrated) {
-      return <Skeleton className="h-8 w-24" />;
+      return <Skeleton className="h-8 w-24" />
     }
-    // Setelah hidrasi, jika masih loading, tampilkan spinner
     if (loading) {
-      return <Loader2 className="h-5 w-5 animate-spin" />;
+      return <Loader2 className="h-5 w-5 animate-spin" />
     }
-    // Setelah loading selesai, tampilkan UI yang sesuai
     if (session) {
       return (
         <div className="flex items-center gap-4">
-          <Link to="/dashboard" className="hover:text-gray-300 text-sm font-medium">
+          <Link
+            to="/dashboard"
+            className="hover:text-gray-300 text-sm font-medium"
+          >
             {t('nav.dashboard')}
           </Link>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-300 hidden sm:inline">{session.email}</span>
+            <span className="text-sm text-gray-300 hidden sm:inline">
+              {session.email}
+            </span>
             {session.role === 'pro' && (
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Badge variant="secondary" className="bg-yellow-400 text-yellow-900 hover:bg-yellow-400/90">
+                    <Badge
+                      variant="secondary"
+                      className="bg-yellow-400 text-yellow-900 hover:bg-yellow-400/90"
+                    >
                       <StarIcon className="h-3 w-3 mr-1" />
                       PRO
                     </Badge>
                   </TooltipTrigger>
-                  <TooltipContent><p>You are on the Pro plan.</p></TooltipContent>
+                  <TooltipContent>
+                    <p>{t('header.proPlanTooltip')}</p>
+                  </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             )}
           </div>
-          <Button onClick={handleLogout} variant="outline" size="sm" className="bg-transparent border-gray-500 hover:bg-gray-700 hover:text-white">
+          <Button
+            onClick={handleLogout}
+            variant="outline"
+            size="sm"
+            className="bg-transparent border-gray-500 hover:bg-gray-700 hover:text-white"
+          >
             {t('nav.logout')}
           </Button>
         </div>
-      );
+      )
     }
-    // Jika tidak loading dan tidak ada sesi
     return (
       <>
-        <Link to="/login" className="hover:text-gray-300 text-sm font-medium">{t('nav.login')}</Link>
-        <Button asChild size="sm" className="bg-white text-gray-800 hover:bg-gray-200">
+        <Link to="/login" className="hover:text-gray-300 text-sm font-medium">
+          {t('nav.login')}
+        </Link>
+        <Button
+          asChild
+          size="sm"
+          className="bg-white text-gray-800 hover:bg-gray-200"
+        >
           <Link to="/register">{t('nav.register')}</Link>
         </Button>
       </>
-    );
+    )
   }
 
   return (
     <header className="fixed top-0 left-0 right-0 h-16 bg-gray-800 text-white flex items-center p-4 z-50 shadow-md">
       <div className="container mx-auto flex justify-between items-center">
-        <Link to="/" className="text-xl font-bold hover:text-gray-300 transition-colors">
+        <Link
+          to="/"
+          className="text-xl font-bold hover:text-gray-300 transition-colors"
+        >
           {t('appName')}
         </Link>
         <div className="flex items-center gap-4">

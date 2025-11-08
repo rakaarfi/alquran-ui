@@ -6,12 +6,14 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { supabase } from '@/lib/supabaseClient'
 import { Loader2, MailCheckIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/recovery')({
   component: RecoveryPage,
 })
 
 function RecoveryPage() {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,14 +44,12 @@ function RecoveryPage() {
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
               <MailCheckIcon className="h-6 w-6 text-green-600" aria-hidden="true" />
             </div>
-            <CardTitle className="mt-4">Check your email</CardTitle>
-            <CardDescription>
-              A password recovery link has been sent to <strong>{email}</strong>. Please follow the instructions in the email.
-            </CardDescription>
+            <CardTitle className="mt-4">{t('recoveryPage.successTitle')}</CardTitle>
+            <CardDescription dangerouslySetInnerHTML={{ __html: t('recoveryPage.successDescription', { email }) }} />
           </CardHeader>
           <CardFooter>
             <Button asChild className="w-full" variant="outline">
-              <Link to="/login">Back to Login</Link>
+              <Link to="/login">{t('common.backToLogin')}</Link>
             </Button>
           </CardFooter>
         </Card>
@@ -61,14 +61,14 @@ function RecoveryPage() {
     <div className="flex justify-center items-center mt-20">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Forgot Password</CardTitle>
-          <CardDescription>Enter your email address and we'll send you a link to reset your password.</CardDescription>
+          <CardTitle>{t('recoveryPage.formTitle')}</CardTitle>
+          <CardDescription>{t('recoveryPage.formDescription')}</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
             {error && <p className="text-sm text-red-500 bg-red-50 p-3 rounded-md">{error}</p>}
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('common.email')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -83,10 +83,10 @@ function RecoveryPage() {
           <CardFooter className="flex flex-col gap-4">
             <Button type="submit" className="w-full" disabled={loading}>
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Send Recovery Link
+              {t('recoveryPage.sendLink')}
             </Button>
             <Button asChild variant="link" className="w-full">
-              <Link to="/login">Back to Login</Link>
+              <Link to="/login">{t('common.backToLogin')}</Link>
             </Button>
           </CardFooter>
         </form>

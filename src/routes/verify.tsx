@@ -7,8 +7,8 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { MailCheckIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
-// Menambahkan validasi search param agar kita bisa meneruskan email
 interface VerifySearch {
   email?: string
 }
@@ -23,6 +23,7 @@ export const Route = createFileRoute('/verify')({
 })
 
 function VerifyPage() {
+  const { t } = useTranslation()
   const { email } = useSearch({ from: '/verify' })
 
   return (
@@ -35,21 +36,27 @@ function VerifyPage() {
               aria-hidden="true"
             />
           </div>
-          <CardTitle className="mt-4">Please Verify Your Email</CardTitle>
+          <CardTitle className="mt-4">{t('verifyPage.title')}</CardTitle>
           <CardDescription>
-            We've sent a verification link to{' '}
-            {email ? <strong>{email}</strong> : 'your email address'}. Please
-            check your inbox and click the link to activate your account.
+            {email ? (
+              <span
+                dangerouslySetInnerHTML={{
+                  __html: t('verifyPage.description', { email }),
+                }}
+              />
+            ) : (
+              t('verifyPage.noEmailDescription')
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-gray-500">
-            Already verified?{' '}
+            {t('verifyPage.alreadyVerified')}{' '}
             <Link
               to="/login"
               className="font-semibold text-blue-600 hover:underline"
             >
-              Login here
+              {t('verifyPage.loginLink')}
             </Link>
           </p>
         </CardContent>

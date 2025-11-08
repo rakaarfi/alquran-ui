@@ -5,37 +5,37 @@ import type { Collection, VerseDetail } from '@/types/api'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { CopyIcon, CheckIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/share/collections/$token')({
   component: SharedCollectionPage,
 })
 
 const getSharedCollection = async (token: string): Promise<Collection> => {
+  const { t } = useTranslation();
   const res = await fetch(`http://localhost:3000/public/collections/${token}`)
   if (!res.ok) {
     if (res.status === 404) {
-      throw new Error(
-        'Collection not found. The link may be invalid or has been disabled.',
-      )
+      throw new Error(t('sharedCollectionPage.notFound'));
     }
-    throw new Error('Failed to fetch collection data')
+    throw new Error(t('sharedCollectionPage.fetchFailed'));
   }
   return res.json()
 }
 
-// Komponen kartu ayat untuk halaman publik
 function SharedVerseCard({ verse }: { verse: VerseDetail }) {
+  const { t } = useTranslation()
   const [hasCopied, setHasCopied] = useState(false)
 
   const handleCopy = () => {
     navigator.clipboard.writeText(verse.text_uthmani).then(
       () => {
         setHasCopied(true)
-        toast.success('Arabic text copied to clipboard!')
+        toast.success(t('verseCard.copySuccess'))
         setTimeout(() => setHasCopied(false), 2000)
       },
       (err) => {
-        toast.error('Failed to copy text.')
+        toast.error(t('verseCard.copyFailed'))
         console.error('Could not copy text: ', err)
       },
     )
@@ -50,7 +50,7 @@ function SharedVerseCard({ verse }: { verse: VerseDetail }) {
           ) : (
             <CopyIcon className="h-4 w-4" />
           )}
-          <span className="ml-2">Copy</span>
+          <span className="ml-2">{t('common.copy')}</span>
         </Button>
       </div>
       <div className="mb-3 pb-2 border-b">
@@ -73,6 +73,7 @@ function SharedVerseCard({ verse }: { verse: VerseDetail }) {
 }
 
 function SharedCollectionPage() {
+  const { t } = useTranslation();
   const { token } = Route.useParams()
 
   const {
@@ -89,7 +90,7 @@ function SharedCollectionPage() {
   if (isLoading) {
     return (
       <div className="container mx-auto p-6 text-center">
-        <p>Loading collection...</p>
+        <p>{t('sharedCollectionPage.loading')}</p>
       </div>
     )
   }
@@ -97,7 +98,7 @@ function SharedCollectionPage() {
   if (isError) {
     return (
       <div className="container mx-auto p-6 text-center">
-        <h1 className="text-2xl font-bold text-red-600">Error</h1>
+        <h1 className="text-2xl font-bold text-red-600">{t('common.error')}</h1>
         <p className="text-gray-600 mt-2">{error.message}</p>
       </div>
     )
@@ -126,9 +127,9 @@ function SharedCollectionPage() {
         </main>
         <footer className="text-center mt-12 text-sm text-gray-400">
           <p>
-            Shared from{' '}
+            {t('sharedCollectionPage.footer')}{' '}
             <a href="/" className="underline hover:text-gray-600">
-              Al-Quran Tajwid Filter
+              {t('sharedCollectionPage.appName')}
             </a>
           </p>
         </footer>

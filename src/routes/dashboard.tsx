@@ -30,9 +30,7 @@ function DashboardLayout() {
     return <Navigate to="/login" search={{ redirect: location.pathname }} />
   }
 
-  // Tambahan: Cek verifikasi email di sini
   if (!session.isVerified) {
-    // Alihkan ke halaman /verify jika belum terverifikasi
     return <Navigate to="/verify" search={{ email: session.user.email }} />
   }
 
@@ -78,13 +76,13 @@ function DashboardLayout() {
             activeProps={{ className: 'bg-gray-200 font-semibold' }}
           >
             <SettingsIcon className="h-4 w-4" />
-            <span>Account Settings</span>
+            <span>{t('dashboard.settings')}</span>
           </Link>
           {session?.role === 'admin' && (
             <>
               <div className="mt-4 pt-4 border-t">
                 <h3 className="px-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Admin
+                  {t('dashboard.admin')}
                 </h3>
               </div>
               <Link
@@ -100,7 +98,6 @@ function DashboardLayout() {
         </nav>
       </aside>
       <main className="flex-1 overflow-y-auto p-6 bg-gray-100">
-        {/* VerificationBanner sudah tidak ada lagi di sini */}
         <Outlet />
       </main>
     </div>

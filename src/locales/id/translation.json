@@ -1,5 +1,26 @@
 {
   "appName": "Filter Tajwid Al-Quran",
+  "common": {
+    "error": "Error",
+    "errorWithMessage": "Error: {{message}}",
+    "loading": "Memuat...",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "saving": "Menyimpan...",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "share": "Bagikan",
+    "export": "Ekspor",
+    "copy": "Salin",
+    "copiedSuccess": "Berhasil disalin ke papan klip!",
+    "copyFailed": "Gagal menyalin.",
+    "email": "Email",
+    "password": "Sandi",
+    "confirmPassword": "Konfirmasi Sandi",
+    "backToLogin": "Kembali ke Halaman Masuk",
+    "orContinueWith": "Atau lanjutkan dengan",
+    "continueWithGoogle": "Lanjutkan dengan Google"
+  },
   "nav": {
     "login": "Masuk",
     "register": "Daftar",
@@ -7,24 +28,77 @@
     "logout": "Keluar",
     "filterTool": "Alat Filter"
   },
+  "notFound": {
+    "title": "404 - Tidak Ditemukan",
+    "description": "Halaman yang Anda minta tidak dapat ditemukan.",
+    "goHome": "Kembali ke Beranda"
+  },
+  "devtools": {
+    "router": "Tanstack Router",
+    "query": "Tanstack Query"
+  },
+  "header": {
+    "proPlanTooltip": "Anda menggunakan paket Pro."
+  },
+  "mobileFilterSheet": {
+    "title": "Filter & Opsi"
+  },
+  "passwordInput": {
+    "show": "Tampilkan sandi",
+    "hide": "Sembunyikan sandi"
+  },
+  "segmentedControl": {
+    "include": "Sertakan",
+    "exclude": "Kecualikan",
+    "inactive": "Tidak Aktif"
+  },
+  "exportModal": {
+    "title": "Ekspor Koleksi: {{collectionName}}",
+    "description": "Konfigurasikan opsi ekspor Anda di bawah ini.",
+    "customHeaderLabel": "Header Kustom (Opsional)",
+    "customHeaderPlaceholder": "cth., 'Ujian Tahsin Kelas A'",
+    "includeTranslation": "Sertakan Terjemahan",
+    "translationLanguage": "Bahasa Terjemahan",
+    "langId": "Indonesia",
+    "langEn": "Inggris",
+    "preview": "Pratinjau",
+    "download": "Unduh PDF",
+    "toast": {
+      "errorTitle": "Gagal Membuat PDF",
+      "errorDescription": "{{message}}"
+    }
+  },
+  "shareModal": {
+    "title": "Bagikan Koleksi: {{collectionName}}",
+    "descriptionActive": "Siapa pun dengan tautan publik ini dapat melihat koleksi ini.",
+    "descriptionInactive": "Buat tautan publik untuk membagikan koleksi ini dengan orang lain.",
+    "linkLabel": "Tautan Berbagi Publik",
+    "noLink": "Belum ada tautan publik yang dibuat.",
+    "disableLink": "Nonaktifkan Tautan",
+    "generateLink": "Buat Tautan Publik",
+    "toast": {
+      "linkGenerated": "Tautan publik berhasil dibuat!",
+      "linkDisabled": "Tautan publik telah dinonaktifkan."
+    }
+  },
   "freemium": {
-      "usage": "Digunakan: {{count}} dari {{limit}}",
-      "collectionLimitTooltip": "Anda telah mencapai batas koleksi untuk paket Gratis.",
-      "features": {
-        "collections": "Koleksi Tanpa Batas",
-        "verses": "Ayat Tanpa Batas per Koleksi"
-      }
-    },
-    "upgradeModal": {
-      "title": "Buka {{feature}} dengan Pro",
-      "description": "Tingkatkan akun Anda untuk mendapatkan akses ke semua fitur premium dan optimalkan alur kerja mengajar Anda.",
-      "proFeaturesTitle": "Dengan akun Pro, Anda mendapatkan:",
-      "feature1": "Koleksi dan ayat tanpa batas.",
-      "feature2": "Ekspor koleksi ke PDF & Word untuk siswa Anda.",
-      "feature3": "Pencarian teks tingkat lanjut.",
-      "feature4": "Bagikan koleksi dengan tautan publik.",
-      "cta": "Tingkatkan ke Pro (Segera Hadir)"
-    },
+    "usage": "Digunakan: {{count}} dari {{limit}}",
+    "collectionLimitTooltip": "Anda telah mencapai batas koleksi untuk paket Gratis.",
+    "features": {
+      "collections": "Koleksi Tanpa Batas",
+      "verses": "Ayat Tanpa Batas per Koleksi"
+    }
+  },
+  "upgradeModal": {
+    "title": "Buka {{feature}} dengan Pro",
+    "description": "Tingkatkan akun Anda untuk mendapatkan akses ke semua fitur premium dan optimalkan alur kerja mengajar Anda.",
+    "proFeaturesTitle": "Dengan akun Pro, Anda mendapatkan:",
+    "feature1": "Koleksi dan ayat tanpa batas.",
+    "feature2": "Ekspor koleksi ke PDF & Word untuk siswa Anda.",
+    "feature3": "Pencarian teks tingkat lanjut.",
+    "feature4": "Bagikan koleksi dengan tautan publik.",
+    "cta": "Tingkatkan ke Pro (Segera Hadir)"
+  },
   "admin": {
     "title": "Panel Admin",
     "users": {
@@ -34,7 +108,9 @@
       "role": "Peran",
       "createdAt": "Dibuat Pada",
       "actions": "Aksi",
-      "changeRole": "Ubah Peran"
+      "changeRole": "Ubah Peran",
+      "searchPlaceholder": "Cari berdasarkan email...",
+      "noResults": "Tidak ada pengguna ditemukan untuk \"{{term}}\"."
     },
     "roleModal": {
       "title": "Ubah Peran untuk {{email}}",
@@ -67,7 +143,10 @@
       "title": "Akses Cepat",
       "newCurriculum": "Buat Kurikulum Baru",
       "goToFilter": "Buka Alat Filter"
-    }
+    },
+    "settings": "Pengaturan Akun",
+    "admin": "Admin",
+    "loadingSession": "Memuat sesi..."
   },
   "collection": {
     "title": "Koleksi Saya",
@@ -151,9 +230,18 @@
       "edit": "Ubah",
       "delete": "Hapus"
     },
+    "notFound": "Kurikulum tidak ditemukan.",
+    "loadingDetails": "Memuat detail...",
+    "detail": {
+      "levelsTitle": "Level",
+      "addNewLevel": "Tambah Level Baru",
+      "noLevels": "Belum ada level yang ditambahkan ke kurikulum ini."
+    },
     "deleteDialog": {
       "title": "Apakah Anda benar-benar yakin?",
       "description": "Ini akan menghapus kurikulum \"{{name}}\" secara permanen beserta semua level di dalamnya. Aksi ini tidak dapat dibatalkan.",
+      "success": "Kurikulum \"{{name}}\" berhasil dihapus.",
+      "error": "Gagal menghapus kurikulum: {{message}}",
       "cancel": "Batal",
       "confirm": "Hapus"
     },
@@ -168,15 +256,32 @@
     "edit": {
       "title": "Ubah Kurikulum",
       "description": "Perbarui detail kurikulum Anda.",
-      "saveButton": "Simpan Perubahan"
+      "nameLabel": "Nama Kurikulum",
+      "descriptionLabel": "Deskripsi (Opsional)",
+      "saveButton": "Simpan Perubahan",
+      "savingButton": "Menyimpan...",
+      "toast": {
+        "success": "Kurikulum berhasil diperbarui!",
+        "error": "Pembaruan gagal: {{message}}"
+      }
     }
   },
   "level": {
     "title": "Level",
     "addNew": "Tambah Level Baru",
+    "cardTitle": "Level {{order}}: {{name}}",
+    "rulesLabel": "Aturan yang Ditargetkan:",
+    "noRules": "Tidak ada aturan spesifik yang ditargetkan untuk level ini.",
     "deleteDialog": {
+      "title": "Apakah Anda benar-benar yakin?",
       "description": "Aksi ini tidak dapat dibatalkan. Ini akan menghapus level \"{{name}}\" secara permanen.",
       "confirm": "Lanjutkan"
+    },
+    "toast": {
+      "deletedSuccess": "Level \"{{name}}\" berhasil dihapus.",
+      "deletedError": "Gagal menghapus level: {{message}}",
+      "updatedSuccess": "Level \"{{name}}\" berhasil diperbarui.",
+      "updatedError": "Pembaruan gagal: {{message}}"
     },
     "new": {
       "title": "Tambah Level Baru",
@@ -184,19 +289,29 @@
       "nameLabel": "Nama Level",
       "orderLabel": "Urutan Level",
       "rulesLabel": "Pilih Aturan Tajwid",
-      "saveButton": "Simpan Level"
+      "saveButton": "Simpan Level",
+      "savingButton": "Menyimpan...",
+      "loading": "Memuat aturan..."
     },
     "edit": {
       "title": "Ubah Level",
-      "description": "Mengubah level \"{{name}}\""
+      "description": "Mengubah level \"{{name}}\"",
+      "loading": "Memuat formulir...",
+      "notFound": "Level tidak ditemukan."
     }
   },
   "queryBuilder": {
-    "placeholder": "Filter yang Anda pilih akan muncul di sini."
+    "placeholder": "Filter yang Anda pilih akan muncul di sini.",
+    "include": "Sertakan",
+    "exclude": "Kecualikan",
+    "and": "DAN",
+    "groupPrefix": "Grup: {{name}}",
+    "resetTooltip": "Atur Ulang Filter"
   },
   "options": {
     "strictMode": "Mode Tepat",
-    "strictModeTooltip": "Temukan ayat yang HANYA mengandung aturan yang dipilih."
+    "strictModeTooltip": "Temukan ayat yang HANYA mengandung aturan yang dipilih.",
+    "resetFilters": "Atur Ulang Filter"
   },
   "filterPanel": {
     "title": "Aturan Tajwid",
@@ -204,24 +319,21 @@
     "others": "Lain-lain",
     "noResults": "Aturan tidak ditemukan untuk \"{{term}}\"."
   },
-  "admin": {
-    "users": {
-      "searchPlaceholder": "Cari berdasarkan email...",
-      "noResults": "Tidak ada pengguna ditemukan untuk \"{{term}}\"."
-    }
-  },
   "resultsPanel": {
     "found_one": "Ditemukan {{count}} ayat:",
     "found_other": "Ditemukan {{count}} ayat:",
     "initialTitle": "Mulai Pencarian Anda",
     "initialDescription": "Pilih satu atau lebih aturan tajwid di panel kiri untuk melihat ayat-ayat yang relevan.",
     "noResultsTitle": "Tidak Ada Hasil Ditemukan",
-    "noResultsDescription": "Coba ubah atau sederkan kombinasi filter Anda untuk menemukan hasil."
+    "noResultsDescription": "Coba ubah atau sederhanakan kombinasi filter Anda untuk menemukan hasil.",
+    "detailsNotFound": "Tidak dapat memuat detail ayat."
   },
   "verseCard": {
     "rulesLabel": "Aturan Tajwid Ditemukan:",
     "addToCollection": "Simpan ke Koleksi",
     "createCollectionPrompt": "Buat koleksi baru...",
+    "copySuccess": "Teks Arab berhasil disalin!",
+    "copyFailed": "Gagal menyalin teks.",
     "toast": {
       "addedSuccess": "Ayat berhasil ditambahkan ke koleksi!",
       "addedError": "Gagal menambahkan ayat",
@@ -281,7 +393,63 @@
     "toast_success": "Sandi terkonfirmasi.",
     "toast_error": "Autentikasi Gagal",
     "toast_error_desc": "Silakan keluar dan masuk kembali, lalu coba lagi.",
+    "userNotFound": "Email pengguna tidak ditemukan. Silakan masuk kembali.",
     "cancel": "Batal",
     "confirm": "Konfirmasi"
+  },
+  "loginPage": {
+    "title": "Masuk",
+    "description": "Masukkan kredensial Anda untuk mengakses akun Anda.",
+    "loggingIn": "Sedang masuk...",
+    "loginWithEmail": "Masuk dengan Email",
+    "noAccount": "Belum punya akun?",
+    "registerLink": "Daftar",
+    "forgotPassword": "Lupa sandi?",
+    "toast": {
+      "googleFailed": "Gagal masuk dengan Google"
+    }
+  },
+  "recoveryPage": {
+    "successTitle": "Periksa email Anda",
+    "successDescription": "Tautan pemulihan sandi telah dikirim ke <strong>{{email}}</strong>. Silakan ikuti instruksi di email tersebut.",
+    "formTitle": "Lupa Sandi",
+    "formDescription": "Masukkan alamat email Anda dan kami akan mengirimkan tautan untuk mengatur ulang sandi Anda.",
+    "sendLink": "Kirim Tautan Pemulihan"
+  },
+  "registerPage": {
+    "title": "Buat Akun",
+    "description": "Masukkan detail Anda di bawah ini untuk mendaftar.",
+    "passwordMismatch": "Sandi tidak cocok. Silakan coba lagi.",
+    "registering": "Mendaftarkan...",
+    "registerWithEmail": "Daftar dengan Email",
+    "hasAccount": "Sudah punya akun?",
+    "loginLink": "Masuk",
+    "toast": {
+      "googleFailed": "Gagal masuk dengan Google"
+    }
+  },
+  "sharedCollectionPage": {
+    "notFound": "Koleksi tidak ditemukan. Tautan mungkin tidak valid atau telah dinonaktifkan.",
+    "fetchFailed": "Gagal mengambil data koleksi",
+    "loading": "Memuat koleksi...",
+    "footer": "Dibagikan dari",
+    "appName": "Filter Tajwid Al-Quran"
+  },
+  "updatePasswordPage": {
+    "invalidLink": "Tautan pemulihan sandi tidak valid atau kedaluwarsa.",
+    "passwordMismatch": "Sandi tidak cocok.",
+    "successToast": "Sandi berhasil diperbarui!",
+    "title": "Atur Sandi Baru",
+    "description": "Masukkan sandi baru yang kuat untuk akun Anda.",
+    "newPassword": "Sandi Baru",
+    "confirmNewPassword": "Konfirmasi Sandi Baru",
+    "button": "Perbarui Sandi"
+  },
+  "verifyPage": {
+    "title": "Harap Verifikasi Email Anda",
+    "description": "Kami telah mengirimkan tautan verifikasi ke <strong>{{email}}</strong>. Silakan periksa kotak masuk Anda dan klik tautan tersebut untuk mengaktifkan akun Anda.",
+    "noEmailDescription": "Kami telah mengirimkan tautan verifikasi ke alamat email Anda. Silakan periksa kotak masuk Anda dan klik tautan tersebut untuk mengaktifkan akun Anda.",
+    "alreadyVerified": "Sudah diverifikasi?",
+    "loginLink": "Masuk di sini"
   }
 }

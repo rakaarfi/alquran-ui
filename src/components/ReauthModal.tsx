@@ -29,13 +29,12 @@ export function ReauthModal({
   onSuccess,
   actionDescription,
 }: ReauthModalProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   const { session } = useAuth()
   const [currentPassword, setCurrentPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Reset state saat modal dibuka/ditutup
   useEffect(() => {
     if (!isOpen) {
       setTimeout(() => {
@@ -48,14 +47,13 @@ export function ReauthModal({
 
   const handleConfirm = async () => {
     if (!session?.user.email) {
-      toast.error('User email not found. Please log in again.')
+      toast.error(t('reauthModal.userNotFound'))
       return
     }
 
     setError(null)
     setLoading(true)
 
-    // Validasi password saat ini dengan mencoba login
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: session.user.email,
       password: currentPassword,
@@ -67,8 +65,8 @@ export function ReauthModal({
       setError(t('reauthModal.error_incorrect'))
     } else {
       toast.success(t('reauthModal.toast_success'))
-      onSuccess() // Jalankan aksi utama (update email/password)
-      onOpenChange(false) // Tutup modal
+      onSuccess()
+      onOpenChange(false)
     }
   }
 
@@ -90,7 +88,9 @@ export function ReauthModal({
             </p>
           )}
           <div className="space-y-2">
-            <Label htmlFor="current-password">{t('reauthModal.password_label')}</Label>
+            <Label htmlFor="current-password">
+              {t('reauthModal.password_label')}
+            </Label>
             <Input
               id="current-password"
               type="password"

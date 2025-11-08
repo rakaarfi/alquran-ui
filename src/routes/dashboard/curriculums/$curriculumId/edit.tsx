@@ -15,6 +15,7 @@ import {
   CardFooter,
 } from '@/components/ui/card'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute(
   '/dashboard/curriculums/$curriculumId/edit',
@@ -38,6 +39,7 @@ const updateCurriculum = ({
 }
 
 function EditCurriculumPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { curriculumId } = Route.useParams()
@@ -50,12 +52,13 @@ function EditCurriculumPage() {
   const mutation = useMutation({
     mutationFn: updateCurriculum,
     onSuccess: (updatedData) => {
-      queryClient.invalidateQueries({ queryKey: ['curriculums'] }) // Invalidate list
-      queryClient.setQueryData(['curriculum', curriculumId], updatedData) // Update detail cache
+      queryClient.invalidateQueries({ queryKey: ['curriculums'] })
+      queryClient.setQueryData(['curriculum', curriculumId], updatedData)
       navigate({ to: '/dashboard/curriculums' })
-      toast.success('Curriculum updated successfully!')
+      toast.success(t('curriculum.edit.toast.success'))
     },
-    onError: (err) => toast.error(`Update failed: ${err.message}`),
+    onError: (err) =>
+      toast.error(t('curriculum.edit.toast.error', { message: err.message })),
   })
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -68,16 +71,14 @@ function EditCurriculumPage() {
     mutation.mutate({ id: curriculumId, payload })
   }
 
-  if (isLoading) return <div>Loading curriculum...</div>
-  if (!curriculum) return <div>Curriculum not found.</div>
+  if (isLoading) return <div>{t('curriculum.loading')}</div>
+  if (!curriculum) return <div>{t('curriculum.notFound')}</div>
 
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle>Edit Curriculum</CardTitle>
-        <CardDescription>
-          Update the details for your curriculum.
-        </CardDescription>
+        <CardTitle>{t('curriculum.edit.title')}</CardTitle>
+        <CardDescription>{t('curriculum.edit.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -86,7 +87,7 @@ function EditCurriculumPage() {
           className="space-y-4"
         >
           <div className="space-y-2">
-            <Label htmlFor="name">Curriculum Name</Label>
+            <Label htmlFor="name">{t('curriculum.edit.nameLabel')}</Label>
             <Input
               id="name"
               name="name"
@@ -96,7 +97,9 @@ function EditCurriculumPage() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description (Optional)</Label>
+            <Label htmlFor="description">
+              {t('curriculum.edit.descriptionLabel')}
+            </Label>
             <Textarea
               id="description"
               name="description"
@@ -112,7 +115,9 @@ function EditCurriculumPage() {
           form="edit-curriculum-form"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? 'Saving...' : 'Save Changes'}
+          {mutation.isPending
+            ? t('curriculum.edit.savingButton')
+            : t('curriculum.edit.saveButton')}
         </Button>
       </CardFooter>
     </Card>

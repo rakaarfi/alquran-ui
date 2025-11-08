@@ -1,5 +1,26 @@
 {
   "appName": "Al-Quran Tajwid Filter",
+  "common": {
+    "error": "Error",
+    "errorWithMessage": "Error: {{message}}",
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "edit": "Edit",
+    "delete": "Delete",
+    "share": "Share",
+    "export": "Export",
+    "copy": "Copy",
+    "copiedSuccess": "Copied to clipboard!",
+    "copyFailed": "Failed to copy.",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "backToLogin": "Back to Login",
+    "orContinueWith": "Or continue with",
+    "continueWithGoogle": "Continue with Google"
+  },
   "nav": {
     "login": "Login",
     "register": "Register",
@@ -7,24 +28,77 @@
     "logout": "Logout",
     "filterTool": "Filter Tool"
   },
+  "notFound": {
+    "title": "404 - Not Found",
+    "description": "The requested page could not be found.",
+    "goHome": "Go Home"
+  },
+  "devtools": {
+    "router": "Tanstack Router",
+    "query": "Tanstack Query"
+  },
+  "header": {
+    "proPlanTooltip": "You are on the Pro plan."
+  },
+  "mobileFilterSheet": {
+    "title": "Filters & Options"
+  },
+  "passwordInput": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "segmentedControl": {
+    "include": "Include",
+    "exclude": "Exclude",
+    "inactive": "Inactive"
+  },
+  "exportModal": {
+    "title": "Export Collection: {{collectionName}}",
+    "description": "Configure your export options below.",
+    "customHeaderLabel": "Custom Header (Optional)",
+    "customHeaderPlaceholder": "e.g., 'Tahsin Exam Class A'",
+    "includeTranslation": "Include Translation",
+    "translationLanguage": "Translation Language",
+    "langId": "Indonesia",
+    "langEn": "English",
+    "preview": "Preview",
+    "download": "Download PDF",
+    "toast": {
+      "errorTitle": "PDF Generation Failed",
+      "errorDescription": "{{message}}"
+    }
+  },
+  "shareModal": {
+    "title": "Share Collection: {{collectionName}}",
+    "descriptionActive": "Anyone with this public link can view this collection.",
+    "descriptionInactive": "Generate a public link to share this collection with others.",
+    "linkLabel": "Public Share Link",
+    "noLink": "No public link has been generated yet.",
+    "disableLink": "Disable Link",
+    "generateLink": "Generate Public Link",
+    "toast": {
+      "linkGenerated": "Public link has been generated!",
+      "linkDisabled": "Public link has been disabled."
+    }
+  },
   "freemium": {
-      "usage": "Usage: {{count}} of {{limit}}",
-      "collectionLimitTooltip": "You have reached the collection limit for the Free plan.",
-      "features": {
-        "collections": "Unlimited Collections",
-        "verses": "Unlimited Verses per Collection"
-      }
-    },
-    "upgradeModal": {
-      "title": "Unlock {{feature}} with Pro",
-      "description": "Upgrade your account to get access to all premium features and enhance your teaching workflow.",
-      "proFeaturesTitle": "With a Pro account, you get:",
-      "feature1": "Unlimited collections and verses.",
-      "feature2": "Export collections to PDF & Word for your students.",
-      "feature3": "Advanced full-text search.",
-      "feature4": "Share collections with a public link.",
-      "cta": "Upgrade to Pro (Coming Soon)"
-    },
+    "usage": "Usage: {{count}} of {{limit}}",
+    "collectionLimitTooltip": "You have reached the collection limit for the Free plan.",
+    "features": {
+      "collections": "Unlimited Collections",
+      "verses": "Unlimited Verses per Collection"
+    }
+  },
+  "upgradeModal": {
+    "title": "Unlock {{feature}} with Pro",
+    "description": "Upgrade your account to get access to all premium features and enhance your teaching workflow.",
+    "proFeaturesTitle": "With a Pro account, you get:",
+    "feature1": "Unlimited collections and verses.",
+    "feature2": "Export collections to PDF & Word for your students.",
+    "feature3": "Advanced full-text search.",
+    "feature4": "Share collections with a public link.",
+    "cta": "Upgrade to Pro (Coming Soon)"
+  },
   "admin": {
     "title": "Admin Panel",
     "users": {
@@ -34,7 +108,9 @@
       "role": "Role",
       "createdAt": "Created At",
       "actions": "Actions",
-      "changeRole": "Change Role"
+      "changeRole": "Change Role",
+      "searchPlaceholder": "Search by email...",
+      "noResults": "No users found for \"{{term}}\"."
     },
     "roleModal": {
       "title": "Change Role for {{email}}",
@@ -67,7 +143,10 @@
       "title": "Quick Access",
       "newCurriculum": "Create New Curriculum",
       "goToFilter": "Open Filter Tool"
-    }
+    },
+    "settings": "Account Settings",
+    "admin": "Admin",
+    "loadingSession": "Loading session..."
   },
   "collection": {
     "title": "My Collections",
@@ -99,9 +178,9 @@
     "notFound": "Collection not found.",
     "detail": {
       "empty": {
-          "title": "This Collection is Empty",
-          "description": "Add verses from the filter tool to get started.",
-          "cta": "Go to Filter Tool"
+        "title": "This Collection is Empty",
+        "description": "Add verses from the filter tool to get started.",
+        "cta": "Go to Filter Tool"
       },
       "guide": {
         "title": "How to Add Verses to This Collection",
@@ -122,8 +201,8 @@
     "deleteDialog": {
       "title": "Are you sure?",
       "description": {
-          "collection": "This will permanently delete the collection \"{{name}}\" and all its verses. This action cannot be undone.",
-          "verse": "This will remove the verse {{surah}}:{{verse}} from this collection."
+        "collection": "This will permanently delete the collection \"{{name}}\" and all its verses. This action cannot be undone.",
+        "verse": "This will remove the verse {{surah}}:{{verse}} from this collection."
       },
       "cancel": "Cancel",
       "confirm": "Delete"
@@ -151,9 +230,18 @@
       "edit": "Edit",
       "delete": "Delete"
     },
+    "notFound": "Curriculum not found.",
+    "loadingDetails": "Loading details...",
+    "detail": {
+      "levelsTitle": "Levels",
+      "addNewLevel": "Add New Level",
+      "noLevels": "No levels have been added to this curriculum yet."
+    },
     "deleteDialog": {
       "title": "Are you absolutely sure?",
       "description": "This will permanently delete the curriculum \"{{name}}\" and all its associated levels. This action cannot be undone.",
+      "success": "Curriculum \"{{name}}\" has been successfully deleted.",
+      "error": "Failed to delete curriculum: {{message}}",
       "cancel": "Cancel",
       "confirm": "Delete"
     },
@@ -168,47 +256,68 @@
     "edit": {
       "title": "Edit Curriculum",
       "description": "Update the details for your curriculum.",
-      "saveButton": "Save Changes"
+      "nameLabel": "Curriculum Name",
+      "descriptionLabel": "Description (Optional)",
+      "saveButton": "Save Changes",
+      "savingButton": "Saving...",
+      "toast": {
+        "success": "Curriculum updated successfully!",
+        "error": "Update failed: {{message}}"
+      }
     }
   },
   "level": {
     "title": "Levels",
     "addNew": "Add New Level",
+    "cardTitle": "Level {{order}}: {{name}}",
+    "rulesLabel": "Targeted Rules:",
+    "noRules": "No specific rules targeted for this level.",
     "deleteDialog": {
+      "title": "Are you absolutely sure?",
       "description": "This action cannot be undone. This will permanently delete the level \"{{name}}\".",
       "confirm": "Continue"
     },
+    "toast": {
+      "deletedSuccess": "Level \"{{name}}\" has been successfully deleted.",
+      "deletedError": "Failed to delete level: {{message}}",
+      "updatedSuccess": "Level \"{{name}}\" has been updated.",
+      "updatedError": "Update failed: {{message}}"
+    },
     "new": {
-      "title": "Tambah Level Baru",
+      "title": "Add New Level",
       "description": "Adding a new level to curriculum \"{{name}}\".",
       "nameLabel": "Level Name",
       "orderLabel": "Level Order",
       "rulesLabel": "Select Tajwid Rules",
-      "saveButton": "Save Level"
+      "saveButton": "Save Level",
+      "savingButton": "Saving...",
+      "loading": "Loading rules..."
     },
     "edit": {
       "title": "Edit Level",
-      "description": "Editing level \"{{name}}\""
+      "description": "Editing level \"{{name}}\"",
+      "loading": "Loading form...",
+      "notFound": "Level not found."
     }
   },
   "queryBuilder": {
-    "placeholder": "Your selected filters will appear here."
+    "placeholder": "Your selected filters will appear here.",
+    "include": "Include",
+    "exclude": "Exclude",
+    "and": "AND",
+    "groupPrefix": "Group: {{name}}",
+    "resetTooltip": "Reset Filter"
   },
   "options": {
     "strictMode": "Exact Match Mode",
-    "strictModeTooltip": "Finds verses containing ONLY the selected rules."
+    "strictModeTooltip": "Finds verses containing ONLY the selected rules.",
+    "resetFilters": "Reset Filters"
   },
   "filterPanel": {
     "title": "Tajwid Rules",
     "searchPlaceholder": "Search for a rule...",
-    "others": "Lain-lain",
+    "others": "Others",
     "noResults": "No rules found for \"{{term}}\"."
-  },
-  "admin": {
-    "users": {
-      "searchPlaceholder": "Search by email...",
-      "noResults": "No users found for \"{{term}}\"."
-    }
   },
   "resultsPanel": {
     "found_one": "Found {{count}} verse:",
@@ -216,12 +325,15 @@
     "initialTitle": "Start Your Search",
     "initialDescription": "Select one or more tajwid rules in the left panel to see relevant verses.",
     "noResultsTitle": "No Results Found",
-    "noResultsDescription": "Try changing or simplifying your filter combination to find results."
+    "noResultsDescription": "Try changing or simplifying your filter combination to find results.",
+    "detailsNotFound": "Could not load verse details."
   },
   "verseCard": {
     "rulesLabel": "Aturan Tajwid Ditemukan:",
     "addToCollection": "Add to Collection",
     "createCollectionPrompt": "Create a new collection...",
+    "copySuccess": "Arabic text copied to clipboard!",
+    "copyFailed": "Failed to copy text.",
     "toast": {
       "addedSuccess": "Verse added to collection!",
       "addedError": "Failed to add verse",
@@ -281,7 +393,63 @@
     "toast_success": "Password confirmed.",
     "toast_error": "Authentication Failed",
     "toast_error_desc": "Please log out and log back in, then try again.",
+    "userNotFound": "User email not found. Please log in again.",
     "cancel": "Cancel",
     "confirm": "Confirm"
+  },
+  "loginPage": {
+    "title": "Login",
+    "description": "Enter your credentials to access your account.",
+    "loggingIn": "Logging in...",
+    "loginWithEmail": "Login with Email",
+    "noAccount": "Don't have an account?",
+    "registerLink": "Register",
+    "forgotPassword": "Forgot password?",
+    "toast": {
+      "googleFailed": "Google login failed"
+    }
+  },
+  "recoveryPage": {
+    "successTitle": "Check your email",
+    "successDescription": "A password recovery link has been sent to <strong>{{email}}</strong>. Please follow the instructions in the email.",
+    "formTitle": "Forgot Password",
+    "formDescription": "Enter your email address and we'll send you a link to reset your password.",
+    "sendLink": "Send Recovery Link"
+  },
+  "registerPage": {
+    "title": "Create an Account",
+    "description": "Enter your details below to register.",
+    "passwordMismatch": "Passwords do not match. Please try again.",
+    "registering": "Registering...",
+    "registerWithEmail": "Register with Email",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Login",
+    "toast": {
+      "googleFailed": "Google login failed"
+    }
+  },
+  "sharedCollectionPage": {
+    "notFound": "Collection not found. The link may be invalid or has been disabled.",
+    "fetchFailed": "Failed to fetch collection data",
+    "loading": "Loading collection...",
+    "footer": "Shared from",
+    "appName": "Al-Quran Tajwid Filter"
+  },
+  "updatePasswordPage": {
+    "invalidLink": "Invalid or expired password recovery link.",
+    "passwordMismatch": "Passwords do not match.",
+    "successToast": "Password updated successfully!",
+    "title": "Set New Password",
+    "description": "Enter a new strong password for your account.",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "button": "Update Password"
+  },
+  "verifyPage": {
+    "title": "Please Verify Your Email",
+    "description": "We've sent a verification link to <strong>{{email}}</strong>. Please check your inbox and click the link to activate your account.",
+    "noEmailDescription": "We've sent a verification link to your email address. Please check your inbox and click the link to activate your account.",
+    "alreadyVerified": "Already verified?",
+    "loginLink": "Login here"
   }
 }

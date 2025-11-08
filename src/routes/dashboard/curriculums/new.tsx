@@ -1,6 +1,12 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
+import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
 
 export const Route = createFileRoute('/dashboard/curriculums/new')({
     component: NewCurriculumPage,
@@ -19,15 +25,14 @@ const createCurriculum = (payload: NewCurriculumPayload) => {
 }
 
 function NewCurriculumPage() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const queryClient = useQueryClient();
 
     const mutation = useMutation({
         mutationFn: createCurriculum,
         onSuccess: () => {
-            // Invalidate query 'curriculums' agar daftar diperbarui otomatis
             queryClient.invalidateQueries({ queryKey: ['curriculums'] });
-            // Redirect kembali ke halaman daftar
             navigate({ to: '/dashboard/curriculums' });
         },
     });
@@ -43,43 +48,41 @@ function NewCurriculumPage() {
     };
 
     return (
-        <div className="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
-            <div className="mb-6">
-                <h1 className="text-2xl font-bold">Create New Curriculum</h1>
-                <p className="text-gray-600">Fill in the details for your new curriculum.</p>
-            </div>
-            <div>
+        <Card className="max-w-2xl mx-auto">
+            <CardHeader>
+                <CardTitle>{t('curriculum.new.title')}</CardTitle>
+                <CardDescription>{t('curriculum.new.description')}</CardDescription>
+            </CardHeader>
+            <CardContent>
                 <form id="new-curriculum-form" onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-700">Curriculum Name</label>
-                        <input
+                        <Label htmlFor="name">{t('curriculum.new.nameLabel')}</Label>
+                        <Input
                             id="name"
                             name="name"
                             required
                             disabled={mutation.isPending}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
                         />
                     </div>
                     <div className="space-y-2">
-                        <label htmlFor="description" className="block text-sm font-medium text-gray-700">Description (Optional)</label>
-                        <textarea
+                        <Label htmlFor="description">{t('curriculum.new.descriptionLabel')}</Label>
+                        <Textarea
                             id="description"
                             name="description"
                             disabled={mutation.isPending}
                             rows={4}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
                         />
                     </div>
                 </form>
                 {mutation.isError && (
                     <p className="text-sm text-red-500 mt-4">{mutation.error.message}</p>
                 )}
-            </div>
-            <div className="mt-6">
-                <button type="submit" form="new-curriculum-form" disabled={mutation.isPending} className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50">
-                    {mutation.isPending ? 'Saving...' : 'Save Curriculum'}
-                </button>
-            </div>
-        </div>
+            </CardContent>
+            <CardFooter>
+                <Button type="submit" form="new-curriculum-form" disabled={mutation.isPending}>
+                    {mutation.isPending ? t('curriculum.new.savingButton') : t('curriculum.new.saveButton')}
+                </Button>
+            </CardFooter>
+        </Card>
     )
 }

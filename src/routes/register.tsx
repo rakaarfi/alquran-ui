@@ -17,12 +17,14 @@ import { Loader2 } from 'lucide-react'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import GoogleIcon from '@/components/ui/GoogleIcon'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/register')({
   component: RegisterPage,
 })
 
 function RegisterPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { session } = useAuth()
   const [email, setEmail] = useState('')
@@ -42,7 +44,7 @@ function RegisterPage() {
     e.preventDefault()
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match. Please try again.')
+      setError(t('registerPage.passwordMismatch'))
       return
     }
 
@@ -66,7 +68,9 @@ function RegisterPage() {
       provider: 'google',
     })
     if (error) {
-      toast.error('Google login failed', { description: error.message })
+      toast.error(t('registerPage.toast.googleFailed'), {
+        description: error.message,
+      })
       setGoogleLoading(false)
     }
   }
@@ -75,10 +79,8 @@ function RegisterPage() {
     <div className="flex justify-center items-center mt-20 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Create an Account</CardTitle>
-          <CardDescription>
-            Enter your details below to register.
-          </CardDescription>
+          <CardTitle>{t('registerPage.title')}</CardTitle>
+          <CardDescription>{t('registerPage.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Button
@@ -92,7 +94,7 @@ function RegisterPage() {
             ) : (
               <GoogleIcon className="mr-2 h-4 w-4" />
             )}
-            Continue with Google
+            {t('common.continueWithGoogle')}
           </Button>
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
@@ -100,7 +102,7 @@ function RegisterPage() {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-white px-2 text-muted-foreground">
-                Or continue with
+                {t('common.orContinueWith')}
               </span>
             </div>
           </div>
@@ -111,7 +113,7 @@ function RegisterPage() {
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('common.email')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -124,7 +126,7 @@ function RegisterPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('common.password')}</Label>
               <PasswordInput
                 id="password"
                 name="password"
@@ -136,7 +138,9 @@ function RegisterPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Label htmlFor="confirm-password">
+                {t('common.confirmPassword')}
+              </Label>
               <PasswordInput
                 id="confirm-password"
                 name="confirm-password"
@@ -153,18 +157,20 @@ function RegisterPage() {
               disabled={loading || googleLoading}
             >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {loading ? 'Registering...' : 'Register with Email'}
+              {loading
+                ? t('registerPage.registering')
+                : t('registerPage.registerWithEmail')}
             </Button>
           </form>
         </CardContent>
         <CardFooter>
           <p className="text-sm text-center text-gray-500 w-full">
-            Already have an account?{' '}
+            {t('registerPage.hasAccount')}{' '}
             <Link
               to="/login"
               className="font-semibold text-blue-600 hover:underline"
             >
-              Login
+              {t('registerPage.loginLink')}
             </Link>
           </p>
         </CardFooter>

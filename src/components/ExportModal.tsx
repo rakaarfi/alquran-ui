@@ -136,9 +136,10 @@ function CollectionDetailPage() {
           (oldData: Collection | undefined) =>
             oldData ? { ...oldData, share_token: data.share_token } : oldData,
         )
-        toast.success('Public link has been generated!')
+        toast.success(t('shareModal.toast.linkGenerated'))
       },
-      onError: (err) => toast.error(`Error: ${err.message}`),
+      onError: (err) =>
+        toast.error(t('common.errorWithMessage', { message: err.message })),
     })
 
   const { mutate: disableShareMutate, isPending: isDisablingLink } =
@@ -150,10 +151,11 @@ function CollectionDetailPage() {
           (oldData: Collection | undefined) =>
             oldData ? { ...oldData, share_token: null } : oldData,
         )
-        toast.info('Public link has been disabled.')
+        toast.info(t('shareModal.toast.linkDisabled'))
         setIsShareModalOpen(false)
       },
-      onError: (err) => toast.error(`Error: ${err.message}`),
+      onError: (err) =>
+        toast.error(t('common.errorWithMessage', { message: err.message })),
     })
 
   const openDeleteDialog = (target: DialogTarget) => {
@@ -194,19 +196,18 @@ function CollectionDetailPage() {
             </p>
           </div>
           <div className="flex gap-2">
-            {/* PERBAIKAN: Tombol Share sekarang tersedia untuk semua pengguna terverifikasi */}
             {session?.isVerified && (
               <Button
                 variant="outline"
                 onClick={() => setIsShareModalOpen(true)}
               >
                 <Share2Icon className="mr-2 h-4 w-4" />
-                Share
+                {t('common.share')}
               </Button>
             )}
             <Button onClick={() => setIsExportModalOpen(true)}>
               <DownloadIcon className="mr-2 h-4 w-4" />
-              Export
+              {t('common.export')}
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -325,7 +326,7 @@ function CollectionDetailPage() {
             <AlertDialogDescription>{dialogDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (dialogTarget?.type === 'collection') {
@@ -366,7 +367,7 @@ const fetchPdfBlob = async (collectionId: number, options: ExportOptions) => {
     `http://localhost:3000/api/v1/collections/${collectionId}/export`,
     {
       method: 'POST',
-      credentials: 'include', // <-- INI KUNCINYA
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
       },
@@ -389,6 +390,7 @@ export function ExportModal({
   collectionId,
   collectionName,
 }: ExportModalProps) {
+  const { t } = useTranslation()
   const [options, setOptions] = useState<ExportOptions>({
     custom_header: '',
     show_translation: true,
@@ -397,14 +399,14 @@ export function ExportModal({
   const [isLoading, setIsLoading] = useState(false)
   const [pdfBlob, setPdfBlob] = useState<Blob | null>(null)
   const objectUrlRef = useRef<string | null>(null)
-  const debouncedOptions = useDebounce(options, 700) // Tambahkan debounce sedikit lebih lama
+  const debouncedOptions = useDebounce(options, 700)
 
   const generateAndHandlePdf = async (
     currentOpts: ExportOptions,
     action: 'preview' | 'download',
   ) => {
     setIsLoading(true)
-    setPdfBlob(null) // Reset blob saat memulai
+    setPdfBlob(null)
     try {
       const blob = await fetchPdfBlob(collectionId, currentOpts)
       setPdfBlob(blob)
@@ -428,20 +430,20 @@ export function ExportModal({
         document.body.appendChild(link)
         link.click()
         document.body.removeChild(link)
-        // Tidak perlu revoke di sini karena mungkin user ingin klik preview lagi
       }
     } catch (error: any) {
-      toast.error('PDF Generation Failed', { description: error.message })
+      toast.error(t('exportModal.toast.errorTitle'), {
+        description: t('exportModal.toast.errorDescription', {
+          message: error.message,
+        }),
+      })
       setPdfBlob(null)
     } finally {
       setIsLoading(false)
     }
   }
 
-  // Auto-update preview dinonaktifkan untuk UX yang lebih baik
-  // Pengguna sekarang harus mengklik tombol "Preview" secara eksplisit.
   useEffect(() => {
-    // Cleanup URL saat modal ditutup
     return () => {
       if (objectUrlRef.current) {
         URL.revokeObjectURL(objectUrlRef.current)
@@ -453,18 +455,18 @@ export function ExportModal({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Export Collection: {collectionName}</DialogTitle>
-          <DialogDescription>
-            Configure your export options below.
-          </DialogDescription>
+          <DialogTitle>
+            {t('exportModal.title', { collectionName })}
+          </DialogTitle>
+          <DialogDescription>{t('exportModal.description')}</DialogDescription>
         </DialogHeader>
 
         <div className="py-4 space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="header">Custom Header (Optional)</Label>
+            <Label htmlFor="header">{t('exportModal.customHeaderLabel')}</Label>
             <Input
               id="header"
-              placeholder="e.g., 'Ujian Tahsin Kelas A'"
+              placeholder={t('exportModal.customHeaderPlaceholder')}
               value={options.custom_header}
               onChange={(e) =>
                 setOptions((prev) => ({
@@ -479,8 +481,8 @@ export function ExportModal({
               htmlFor="translation-toggle"
               className="flex items-center gap-2"
             >
-              <InfoIcon className="h-4 w-4 text-muted-foreground" /> Include
-              Translation
+              <InfoIcon className="h-4 w-4 text-muted-foreground" />
+              {t('exportModal.includeTranslation')}
             </Label>
             <Switch
               id="translation-toggle"
@@ -492,7 +494,7 @@ export function ExportModal({
           </div>
           {options.show_translation && (
             <div className="p-4 rounded-lg border bg-background space-y-3">
-              <Label>Translation Language</Label>
+              <Label>{t('exportModal.translationLanguage')}</Label>
               <RadioGroup
                 value={options.translation_language}
                 onValueChange={(value: 'id' | 'en') =>
@@ -504,11 +506,11 @@ export function ExportModal({
               >
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="id" id="lang-id" />
-                  <Label htmlFor="lang-id">Indonesia</Label>
+                  <Label htmlFor="lang-id">{t('exportModal.langId')}</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="en" id="lang-en" />
-                  <Label htmlFor="lang-en">English</Label>
+                  <Label htmlFor="lang-en">{t('exportModal.langEn')}</Label>
                 </div>
               </RadioGroup>
             </div>
@@ -523,7 +525,7 @@ export function ExportModal({
           >
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             <EyeIcon className="mr-2 h-4 w-4" />
-            Preview
+            {t('exportModal.preview')}
           </Button>
           <Button
             onClick={() => generateAndHandlePdf(options, 'download')}
@@ -531,7 +533,7 @@ export function ExportModal({
           >
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             <DownloadIcon className="mr-2 h-4 w-4" />
-            Download PDF
+            {t('exportModal.download')}
           </Button>
         </DialogFooter>
       </DialogContent>

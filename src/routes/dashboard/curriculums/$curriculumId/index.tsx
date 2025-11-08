@@ -25,6 +25,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/dashboard/curriculums/$curriculumId/')({
   component: CurriculumDetailPage,
@@ -38,6 +39,7 @@ const deleteLevel = (levelId: number): Promise<null> =>
   authenticatedFetch(`/levels/${levelId}`, { method: 'DELETE' })
 
 function CurriculumDetailPage() {
+  const { t } = useTranslation()
   const { curriculumId } = Route.useParams()
   const queryClient = useQueryClient()
   const [levelToDelete, setLevelToDelete] = useState<Level | null>(null)
@@ -60,15 +62,15 @@ function CurriculumDetailPage() {
 
   const deleteMutation = useMutation({
     mutationFn: deleteLevel,
-    onSuccess: (_, deletedLevelId) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['curriculum', curriculumId] })
       toast.success(
-        `Level "${levelToDelete?.name}" has been successfully deleted.`,
+        t('level.toast.deletedSuccess', { name: levelToDelete?.name }),
       )
       setLevelToDelete(null)
     },
     onError: (err) => {
-      toast.error(`Failed to delete level: ${err.message}`)
+      toast.error(t('level.toast.deletedError', { message: err.message }))
       setLevelToDelete(null)
     },
   })
@@ -78,9 +80,14 @@ function CurriculumDetailPage() {
     allRules.forEach((rule) => ruleIdToNameMap.set(rule.id, rule.rule_name))
   }
 
-  if (isLoading) return <div>Loading details...</div>
-  if (isError) return <p className="text-red-500">Error: {error.message}</p>
-  if (!curriculum) return <p>Curriculum not found.</p>
+  if (isLoading) return <div>{t('curriculum.loadingDetails')}</div>
+  if (isError)
+    return (
+      <p className="text-red-500">
+        {t('common.errorWithMessage', { message: error.message })}
+      </p>
+    )
+  if (!curriculum) return <p>{t('curriculum.notFound')}</p>
 
   return (
     <>
@@ -92,14 +99,16 @@ function CurriculumDetailPage() {
 
         <div className="space-y-4">
           <div className="flex justify-between items-center border-b pb-2">
-            <h2 className="text-2xl font-semibold">Levels</h2>
+            <h2 className="text-2xl font-semibold">
+              {t('curriculum.detail.levelsTitle')}
+            </h2>
             <Button asChild>
               <Link
                 to="/dashboard/curriculums/$curriculumId/levels/new"
                 params={{ curriculumId }}
               >
                 <PlusCircleIcon className="mr-2 h-4 w-4" />
-                Add New Level
+                {t('curriculum.detail.addNewLevel')}
               </Link>
             </Button>
           </div>
@@ -111,7 +120,10 @@ function CurriculumDetailPage() {
                   <CardHeader className="flex flex-row justify-between items-start">
                     <div>
                       <CardTitle>
-                        Level {level.level_order}: {level.name}
+                        {t('level.cardTitle', {
+                          order: level.level_order,
+                          name: level.name,
+                        })}
                       </CardTitle>
                       {level.description && (
                         <CardDescription>{level.description}</CardDescription>
@@ -137,7 +149,9 @@ function CurriculumDetailPage() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <h4 className="font-semibold mb-2">Targeted Rules:</h4>
+                    <h4 className="font-semibold mb-2">
+                      {t('level.rulesLabel')}
+                    </h4>
                     {level.rules.length > 0 ? (
                       <div className="flex flex-wrap gap-2">
                         {level.rules.map((ruleId) => (
@@ -151,7 +165,7 @@ function CurriculumDetailPage() {
                       </div>
                     ) : (
                       <p className="text-sm text-gray-500">
-                        No specific rules targeted for this level.
+                        {t('level.noRules')}
                       </p>
                     )}
                   </CardContent>
@@ -159,7 +173,7 @@ function CurriculumDetailPage() {
               ))}
             </div>
           ) : (
-            <p>No levels have been added to this curriculum yet.</p>
+            <p>{t('curriculum.detail.noLevels')}</p>
           )}
         </div>
       </div>
@@ -170,14 +184,15 @@ function CurriculumDetailPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t('level.deleteDialog.title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              level <span className="font-bold">"{levelToDelete?.name}"</span>.
+              {t('level.deleteDialog.description', {
+                name: levelToDelete?.name,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (levelToDelete) {
@@ -186,7 +201,7 @@ function CurriculumDetailPage() {
               }}
               className="bg-red-500 hover:bg-red-600"
             >
-              Continue
+              {t('level.deleteDialog.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

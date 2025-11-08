@@ -1,29 +1,35 @@
-import { useQuery } from '@tanstack/react-query';
-import { authenticatedFetch } from '@/api/client';
-import type { VerseDetail } from '@/types/api';
-import { DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Badge } from '@/components/ui/badge';
-import { humanizeRuleName } from '@/lib/utils';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs" // Tambahkan Tabs
-import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query'
+import { authenticatedFetch } from '@/api/client'
+import type { VerseDetail } from '@/types/api'
+import { DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Badge } from '@/components/ui/badge'
+import { humanizeRuleName } from '@/lib/utils'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useTranslation } from 'react-i18next'
 
 interface VerseDetailModalProps {
-  verseId: number;
+  verseId: number
 }
 
 const getVerseDetails = (id: number): Promise<VerseDetail> => {
-  // Endpoint ini publik, jadi tidak perlu authenticatedFetch, tapi tidak masalah.
-  return fetch(`http://localhost:3000/api/v1/verses/${id}`).then(res => res.json());
+  return fetch(`http://localhost:3000/api/v1/verses/${id}`).then((res) =>
+    res.json(),
+  )
 }
 
 export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
-  const { t } = useTranslation();
-  const { data: verse, isLoading, isError, error } = useQuery({
+  const { t } = useTranslation()
+  const {
+    data: verse,
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ['verseDetail', verseId],
     queryFn: () => getVerseDetails(verseId),
     enabled: !!verseId,
-  });
+  })
 
   if (isLoading) {
     return (
@@ -38,48 +44,73 @@ export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
           <Skeleton className="h-6 w-16 rounded-full" />
         </div>
       </div>
-    );
+    )
   }
 
-  if (isError) return <p className="text-red-500">Error: {error.message}</p>;
-  if (!verse) return <p>Could not load verse details.</p>;
+  if (isError)
+    return (
+      <p className="text-red-500">
+        {t('common.errorWithMessage', { message: error.message })}
+      </p>
+    )
+  if (!verse) return <p>{t('resultsPanel.detailsNotFound')}</p>
 
   return (
     <>
       <DialogHeader>
-        <DialogTitle>{verse.surah_name} [{verse.surah_id}:{verse.verse_number}]</DialogTitle>
+        <DialogTitle>
+          {verse.surah_name} [{verse.surah_id}:{verse.verse_number}]
+        </DialogTitle>
       </DialogHeader>
       <div className="space-y-6 py-4">
-        <p className="text-3xl text-right font-arabic leading-loose-arabic" dir="rtl" lang="ar">
+        <p
+          className="text-3xl text-right font-arabic leading-loose-arabic"
+          dir="rtl"
+          lang="ar"
+        >
           {verse.text_uthmani}
         </p>
-        
+
         <Tabs defaultValue="id" className="w-full">
           <TabsList>
-            <TabsTrigger value="id">{t('verseDetailModal.translationTabs.indonesia')}</TabsTrigger>
-            <TabsTrigger value="en">{t('verseDetailModal.translationTabs.english')}</TabsTrigger>
+            <TabsTrigger value="id">
+              {t('verseDetailModal.translationTabs.indonesia')}
+            </TabsTrigger>
+            <TabsTrigger value="en">
+              {t('verseDetailModal.translationTabs.english')}
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="id" className="border-t pt-4">
-            <p className="text-lg italic text-gray-700">"{verse.translation_id}"</p>
+            <p className="text-lg italic text-gray-700">
+              "{verse.translation_id}"
+            </p>
           </TabsContent>
           <TabsContent value="en" className="border-t pt-4">
-            <p className="text-lg italic text-gray-700">"{verse.translation_en}"</p>
+            <p className="text-lg italic text-gray-700">
+              "{verse.translation_en}"
+            </p>
           </TabsContent>
         </Tabs>
-        
+
         <div>
-          <h4 className="font-semibold mb-2">{t('verseDetailModal.rulesLabel')}</h4>
+          <h4 className="font-semibold mb-2">
+            {t('verseDetailModal.rulesLabel')}
+          </h4>
           <div className="flex flex-wrap gap-2">
             {verse.tajwid_rules.length > 0 ? (
-              verse.tajwid_rules.map(rule => (
-                <Badge key={rule} variant="secondary">{humanizeRuleName(rule)}</Badge>
+              verse.tajwid_rules.map((rule) => (
+                <Badge key={rule} variant="secondary">
+                  {humanizeRuleName(rule)}
+                </Badge>
               ))
             ) : (
-              <p className="text-sm text-gray-500">{t('verseDetailModal.noRules')}</p>
+              <p className="text-sm text-gray-500">
+                {t('verseDetailModal.noRules')}
+              </p>
             )}
           </div>
         </div>
       </div>
     </>
-  );
+  )
 }

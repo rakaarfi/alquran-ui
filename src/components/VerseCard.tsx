@@ -1,4 +1,4 @@
-import { useState } from 'react' // Tambahkan useState
+import { useState } from 'react'
 import type { LearningUnit, Collection } from '@/types/api'
 import { Badge } from './ui/badge'
 import { humanizeRuleName } from '@/lib/utils'
@@ -9,7 +9,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu'
-// Tambahkan ikon baru
 import {
   PlusCircleIcon,
   FolderPlusIcon,
@@ -18,7 +17,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
-import { toast } from 'sonner' // Tambahkan toast
+import { toast } from 'sonner'
 
 interface VerseCardProps {
   unit: LearningUnit
@@ -39,7 +38,7 @@ export default function VerseCard({
 }: VerseCardProps) {
   const { t } = useTranslation()
   const activeFilterSet = new Set(activeFilters)
-  const [hasCopied, setHasCopied] = useState(false) // State untuk feedback copy
+  const [hasCopied, setHasCopied] = useState(false)
 
   const canAddToCollection = collections !== undefined
 
@@ -47,11 +46,11 @@ export default function VerseCard({
     navigator.clipboard.writeText(unit.text_snippet).then(
       () => {
         setHasCopied(true)
-        toast.success('Arabic text copied to clipboard!')
-        setTimeout(() => setHasCopied(false), 2000) // Reset ikon setelah 2 detik
+        toast.success(t('verseCard.copySuccess'))
+        setTimeout(() => setHasCopied(false), 2000)
       },
       (err) => {
-        toast.error('Failed to copy text.')
+        toast.error(t('verseCard.copyFailed'))
         console.error('Could not copy text: ', err)
       },
     )
@@ -66,7 +65,7 @@ export default function VerseCard({
           ) : (
             <CopyIcon className="h-4 w-4" />
           )}
-          <span className="ml-2">Copy</span>
+          <span className="ml-2">{t('common.copy')}</span>
         </Button>
         {canAddToCollection && (
           <DropdownMenu>
@@ -111,7 +110,6 @@ export default function VerseCard({
       <div onClick={onClick} className="cursor-pointer">
         <div className="mb-3 pb-2 border-b pr-48">
           {' '}
-          {/* Tambah padding kanan untuk ruang tombol */}
           <h4 className="font-semibold text-gray-800">
             {unit.surah_name} [{unit.surah_number}:{unit.verse_number}]
           </h4>

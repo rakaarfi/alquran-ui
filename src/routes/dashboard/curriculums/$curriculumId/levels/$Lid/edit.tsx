@@ -17,6 +17,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox'
 import { humanizeRuleName } from '@/lib/utils'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute(
   '/dashboard/curriculums/$curriculumId/levels/$Lid/edit',
@@ -42,6 +43,7 @@ const updateLevel = ({
 }
 
 function EditLevelPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { curriculumId, Lid } = Route.useParams()
@@ -66,9 +68,12 @@ function EditLevelPage() {
         to: '/dashboard/curriculums/$curriculumId',
         params: { curriculumId },
       })
-      toast.success(`Level "${updatedLevel.name}" has been updated.`)
+      toast.success(
+        t('level.toast.updatedSuccess', { name: updatedLevel.name }),
+      )
     },
-    onError: (err) => toast.error(`Update failed: ${err.message}`),
+    onError: (err) =>
+      toast.error(t('level.toast.updatedError', { message: err.message })),
   })
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -85,14 +90,17 @@ function EditLevelPage() {
     mutation.mutate({ levelId: Lid, payload })
   }
 
-  if (isLoadingRules || isLoadingLevel) return <div>Loading form...</div>
-  if (!levelData) return <div>Level not found.</div>
+  if (isLoadingRules || isLoadingLevel)
+    return <div>{t('level.edit.loading')}</div>
+  if (!levelData) return <div>{t('level.edit.notFound')}</div>
 
   return (
     <Card className="max-w-4xl mx-auto">
       <CardHeader>
-        <CardTitle>Edit Level</CardTitle>
-        <CardDescription>Editing level "{levelData.name}"</CardDescription>
+        <CardTitle>{t('level.edit.title')}</CardTitle>
+        <CardDescription>
+          {t('level.edit.description', { name: levelData.name })}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -102,7 +110,7 @@ function EditLevelPage() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label htmlFor="name">Level Name</Label>
+              <Label htmlFor="name">{t('level.new.nameLabel')}</Label>
               <Input
                 id="name"
                 name="name"
@@ -112,7 +120,7 @@ function EditLevelPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="level_order">Level Order</Label>
+              <Label htmlFor="level_order">{t('level.new.orderLabel')}</Label>
               <Input
                 id="level_order"
                 name="level_order"
@@ -124,7 +132,9 @@ function EditLevelPage() {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description (Optional)</Label>
+            <Label htmlFor="description">
+              {t('curriculum.edit.descriptionLabel')}
+            </Label>
             <Textarea
               id="description"
               name="description"
@@ -133,7 +143,7 @@ function EditLevelPage() {
             />
           </div>
           <div className="space-y-2">
-            <Label>Select Tajwid Rules</Label>
+            <Label>{t('level.new.rulesLabel')}</Label>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 border rounded-md max-h-96 overflow-y-auto">
               {allRules?.map((rule) => (
                 <div key={rule.id} className="flex items-center gap-2">
@@ -164,7 +174,9 @@ function EditLevelPage() {
           form="edit-level-form"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? 'Saving...' : 'Save Changes'}
+          {mutation.isPending
+            ? t('curriculum.edit.savingButton')
+            : t('curriculum.edit.saveButton')}
         </Button>
       </CardFooter>
     </Card>

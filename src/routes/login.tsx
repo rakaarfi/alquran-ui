@@ -17,12 +17,14 @@ import { Loader2 } from 'lucide-react'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import GoogleIcon from '@/components/ui/GoogleIcon'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
 })
 
 function LoginPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { session } = useAuth()
   const [email, setEmail] = useState('')
@@ -57,7 +59,7 @@ function LoginPage() {
       provider: 'google',
     })
     if (error) {
-      toast.error('Google login failed', { description: error.message })
+      toast.error(t('loginPage.toast.googleFailed'), { description: error.message })
       setGoogleLoading(false)
     }
   }
@@ -66,9 +68,9 @@ function LoginPage() {
     <div className="flex justify-center items-center mt-20 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Login</CardTitle>
+          <CardTitle>{t('loginPage.title')}</CardTitle>
           <CardDescription>
-            Enter your credentials to access your account.
+            {t('loginPage.description')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -83,7 +85,7 @@ function LoginPage() {
             ) : (
               <GoogleIcon className="mr-2 h-4 w-4" />
             )}
-            Continue with Google
+            {t('common.continueWithGoogle')}
           </Button>
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
@@ -91,7 +93,7 @@ function LoginPage() {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-white px-2 text-muted-foreground">
-                Or continue with
+                {t('common.orContinueWith')}
               </span>
             </div>
           </div>
@@ -102,7 +104,7 @@ function LoginPage() {
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('common.email')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -115,7 +117,7 @@ function LoginPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('common.password')}</Label>
               <PasswordInput
                 id="password"
                 name="password"
@@ -132,26 +134,26 @@ function LoginPage() {
               disabled={loading || googleLoading}
             >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {loading ? 'Logging in...' : 'Login with Email'}
+              {loading ? t('loginPage.loggingIn') : t('loginPage.loginWithEmail')}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex flex-col gap-4 pt-4">
           <div className="flex justify-between items-center w-full text-sm">
             <p className="text-gray-500">
-              Don't have an account?{' '}
+              {t('loginPage.noAccount')}{' '}
               <Link
                 to="/register"
                 className="font-semibold text-blue-600 hover:underline"
               >
-                Register
+                {t('loginPage.registerLink')}
               </Link>
             </p>
             <Link
               to="/recovery"
               className="font-semibold text-blue-600 hover:underline"
             >
-              Forgot password?
+              {t('loginPage.forgotPassword')}
             </Link>
           </div>
         </CardFooter>

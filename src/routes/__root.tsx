@@ -15,6 +15,7 @@ import Footer from '@/components/Footer'
 import { AuthProvider } from '@/context/AuthContext'
 import '../i18n'
 import { Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
@@ -22,6 +23,22 @@ import type { QueryClient } from '@tanstack/react-query'
 
 interface MyRouterContext {
   queryClient: QueryClient
+}
+
+function NotFoundComponent() {
+  const { t } = useTranslation()
+  return (
+    <div className="p-4 text-center">
+      <h1 className="text-xl font-bold">{t('notFound.title')}</h1>
+      <p>{t('notFound.description')}</p>
+      <a
+        href="/"
+        className="mt-4 inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+      >
+        {t('notFound.goHome')}
+      </a>
+    </div>
+  )
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
@@ -34,18 +51,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     links: [{ rel: 'stylesheet', href: appCss, precedence: 'default' }],
   }),
   component: RootComponent,
-  notFoundComponent: () => (
-    <div className="p-4 text-center">
-      <h1 className="text-xl font-bold">404 - Not Found</h1>
-      <p>The requested page could not be found.</p>
-      <a
-        href="/"
-        className="mt-4 inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-      >
-        Go Home
-      </a>
-    </div>
-  ),
+  notFoundComponent: NotFoundComponent,
 })
 
 function AppShell() {
@@ -66,10 +72,11 @@ function AppShell() {
 
 function RootComponent() {
   const router = useRouter()
+  const { t } = useTranslation()
   return (
     <>
       <HeadContent />
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div>{t('common.loading')}</div>}>
         <AuthProvider router={router}>
           <AppShell />
         </AuthProvider>
@@ -78,10 +85,10 @@ function RootComponent() {
           config={{ position: 'bottom-right' }}
           plugins={[
             {
-              name: 'Tanstack Router',
+              name: t('devtools.router'),
               render: <TanStackRouterDevtoolsPanel />,
             },
-            TanStackQueryDevtools,
+            { ...TanStackQueryDevtools, name: t('devtools.query') },
           ]}
         />
         <ReactQueryDevtools buttonPosition="bottom-left" />

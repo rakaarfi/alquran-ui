@@ -32,11 +32,11 @@ function DashboardIndex() {
   const { data: curriculums } = useQuery({
     queryKey: ['curriculums'],
     queryFn: getCurriculums,
-    enabled: !!session, // Hanya berjalan jika sudah login
+    enabled: !!session,
   })
 
   if (loading || !session) {
-    return <div>Loading session...</div>
+    return <div>{t('dashboard.loadingSession')}</div>
   }
 
   const curriculumCount = curriculums?.length || 0
@@ -47,13 +47,11 @@ function DashboardIndex() {
         <h1 className="text-3xl font-bold">{t('dashboard.overview')}</h1>
         <p className="mt-2 text-lg text-gray-600">
           {t('dashboard.welcome')}
-          {/* PERUBAHAN DI SINI: Menggunakan `session.user.email` secara langsung */}
           <span className="font-semibold">{session.user.email}</span>!
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Kartu Statistik */}
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.stats.title')}</CardTitle>
@@ -77,7 +75,6 @@ function DashboardIndex() {
           </CardContent>
         </Card>
 
-        {/* Kartu Akses Cepat */}
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.quickAccess.title')}</CardTitle>

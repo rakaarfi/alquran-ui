@@ -14,17 +14,19 @@ import { supabase } from '@/lib/supabaseClient'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { toast } from 'sonner'
-import { PasswordInput } from '@/components/ui/PasswordInput' // Impor komponen baru
+import { PasswordInput } from '@/components/ui/PasswordInput'
+import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/update-password')({
   component: UpdatePasswordPage,
 })
 
 function UpdatePasswordPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { session, isHydrated } = useAuth()
   const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('') // State baru
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const initialCheckPerformed = useRef(false)
@@ -32,17 +34,17 @@ function UpdatePasswordPage() {
   useEffect(() => {
     if (isHydrated && !initialCheckPerformed.current) {
       if (!session) {
-        toast.error('Invalid or expired password recovery link.')
+        toast.error(t('updatePasswordPage.invalidLink'))
         navigate({ to: '/login' })
       }
       initialCheckPerformed.current = true
     }
-  }, [session, isHydrated, navigate])
+  }, [session, isHydrated, navigate, t])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (password !== confirmPassword) {
-      setError('Passwords do not match.')
+      setError(t('updatePasswordPage.passwordMismatch'))
       return
     }
     setError(null)
@@ -54,7 +56,7 @@ function UpdatePasswordPage() {
     if (error) {
       setError(error.message)
     } else {
-      toast.success('Password updated successfully!')
+      toast.success(t('updatePasswordPage.successToast'))
       await supabase.auth.signOut()
       navigate({ to: '/login' })
     }
@@ -72,9 +74,9 @@ function UpdatePasswordPage() {
     <div className="flex justify-center items-center mt-20">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Set New Password</CardTitle>
+          <CardTitle>{t('updatePasswordPage.title')}</CardTitle>
           <CardDescription>
-            Enter a new strong password for your account.
+            {t('updatePasswordPage.description')}
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
@@ -85,7 +87,9 @@ function UpdatePasswordPage() {
               </p>
             )}
             <div className="space-y-2">
-              <Label htmlFor="password">New Password</Label>
+              <Label htmlFor="password">
+                {t('updatePasswordPage.newPassword')}
+              </Label>
               <PasswordInput
                 id="password"
                 required
@@ -96,7 +100,9 @@ function UpdatePasswordPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirm-password">Confirm New Password</Label>
+              <Label htmlFor="confirm-password">
+                {t('updatePasswordPage.confirmNewPassword')}
+              </Label>
               <PasswordInput
                 id="confirm-password"
                 required
@@ -110,7 +116,7 @@ function UpdatePasswordPage() {
           <CardFooter>
             <Button type="submit" className="w-full" disabled={loading}>
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Update Password
+              {t('updatePasswordPage.button')}
             </Button>
           </CardFooter>
         </form>

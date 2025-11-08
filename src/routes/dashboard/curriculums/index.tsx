@@ -124,7 +124,7 @@ function CurriculumsPage() {
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={() => setItemToDelete(curr)}
-                        className="text-red-600"
+                        className="text-red-600 focus:text-red-600 focus:bg-red-50"
                       >
                         <Trash2Icon className="mr-2 h-4 w-4" />
                         <span>{t('curriculum.actions.delete')}</span>

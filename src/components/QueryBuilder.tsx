@@ -2,9 +2,14 @@ import { Dispatch, SetStateAction } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { XIcon, RotateCcw } from 'lucide-react'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { humanizeRuleName } from '@/lib/utils' // <-- TAMBAHKAN IMPORT INI
-import { useTranslation } from 'react-i18next';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
+import { humanizeRuleName } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
 export type FilterItemType = 'rule' | 'group'
 export type FilterMap = Map<string, FilterItemType>
@@ -12,13 +17,19 @@ export type FilterMap = Map<string, FilterItemType>
 interface QueryBuilderProps {
   includeMap: FilterMap
   excludeMap: FilterMap
-  onMapChange: Dispatch<SetStateAction<{ include: FilterMap; exclude: FilterMap }>>
+  onMapChange: Dispatch<
+    SetStateAction<{ include: FilterMap; exclude: FilterMap }>
+  >
 }
 
-export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: QueryBuilderProps) {
-  const { t } = useTranslation();
+export default function QueryBuilder({
+  includeMap,
+  excludeMap,
+  onMapChange,
+}: QueryBuilderProps) {
+  const { t } = useTranslation()
   const handleRemove = (mapType: 'include' | 'exclude', key: string) => {
-    onMapChange(prev => {
+    onMapChange((prev) => {
       const newMap = new Map(prev[mapType])
       newMap.delete(key)
       return { ...prev, [mapType]: newMap }
@@ -26,7 +37,7 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
   }
 
   const handleToggle = (key: string, type: FilterItemType) => {
-    onMapChange(prev => {
+    onMapChange((prev) => {
       const newInclude = new Map(prev.include)
       const newExclude = new Map(prev.exclude)
 
@@ -40,41 +51,84 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
       return { include: newInclude, exclude: newExclude }
     })
   }
-  
-  // --- NEW: Reset handler ---
+
   const handleReset = () => {
     onMapChange({ include: new Map(), exclude: new Map() })
   }
-  
+
   const hasFilters = includeMap.size > 0 || excludeMap.size > 0
 
   return (
     <div className="p-4 border-b min-h-[80px] flex items-start justify-between gap-4">
       <div className="flex-grow">
         {!hasFilters && (
-          <p className="text-sm text-gray-500">{t('queryBuilder.placeholder')}</p>
+          <p className="text-sm text-gray-500">
+            {t('queryBuilder.placeholder')}
+          </p>
         )}
         {hasFilters && (
           <div className="flex flex-wrap items-center gap-2">
             {Array.from(includeMap.entries()).map(([key, type]) => (
-              <Badge key={key} variant="default" className="p-2 text-sm flex items-center gap-2">
-                <Button variant="ghost" size="sm" className="p-1 h-auto" onClick={() => handleToggle(key, type)}>
-                  Sertakan
+              <Badge
+                key={key}
+                variant="default"
+                className="p-2 text-sm flex items-center gap-2"
+              >
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="p-1 h-auto"
+                  onClick={() => handleToggle(key, type)}
+                >
+                  {t('queryBuilder.include')}
                 </Button>
-                <span className="font-normal">{type === 'group' ? `Grup: ${humanizeRuleName(key)}` : humanizeRuleName(key)}</span>
-                <Button variant="ghost" size="icon" className="p-1 h-auto w-auto" onClick={() => handleRemove('include', key)}>
+                <span className="font-normal">
+                  {type === 'group'
+                    ? t('queryBuilder.groupPrefix', {
+                        name: humanizeRuleName(key),
+                      })
+                    : humanizeRuleName(key)}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="p-1 h-auto w-auto"
+                  onClick={() => handleRemove('include', key)}
+                >
                   <XIcon className="h-4 w-4" />
                 </Button>
               </Badge>
             ))}
-            {excludeMap.size > 0 && includeMap.size > 0 && <span className="font-bold">DAN</span>}
+            {excludeMap.size > 0 && includeMap.size > 0 && (
+              <span className="font-bold">{t('queryBuilder.and')}</span>
+            )}
             {Array.from(excludeMap.entries()).map(([key, type]) => (
-              <Badge key={key} variant="destructive" className="p-2 text-sm flex items-center gap-2">
-                <Button variant="ghost" size="sm" className="p-1 h-auto" onClick={() => handleToggle(key, type)}>
-                  Kecualikan
+              <Badge
+                key={key}
+                variant="destructive"
+                className="p-2 text-sm flex items-center gap-2"
+              >
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="p-1 h-auto"
+                  onClick={() => handleToggle(key, type)}
+                >
+                  {t('queryBuilder.exclude')}
                 </Button>
-                <span className="font-normal">{type === 'group' ? `Grup: ${humanizeRuleName(key)}` : humanizeRuleName(key)}</span>
-                <Button variant="ghost" size="icon" className="p-1 h-auto w-auto" onClick={() => handleRemove('exclude', key)}>
+                <span className="font-normal">
+                  {type === 'group'
+                    ? t('queryBuilder.groupPrefix', {
+                        name: humanizeRuleName(key),
+                      })
+                    : humanizeRuleName(key)}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="p-1 h-auto w-auto"
+                  onClick={() => handleRemove('exclude', key)}
+                >
                   <XIcon className="h-4 w-4" />
                 </Button>
               </Badge>
@@ -83,14 +137,20 @@ export default function QueryBuilder({ includeMap, excludeMap, onMapChange }: Qu
         )}
       </div>
 
-      {/* --- NEW: Conditional Reset Button --- */}
       {hasFilters && (
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={handleReset} className="shrink-0">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleReset}
+                className="shrink-0"
+              >
                 <RotateCcw className="h-4 w-4" />
-                <span className="sr-only">Reset Filter</span>
+                <span className="sr-only">
+                  {t('queryBuilder.resetTooltip')}
+                </span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
