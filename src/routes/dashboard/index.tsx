@@ -79,7 +79,7 @@ function DashboardIndex() {
           <CardHeader>
             <CardTitle>{t('dashboard.quickAccess.title')}</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col sm:flex-row gap-4">
+          <CardContent className="flex flex-col gap-4">
             <Button asChild className="w-full">
               <Link to="/dashboard/curriculums/new">
                 <PlusCircleIcon className="mr-2 h-4 w-4" />
