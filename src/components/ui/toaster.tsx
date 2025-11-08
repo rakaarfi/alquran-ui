@@ -1,5 +1,13 @@
+import { Toaster as SonnerToaster } from 'sonner'
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Info,
+  Loader2,
+  XCircle,
+} from 'lucide-react'
 
-type ToasterProps = React.ComponentProps<typeof SonnerToaster>;
+type ToasterProps = React.ComponentProps<typeof SonnerToaster>
 
 export function Toaster(props: ToasterProps) {
   return (
@@ -12,7 +20,6 @@ export function Toaster(props: ToasterProps) {
           border: '1px solid #374151', // gray-700
         },
       }}
-      // --- PERUBAHAN UTAMA: 'icons' dipindahkan ke sini ---
       icons={{
         success: <CheckCircle2 className="text-green-500" />,
         error: <XCircle className="text-red-500" />,
@@ -22,7 +29,7 @@ export function Toaster(props: ToasterProps) {
       }}
       {...props}
     />
-  );
+  )
 }
 
-export default Toaster;
+export default Toaster
