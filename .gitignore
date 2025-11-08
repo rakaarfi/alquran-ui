@@ -24,3 +24,5 @@ todos.json
 # OS-specific
 .DS_Store
 Thumbs.db
+# Moat task system
+.moat/

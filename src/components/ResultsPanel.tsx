@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import type { PaginatedApiResponse, Collection } from '@/types/api'
+import type { PaginatedApiResponse, Collection, RuleGroup } from '@/types/api'
 import VerseCard from './VerseCard'
 import VerseCardSkeleton from './VerseCardSkeleton'
 import EmptyState from './EmptyState'
@@ -34,6 +34,12 @@ interface ResultsPanelProps {
     verseId: number
   }) => void
   isAddingToCollection: boolean
+}
+
+async function fetchRuleGroups(): Promise<RuleGroup[]> {
+  const res = await fetch('http://localhost:3000/api/v1/rule_groups')
+  if (!res.ok) { throw new Error('Failed to fetch rule groups') }
+  return res.json()
 }
 
 async function fetchFilteredVerses({
@@ -83,6 +89,36 @@ export default function ResultsPanel({
 }: ResultsPanelProps) {
   const { t } = useTranslation()
   const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null)
+
+  // Fetch rule groups for proper badge highlighting
+  const { data: groupsData } = useQuery({
+    queryKey: ['ruleGroups'],
+    queryFn: fetchRuleGroups,
+    staleTime: Infinity, // Groups rarely change
+  })
+
+  // Create a map of group_name -> members for fast lookup
+  const groupMembersMap = useMemo(() => {
+    const map = new Map<string, Set<string>>()
+    groupsData?.forEach(group => {
+      map.set(group.group_name, new Set(group.members))
+    })
+    return map
+  }, [groupsData])
+
+  // Expand includeParams to include all member rules from groups
+  const expandedActiveFilters = useMemo(() => {
+    const filters = new Set<string>()
+    includeParams.forEach(param => {
+      filters.add(param) // Add the filter itself (could be group or rule)
+      const members = groupMembersMap.get(param)
+      if (members) {
+        // If it's a group, add all its members
+        members.forEach(member => filters.add(member))
+      }
+    })
+    return Array.from(filters)
+  }, [includeParams, groupMembersMap])
 
   const { data, isError, error, isFetching } = useQuery({
     queryKey: [
@@ -139,7 +175,7 @@ export default function ResultsPanel({
             <VerseCard
               key={unit.id}
               unit={unit}
-              activeFilters={includeParams}
+              activeFilters={expandedActiveFilters}
               collections={collections}
               onAddToCollection={onAddToCollection}
               isAddingToCollection={isAddingToCollection}

@@ -50,9 +50,9 @@ export function SegmentedControl({
   } as React.CSSProperties
 
   const getKnobColor = () => {
-    if (value === 'exclude') return 'bg-red-400'
-    if (value === 'include') return 'bg-green-500'
-    return 'bg-muted'
+    if (value === 'exclude') return 'bg-red-500/70'
+    if (value === 'include') return 'bg-green-500/70'
+    return 'bg-border'
   }
 
   return (
@@ -79,7 +79,7 @@ export function SegmentedControl({
                 <div
                   className={cn(
                     'transition-colors',
-                    value === option.value ? 'text-white' : 'text-muted-foreground',
+                    value === option.value ? 'text-white' : 'text-foreground/60',
                   )}
                 >
                   {option.icon}

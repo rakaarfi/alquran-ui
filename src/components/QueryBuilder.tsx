@@ -71,8 +71,8 @@ export default function QueryBuilder({
             {Array.from(includeMap.entries()).map(([key, type]) => (
               <Badge
                 key={key}
-                variant="default"
-                className="p-2 text-sm flex items-center gap-2"
+                variant="secondary"
+                className="p-2 text-sm flex items-center gap-2 border border-green-500/30 bg-green-500/10"
               >
                 <Button
                   variant="ghost"
@@ -105,8 +105,8 @@ export default function QueryBuilder({
             {Array.from(excludeMap.entries()).map(([key, type]) => (
               <Badge
                 key={key}
-                variant="destructive"
-                className="p-2 text-sm flex items-center gap-2"
+                variant="secondary"
+                className="p-2 text-sm flex items-center gap-2 border border-red-500/30 bg-red-500/10"
               >
                 <Button
                   variant="ghost"

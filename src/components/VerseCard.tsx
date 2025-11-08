@@ -124,12 +124,11 @@ export default function VerseCard({
         </p>
         <div className="flex flex-wrap gap-2">
           {unit.rules.map((rule) => {
-            const isActive =
-              activeFilterSet.has(rule) ||
-              unit.rules.some((r) => activeFilterSet.has(r.split('_')[0]))
+            // Check if this rule is in the active filters (already expanded by ResultsPanel)
+            const isActive = activeFilterSet.has(rule)
 
             return (
-              <Badge key={rule} variant={isActive ? 'default' : 'secondary'}>
+              <Badge key={rule} variant="secondary" className={isActive ? 'bg-primary/10 border-primary/30' : ''}>
                 {humanizeRuleName(rule)}
               </Badge>
             )
