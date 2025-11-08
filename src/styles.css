@@ -32,7 +32,7 @@ code {
   --secondary-foreground: oklch(0.2 0 0); /* #2B2B2B */
   --muted: oklch(0.94 0.005 250); /* #EDEFF2 */
   --muted-foreground: oklch(0.42 0.01 250); /* #555B62 */
-  --accent: oklch(0.94 0.005 250); /* #EDEFF2 */
+  --accent: oklch(0.88 0.005 250); /* #D9DCE1 - Darker for better hover visibility */
   --accent-foreground: oklch(0.2 0 0); /* #2B2B2B */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
