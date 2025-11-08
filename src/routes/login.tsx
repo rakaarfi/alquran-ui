@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label'
 import { supabase } from '@/lib/supabaseClient'
 import { Loader2 } from 'lucide-react'
 import { PasswordInput } from '@/components/ui/PasswordInput'
-import GoogleIcon from '@/components/ui/GoogleIcon' // Import ikon Google
+import GoogleIcon from '@/components/ui/GoogleIcon'
 import { toast } from 'sonner'
 
 export const Route = createFileRoute('/login')({

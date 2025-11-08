@@ -77,7 +77,6 @@ function CollectionsPage() {
     <>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">{t('collection.title')}</h1>
-        {/* Tombol Create New sekarang sederhana dan selalu aktif */}
         <Button asChild>
           <Link to="/dashboard/collections/new">
             <PlusCircleIcon className="mr-2 h-4 w-4" />

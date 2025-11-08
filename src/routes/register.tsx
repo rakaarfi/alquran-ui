@@ -56,7 +56,6 @@ function RegisterPage() {
     if (error) {
       setError(error.message)
     } else {
-      // Alihkan ke halaman /verify dengan menyertakan email
       navigate({ to: '/verify', search: { email } })
     }
   }

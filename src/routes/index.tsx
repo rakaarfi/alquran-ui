@@ -79,7 +79,6 @@ function Index() {
       }
     },
     onError: (err) => {
-      // Logika penanganan error limit dihapus
       toast.error(`${t('verseCard.toast.addedError')}: ${err.message}`)
     },
   })
@@ -123,7 +122,8 @@ function Index() {
 
   if (isDesktop) {
     return (
-      <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
+      // PERBAIKAN: Gunakan `h-full` dan `overflow-hidden` untuk layout flexbox yang robust
+      <div className="flex flex-row h-full overflow-hidden">
         <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0">
           <div className="p-4 border-b">
             <div className="flex items-center justify-between">
@@ -135,7 +135,7 @@ function Index() {
               />
             </div>
           </div>
-          <div className="flex-grow overflow-y-auto p-4">
+          <div className="flex-grow p-4">
             <FilterPanel
               includeMap={filters.include}
               excludeMap={filters.exclude}
@@ -176,7 +176,7 @@ function Index() {
         isStrict={isStrict}
         setIsStrict={setIsStrict}
       />
-      <main className="bg-gray-100 p-4 scrollbar-gutter-stable">
+      <main className="bg-gray-100 p-4 scrollbar-gutter-stable min-h-[calc(100vh-4rem)]">
         <ResultsPanel
           includeParams={includeParams}
           excludeParams={excludeParams}

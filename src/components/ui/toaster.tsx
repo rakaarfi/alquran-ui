@@ -1,5 +1,3 @@
-import { Toaster as SonnerToaster } from "sonner";
-import { CheckCircle2, XCircle, Info, AlertTriangle, Loader2 } from 'lucide-react';
 
 type ToasterProps = React.ComponentProps<typeof SonnerToaster>;
 

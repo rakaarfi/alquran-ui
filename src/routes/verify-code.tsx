@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
 
-// API call untuk mendapatkan recovery flow yang sudah ada
 const getRecoveryFlow = (flowId: string): Promise<KratosFlow> => {
     return fetch(`http://localhost:4433/self-service/recovery/flows?id=${flowId}`, {
         credentials: 'include',
