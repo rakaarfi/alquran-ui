@@ -13,6 +13,8 @@ import {
   DownloadIcon,
   MoreHorizontal,
   Share2Icon,
+  CopyIcon,
+  CheckIcon,
 } from 'lucide-react'
 import {
   AlertDialog,
@@ -42,7 +44,6 @@ export const Route = createFileRoute('/dashboard/collections/$collectionId/')({
   component: CollectionDetailPage,
 })
 
-// --- API Functions ---
 const getCollectionDetails = (id: string): Promise<Collection> =>
   authenticatedFetch(`/collections/${id}`)
 const deleteCollection = (id: string): Promise<null> =>
@@ -66,6 +67,73 @@ const disableSharing = (id: string): Promise<null> =>
 type DialogTarget =
   | { type: 'collection' }
   | { type: 'verse'; item: VerseDetail }
+
+// Komponen kecil untuk kartu ayat dengan tombol copy
+function CollectionVerseCard({
+  verse,
+  onDelete,
+}: {
+  verse: VerseDetail
+  onDelete: () => void
+}) {
+  const [hasCopied, setHasCopied] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(verse.text_uthmani).then(
+      () => {
+        setHasCopied(true)
+        toast.success('Arabic text copied to clipboard!')
+        setTimeout(() => setHasCopied(false), 2000)
+      },
+      (err) => {
+        toast.error('Failed to copy text.')
+        console.error('Could not copy text: ', err)
+      },
+    )
+  }
+
+  return (
+    <div className="border rounded-lg p-4 bg-white shadow-sm relative group">
+      <div className="absolute top-2 right-2 flex items-center opacity-0 group-hover:opacity-100 transition-opacity gap-1">
+        <Button variant="outline" size="sm" onClick={handleCopy}>
+          {hasCopied ? (
+            <CheckIcon className="h-4 w-4 text-green-500" />
+          ) : (
+            <CopyIcon className="h-4 w-4" />
+          )}
+          <span className="ml-2">Copy</span>
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 text-red-500 hover:bg-red-50 hover:text-red-600"
+          onClick={onDelete}
+        >
+          <XCircleIcon className="h-5 w-5" />
+        </Button>
+      </div>
+      <div className="mb-3 pb-2 border-b">
+        <h4 className="font-semibold text-gray-800">
+          {verse.surah_name} [{verse.surah_id}:{verse.verse_number}]
+        </h4>
+      </div>
+      <p
+        className="text-2xl text-right font-arabic leading-loose-arabic my-4"
+        dir="rtl"
+        lang="ar"
+      >
+        {verse.text_uthmani}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {verse.tajwid_rules.map((rule) => (
+          <Badge key={rule} variant="secondary">
+            {humanizeRuleName(rule)}
+          </Badge>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function CollectionDetailPage() {
   const { t } = useTranslation()
@@ -179,7 +247,6 @@ function CollectionDetailPage() {
             </p>
           </div>
           <div className="flex gap-2">
-            {/* PERBAIKAN: Tombol Share sekarang tersedia untuk semua pengguna terverifikasi */}
             {session?.isVerified && (
               <Button
                 variant="outline"
@@ -234,42 +301,13 @@ function CollectionDetailPage() {
           {verses.length > 0 ? (
             <div className="space-y-4">
               {verses.map((verse) => (
-                <div
+                <CollectionVerseCard
                   key={verse.id}
-                  className="border rounded-lg p-4 bg-white shadow-sm relative group"
-                >
-                  <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-red-500 hover:bg-red-50 hover:text-red-600"
-                      onClick={() =>
-                        openDeleteDialog({ type: 'verse', item: verse })
-                      }
-                    >
-                      <XCircleIcon className="h-5 w-5" />
-                    </Button>
-                  </div>
-                  <div className="mb-3 pb-2 border-b">
-                    <h4 className="font-semibold text-gray-800">
-                      {verse.surah_name} [{verse.surah_id}:{verse.verse_number}]
-                    </h4>
-                  </div>
-                  <p
-                    className="text-2xl text-right font-arabic leading-relaxed mb-4"
-                    dir="rtl"
-                    lang="ar"
-                  >
-                    {verse.text_uthmani}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {verse.tajwid_rules.map((rule) => (
-                      <Badge key={rule} variant="secondary">
-                        {humanizeRuleName(rule)}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
+                  verse={verse}
+                  onDelete={() =>
+                    openDeleteDialog({ type: 'verse', item: verse })
+                  }
+                />
               ))}
             </div>
           ) : (

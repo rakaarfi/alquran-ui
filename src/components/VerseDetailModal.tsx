@@ -50,7 +50,7 @@ export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
         <DialogTitle>{verse.surah_name} [{verse.surah_id}:{verse.verse_number}]</DialogTitle>
       </DialogHeader>
       <div className="space-y-6 py-4">
-        <p className="text-3xl text-right font-arabic leading-relaxed" dir="rtl" lang="ar">
+        <p className="text-3xl text-right font-arabic leading-loose-arabic" dir="rtl" lang="ar">
           {verse.text_uthmani}
         </p>
         

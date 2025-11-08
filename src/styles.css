@@ -166,4 +166,8 @@ Untuk mencoba font Arab baru:
   .scrollbar-gutter-stable {
     scrollbar-gutter: stable;
   }
+  
+  .leading-loose-arabic {
+    line-height: 2.8;
+  }
 }
