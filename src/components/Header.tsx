@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useAuth } from '@/context/AuthContext'
 import LanguageToggle from './LanguageToggle'
+import ThemeToggle from './ThemeToggle'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -33,12 +34,12 @@ export default function Header() {
         <div className="flex items-center gap-4">
           <Link
             to="/dashboard"
-            className="hover:text-gray-300 text-sm font-medium"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             {t('nav.dashboard')}
           </Link>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-300 hidden sm:inline">
+            <span className="text-sm text-muted-foreground hidden sm:inline">
               {session.email}
             </span>
             {session.role === 'pro' && (
@@ -64,7 +65,6 @@ export default function Header() {
             onClick={handleLogout}
             variant="outline"
             size="sm"
-            className="bg-transparent border-gray-500 hover:bg-gray-700 hover:text-white"
           >
             {t('nav.logout')}
           </Button>
@@ -73,13 +73,12 @@ export default function Header() {
     }
     return (
       <>
-        <Link to="/login" className="hover:text-gray-300 text-sm font-medium">
+        <Link to="/login" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
           {t('nav.login')}
         </Link>
         <Button
           asChild
           size="sm"
-          className="bg-white text-gray-800 hover:bg-gray-200"
         >
           <Link to="/register">{t('nav.register')}</Link>
         </Button>
@@ -88,17 +87,20 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-16 bg-gray-800 text-white flex items-center p-4 z-50 shadow-md">
+    <header className="fixed top-0 left-0 right-0 h-16 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b flex items-center p-4 z-50">
       <div className="container mx-auto flex justify-between items-center">
         <Link
           to="/"
-          className="text-xl font-bold hover:text-gray-300 transition-colors"
+          className="text-xl font-bold"
         >
           {t('appName')}
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <LanguageToggle />
-          {renderAuthStatus()}
+          <ThemeToggle />
+          <div className="flex items-center gap-4">
+            {renderAuthStatus()}
+          </div>
         </div>
       </div>
     </header>

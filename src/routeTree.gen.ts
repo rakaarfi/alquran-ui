@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyCodeRouteImport } from './routes/verify-code'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as UpdatePasswordRouteImport } from './routes/update-password'
+import { Route as TestDarkModeRouteImport } from './routes/test-dark-mode'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as LoginRouteImport } from './routes/login'
@@ -50,6 +51,11 @@ const VerifyRoute = VerifyRouteImport.update({
 const UpdatePasswordRoute = UpdatePasswordRouteImport.update({
   id: '/update-password',
   path: '/update-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestDarkModeRoute = TestDarkModeRouteImport.update({
+  id: '/test-dark-mode',
+  path: '/test-dark-mode',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
+  '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
   '/verify': typeof VerifyRoute
   '/verify-code': typeof VerifyCodeRoute
@@ -274,6 +283,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recovery'
     | '/register'
+    | '/test-dark-mode'
     | '/update-password'
     | '/verify'
     | '/verify-code'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recovery'
     | '/register'
+    | '/test-dark-mode'
     | '/update-password'
     | '/verify'
     | '/verify-code'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recovery'
     | '/register'
+    | '/test-dark-mode'
     | '/update-password'
     | '/verify'
     | '/verify-code'
@@ -357,6 +369,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
+  TestDarkModeRoute: typeof TestDarkModeRoute
   UpdatePasswordRoute: typeof UpdatePasswordRoute
   VerifyRoute: typeof VerifyRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
@@ -384,6 +397,13 @@ declare module '@tanstack/react-router' {
       path: '/update-password'
       fullPath: '/update-password'
       preLoaderRoute: typeof UpdatePasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test-dark-mode': {
+      id: '/test-dark-mode'
+      path: '/test-dark-mode'
+      fullPath: '/test-dark-mode'
+      preLoaderRoute: typeof TestDarkModeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -659,6 +679,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,
+  TestDarkModeRoute: TestDarkModeRoute,
   UpdatePasswordRoute: UpdatePasswordRoute,
   VerifyRoute: VerifyRoute,
   VerifyCodeRoute: VerifyCodeRoute,

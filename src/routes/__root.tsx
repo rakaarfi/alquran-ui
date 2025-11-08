@@ -13,6 +13,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { AuthProvider } from '@/context/AuthContext'
+import { ThemeProvider } from '@/components/ThemeProvider'
 import '../i18n'
 import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -77,9 +78,11 @@ function RootComponent() {
     <>
       <HeadContent />
       <Suspense fallback={<div>{t('common.loading')}</div>}>
-        <AuthProvider router={router}>
-          <AppShell />
-        </AuthProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <AuthProvider router={router}>
+            <AppShell />
+          </AuthProvider>
+        </ThemeProvider>
 
         <TanStackDevtools
           config={{ position: 'bottom-right' }}

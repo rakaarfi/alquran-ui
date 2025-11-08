@@ -19,17 +19,17 @@ const config = {
     './src/**/*.{ts,tsx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
     extend: {
       fontFamily: {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],
         arabic: [`"${arabicFontName}"`, ...defaultTheme.fontFamily.serif],
-      },
-    },
-    fontConfig: {
-      arabic: {
-        family: `"${arabicFontName}"`,
-        path: `url("${arabicFontPath}")`,
-        format: `"${arabicFontFormat}"`,
       },
     },
   },
