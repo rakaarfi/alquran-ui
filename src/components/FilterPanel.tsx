@@ -108,7 +108,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
     <div>
       <h2 className="text-lg font-bold mb-4">{t('filterPanel.title')}</h2>
       <div className="relative mb-4">
-        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder={t('filterPanel.searchPlaceholder')}
           value={searchTerm}
@@ -179,7 +179,7 @@ export default function FilterPanel({ includeMap, excludeMap, onMapChange }: Fil
       </Accordion>
 
       {searchTerm && filteredGroups.length === 0 && filteredIndividualRules.length === 0 && (
-        <p className="text-sm text-gray-500 text-center mt-4">{t('filterPanel.noResults', { term: searchTerm })}</p>
+        <p className="text-sm text-muted-foreground text-center mt-4">{t('filterPanel.noResults', { term: searchTerm })}</p>
       )}
     </div>
   )

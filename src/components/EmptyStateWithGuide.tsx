@@ -7,12 +7,12 @@ export function EmptyStateWithGuide() {
   const { t } = useTranslation();
 
   return (
-    <div className="text-center py-12 px-6 border-2 border-dashed rounded-lg bg-gray-50">
+    <div className="text-center py-12 px-6 border-2 border-dashed rounded-lg bg-muted/30">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
         <FilterIcon className="h-6 w-6 text-blue-600" aria-hidden="true" />
       </div>
-      <h3 className="mt-4 text-xl font-semibold text-gray-900">{t('collection.detail.guide.title')}</h3>
-      <div className="mt-6 text-left max-w-md mx-auto space-y-4 text-gray-600">
+      <h3 className="mt-4 text-xl font-semibold text-foreground">{t('collection.detail.guide.title')}</h3>
+      <div className="mt-6 text-left max-w-md mx-auto space-y-4 text-muted-foreground">
         <div className="flex items-start gap-4">
           <div className="flex-shrink-0 font-bold text-blue-600">1.</div>
           <p>{t('collection.detail.guide.step1')}</p>

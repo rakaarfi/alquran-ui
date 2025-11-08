@@ -110,7 +110,7 @@ function Index() {
             <Label htmlFor="strict-mode-toggle">
               {t('options.strictMode')}
             </Label>
-            <InfoIcon className="h-4 w-4 text-gray-400" />
+            <InfoIcon className="h-4 w-4 text-muted-foreground" />
           </div>
         </TooltipTrigger>
         <TooltipContent>
@@ -124,7 +124,7 @@ function Index() {
     return (
       // PERBAIKAN: Gunakan `h-full` dan `overflow-hidden` untuk layout flexbox yang robust
       <div className="flex flex-row h-full overflow-hidden">
-        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0">
+        <aside className="w-[380px] border-r bg-muted/30 overflow-y-auto flex flex-col shrink-0">
           <div className="p-4 border-b">
             <div className="flex items-center justify-between">
               {StrictModeToggle}
@@ -149,7 +149,7 @@ function Index() {
             excludeMap={filters.exclude}
             onMapChange={setFilters}
           />
-          <main className="flex-grow overflow-y-auto bg-gray-100 p-4 scrollbar-gutter-stable">
+          <main className="flex-grow overflow-y-auto bg-muted/20 p-4 scrollbar-gutter-stable">
             <ResultsPanel
               includeParams={includeParams}
               excludeParams={excludeParams}
@@ -176,7 +176,7 @@ function Index() {
         isStrict={isStrict}
         setIsStrict={setIsStrict}
       />
-      <main className="bg-gray-100 p-4 scrollbar-gutter-stable min-h-[calc(100vh-4rem)]">
+      <main className="bg-muted/20 p-4 scrollbar-gutter-stable min-h-[calc(100vh-4rem)]">
         <ResultsPanel
           includeParams={includeParams}
           excludeParams={excludeParams}

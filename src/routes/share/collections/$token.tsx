@@ -42,7 +42,7 @@ function SharedVerseCard({ verse }: { verse: VerseDetail }) {
   }
 
   return (
-    <div className="border rounded-lg p-4 bg-white shadow-sm relative group">
+    <div className="border rounded-lg p-4 bg-card shadow-sm relative group">
       <div className="absolute top-2 right-2 flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
         <Button variant="outline" size="sm" onClick={handleCopy}>
           {hasCopied ? (
@@ -54,7 +54,7 @@ function SharedVerseCard({ verse }: { verse: VerseDetail }) {
         </Button>
       </div>
       <div className="mb-3 pb-2 border-b">
-        <h4 className="font-semibold text-gray-800">
+        <h4 className="font-semibold text-card-foreground">
           {verse.surah_name} [{verse.surah_id}:{verse.verse_number}]
         </h4>
       </div>
@@ -65,7 +65,7 @@ function SharedVerseCard({ verse }: { verse: VerseDetail }) {
       >
         {verse.text_uthmani}
       </p>
-      <p className="text-sm italic text-gray-600 border-l-2 pl-3">
+      <p className="text-sm italic text-muted-foreground border-l-2 pl-3">
         "{verse.translation_id}"
       </p>
     </div>
@@ -99,7 +99,7 @@ function SharedCollectionPage() {
     return (
       <div className="container mx-auto p-6 text-center">
         <h1 className="text-2xl font-bold text-red-600">{t('common.error')}</h1>
-        <p className="text-gray-600 mt-2">{error.message}</p>
+        <p className="text-muted-foreground mt-2">{error.message}</p>
       </div>
     )
   }
@@ -107,14 +107,14 @@ function SharedCollectionPage() {
   const verses = collection?.verses || []
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="bg-background min-h-screen">
       <div className="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
         <header className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-800">
+          <h1 className="text-4xl font-bold text-foreground">
             {collection?.name}
           </h1>
           {collection?.description && (
-            <p className="text-lg text-gray-600 mt-2">
+            <p className="text-lg text-muted-foreground mt-2">
               {collection.description}
             </p>
           )}
@@ -125,10 +125,10 @@ function SharedCollectionPage() {
             <SharedVerseCard key={verse.id} verse={verse} />
           ))}
         </main>
-        <footer className="text-center mt-12 text-sm text-gray-400">
+        <footer className="text-center mt-12 text-sm text-muted-foreground">
           <p>
             {t('sharedCollectionPage.footer')}{' '}
-            <a href="/" className="underline hover:text-gray-600">
+            <a href="/" className="underline hover:text-foreground">
               {t('sharedCollectionPage.appName')}
             </a>
           </p>

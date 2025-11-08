@@ -52,13 +52,13 @@ export function SegmentedControl({
   const getKnobColor = () => {
     if (value === 'exclude') return 'bg-red-400'
     if (value === 'include') return 'bg-green-500'
-    return 'bg-gray-400'
+    return 'bg-muted'
   }
 
   return (
     <TooltipProvider delayDuration={100}>
       <div
-        className="relative h-7 w-24 rounded-full p-0.5 flex items-center bg-gray-200"
+        className="relative h-7 w-24 rounded-full p-0.5 flex items-center bg-muted"
         style={knobPositionStyle}
       >
         <div
@@ -79,7 +79,7 @@ export function SegmentedControl({
                 <div
                   className={cn(
                     'transition-colors',
-                    value === option.value ? 'text-white' : 'text-gray-600',
+                    value === option.value ? 'text-white' : 'text-muted-foreground',
                   )}
                 >
                   {option.icon}

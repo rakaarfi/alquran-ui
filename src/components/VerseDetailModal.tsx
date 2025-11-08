@@ -81,12 +81,12 @@ export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
             </TabsTrigger>
           </TabsList>
           <TabsContent value="id" className="border-t pt-4">
-            <p className="text-lg italic text-gray-700">
+            <p className="text-lg italic text-foreground">
               "{verse.translation_id}"
             </p>
           </TabsContent>
           <TabsContent value="en" className="border-t pt-4">
-            <p className="text-lg italic text-gray-700">
+            <p className="text-lg italic text-foreground">
               "{verse.translation_en}"
             </p>
           </TabsContent>
@@ -104,7 +104,7 @@ export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {
                 </Badge>
               ))
             ) : (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted-foreground">
                 {t('verseDetailModal.noRules')}
               </p>
             )}

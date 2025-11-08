@@ -134,7 +134,7 @@ function CollectionsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   {t('collection.created')}:{' '}
                   {new Date(coll.created_at).toLocaleDateString()}
                 </p>
@@ -159,7 +159,7 @@ function CollectionsPage() {
           <h3 className="text-lg font-semibold">
             {t('collection.empty.title')}
           </h3>
-          <p className="text-gray-500 mt-2">
+          <p className="text-muted-foreground mt-2">
             {t('collection.empty.description')}
           </p>
           <Button asChild className="mt-4">

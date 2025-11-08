@@ -45,7 +45,7 @@ export default function MobileFilterSheet({
             <Label htmlFor="strict-mode-mobile">
               {t('options.strictMode')}
             </Label>
-            <InfoIcon className="h-4 w-4 text-gray-400" />
+            <InfoIcon className="h-4 w-4 text-muted-foreground" />
           </div>
         </TooltipTrigger>
         <TooltipContent>

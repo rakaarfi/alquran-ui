@@ -84,7 +84,7 @@ export function ShareModal({
               </div>
             </div>
           ) : (
-            <div className="text-center text-gray-500">
+            <div className="text-center text-muted-foreground">
               <LinkIcon className="mx-auto h-12 w-12" />
               <p className="mt-2">{t('shareModal.noLink')}</p>
             </div>

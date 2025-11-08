@@ -119,7 +119,7 @@ function AdminUsersPage() {
           className="max-w-sm"
         />
       </div>
-      <div className="border rounded-lg bg-white">
+      <div className="border rounded-lg bg-card">
         <Table>
           <TableHeader>
             <TableRow>
@@ -141,7 +141,7 @@ function AdminUsersPage() {
             )}
             {!isLoading && (!users || users.length === 0) ? (
               <TableRow>
-                <TableCell colSpan={4} className="text-center text-gray-500">
+                <TableCell colSpan={4} className="text-center text-muted-foreground">
                   {t('admin.users.noResults', { term: debouncedSearchTerm })}
                 </TableCell>
               </TableRow>

@@ -4,8 +4,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-100 border-t border-gray-200">
-      <div className="container mx-auto py-6 px-4 text-center text-gray-600">
+    <footer className="bg-muted/30 border-t">
+      <div className="container mx-auto py-6 px-4 text-center text-muted-foreground">
         <div className="flex justify-center items-center gap-2 mb-2">
           <HeartIcon className="h-5 w-5 text-red-500" />
           <p>
@@ -20,7 +20,7 @@ export default function Footer() {
         >
           Support the project via Saweria
         </a>
-        <p className="text-sm text-gray-500 mt-4">
+        <p className="text-sm text-muted-foreground mt-4">
           &copy; {currentYear} Al-Quran Tajwid Filter. All Rights Reserved.
         </p>
       </div>

@@ -101,7 +101,7 @@ function RegisterPage() {
               <span className="w-full border-t" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-muted-foreground">
+              <span className="bg-card px-2 text-muted-foreground">
                 {t('common.orContinueWith')}
               </span>
             </div>
@@ -164,7 +164,7 @@ function RegisterPage() {
           </form>
         </CardContent>
         <CardFooter>
-          <p className="text-sm text-center text-gray-500 w-full">
+          <p className="text-sm text-center text-muted-foreground w-full">
             {t('registerPage.hasAccount')}{' '}
             <Link
               to="/login"

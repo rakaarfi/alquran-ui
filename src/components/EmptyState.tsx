@@ -10,12 +10,12 @@ export default function EmptyState({ type }: EmptyStateProps) {
 
   const messages = {
     initial: {
-      icon: <SearchIcon className="h-12 w-12 text-gray-400" />,
+      icon: <SearchIcon className="h-12 w-12 text-muted-foreground" />,
       title: t('resultsPanel.initialTitle'),
       description: t('resultsPanel.initialDescription'),
     },
     'no-results': {
-      icon: <InboxIcon className="h-12 w-12 text-gray-400" />,
+      icon: <InboxIcon className="h-12 w-12 text-muted-foreground" />,
       title: t('resultsPanel.noResultsTitle'),
       description: t('resultsPanel.noResultsDescription'),
     },
@@ -26,8 +26,8 @@ export default function EmptyState({ type }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center mt-16">
       {message.icon}
-      <h3 className="mt-4 text-lg font-semibold text-gray-800">{message.title}</h3>
-      <p className="mt-1 text-sm text-gray-500">{message.description}</p>
+      <h3 className="mt-4 text-lg font-semibold text-foreground">{message.title}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{message.description}</p>
     </div>
   )
 }

@@ -50,7 +50,7 @@ function VerifyPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             {t('verifyPage.alreadyVerified')}{' '}
             <Link
               to="/login"

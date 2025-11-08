@@ -92,7 +92,7 @@ function LoginPage() {
               <span className="w-full border-t" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-muted-foreground">
+              <span className="bg-card px-2 text-muted-foreground">
                 {t('common.orContinueWith')}
               </span>
             </div>
@@ -140,7 +140,7 @@ function LoginPage() {
         </CardContent>
         <CardFooter className="flex flex-col gap-4 pt-4">
           <div className="flex justify-between items-center w-full text-sm">
-            <p className="text-gray-500">
+            <p className="text-muted-foreground">
               {t('loginPage.noAccount')}{' '}
               <Link
                 to="/register"

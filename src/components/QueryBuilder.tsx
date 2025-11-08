@@ -62,7 +62,7 @@ export default function QueryBuilder({
     <div className="p-4 border-b min-h-[80px] flex items-start justify-between gap-4">
       <div className="flex-grow">
         {!hasFilters && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             {t('queryBuilder.placeholder')}
           </p>
         )}

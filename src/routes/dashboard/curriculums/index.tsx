@@ -137,7 +137,7 @@ function CurriculumsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   {t('curriculum.created')}:{' '}
                   {new Date(curr.created_at).toLocaleDateString()}
                 </p>

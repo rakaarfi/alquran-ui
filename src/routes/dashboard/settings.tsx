@@ -89,7 +89,7 @@ function SettingsPage() {
       <div className="space-y-8 max-w-3xl mx-auto">
         <div>
           <h1 className="text-3xl font-bold">{t('settings.title')}</h1>
-          <p className="mt-2 text-lg text-gray-600">{t('settings.description')}</p>
+          <p className="mt-2 text-lg text-muted-foreground">{t('settings.description')}</p>
         </div>
         
         <Card>

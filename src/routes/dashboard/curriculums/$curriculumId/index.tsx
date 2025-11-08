@@ -94,7 +94,7 @@ function CurriculumDetailPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">{curriculum.name}</h1>
-          <p className="text-lg text-gray-600 mt-1">{curriculum.description}</p>
+          <p className="text-lg text-muted-foreground mt-1">{curriculum.description}</p>
         </div>
 
         <div className="space-y-4">
@@ -164,7 +164,7 @@ function CurriculumDetailPage() {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted-foreground">
                         {t('level.noRules')}
                       </p>
                     )}

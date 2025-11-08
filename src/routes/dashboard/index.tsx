@@ -45,7 +45,7 @@ function DashboardIndex() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold">{t('dashboard.overview')}</h1>
-        <p className="mt-2 text-lg text-gray-600">
+        <p className="mt-2 text-lg text-muted-foreground">
           {t('dashboard.welcome')}
           <span className="font-semibold">{session.user.email}</span>!
         </p>
@@ -59,7 +59,7 @@ function DashboardIndex() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <BookMarkedIcon className="h-6 w-6 text-gray-500" />
+                <BookMarkedIcon className="h-6 w-6 text-muted-foreground" />
                 <p>
                   {t('dashboard.stats.totalCurriculums', {
                     count: curriculumCount,

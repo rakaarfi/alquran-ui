@@ -80,8 +80,8 @@ export function ReauthModal({
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 space-y-4">
-          <p className="text-sm text-gray-600">{t('reauthModal.body_1')}</p>
-          <p className="text-sm text-gray-500">{t('reauthModal.body_2')}</p>
+          <p className="text-sm text-muted-foreground">{t('reauthModal.body_1')}</p>
+          <p className="text-sm text-muted-foreground">{t('reauthModal.body_2')}</p>
           {error && (
             <p className="text-sm text-red-500 bg-red-50 p-3 rounded-md">
               {error}

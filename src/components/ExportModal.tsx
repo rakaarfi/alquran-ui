@@ -191,7 +191,7 @@ function CollectionDetailPage() {
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-3xl font-bold">{collection.name}</h1>
-            <p className="text-lg text-gray-600 mt-1">
+            <p className="text-lg text-muted-foreground mt-1">
               {collection.description}
             </p>
           </div>
@@ -252,7 +252,7 @@ function CollectionDetailPage() {
               {verses.map((verse) => (
                 <div
                   key={verse.id}
-                  className="border rounded-lg p-4 bg-white shadow-sm relative group"
+                  className="border rounded-lg p-4 bg-card shadow-sm relative group"
                 >
                   <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Button
@@ -267,7 +267,7 @@ function CollectionDetailPage() {
                     </Button>
                   </div>
                   <div className="mb-3 pb-2 border-b">
-                    <h4 className="font-semibold text-gray-800">
+                    <h4 className="font-semibold text-card-foreground">
                       {verse.surah_name} [{verse.surah_id}:{verse.verse_number}]
                     </h4>
                   </div>

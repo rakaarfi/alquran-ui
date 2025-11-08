@@ -75,28 +75,32 @@ function RootComponent() {
   const router = useRouter()
   const { t } = useTranslation()
   return (
-    <>
-      <HeadContent />
-      <Suspense fallback={<div>{t('common.loading')}</div>}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <AuthProvider router={router}>
-            <AppShell />
-          </AuthProvider>
-        </ThemeProvider>
+    <html suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <Suspense fallback={<div>{t('common.loading')}</div>}>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <AuthProvider router={router}>
+              <AppShell />
+            </AuthProvider>
+          </ThemeProvider>
 
-        <TanStackDevtools
-          config={{ position: 'bottom-right' }}
-          plugins={[
-            {
-              name: t('devtools.router'),
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            { ...TanStackQueryDevtools, name: t('devtools.query') },
-          ]}
-        />
-        <ReactQueryDevtools buttonPosition="bottom-left" />
-      </Suspense>
-      <Scripts />
-    </>
+          <TanStackDevtools
+            config={{ position: 'bottom-right' }}
+            plugins={[
+              {
+                name: t('devtools.router'),
+                render: <TanStackRouterDevtoolsPanel />,
+              },
+              { ...TanStackQueryDevtools, name: t('devtools.query') },
+            ]}
+          />
+          <ReactQueryDevtools buttonPosition="bottom-left" />
+        </Suspense>
+        <Scripts />
+      </body>
+    </html>
   )
 }
