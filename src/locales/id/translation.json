@@ -204,6 +204,12 @@
     "others": "Lain-lain",
     "noResults": "Aturan tidak ditemukan untuk \"{{term}}\"."
   },
+  "admin": {
+    "users": {
+      "searchPlaceholder": "Cari berdasarkan email...",
+      "noResults": "Tidak ada pengguna ditemukan untuk \"{{term}}\"."
+    }
+  },
   "resultsPanel": {
     "found_one": "Ditemukan {{count}} ayat:",
     "found_other": "Ditemukan {{count}} ayat:",
@@ -229,5 +235,53 @@
     },
     "rulesLabel": "Aturan Tajwid Ditemukan:",
     "noRules": "Tidak ada aturan spesifik yang ditemukan pada ayat ini."
+  },
+  "settings": {
+    "title": "Pengaturan Akun",
+    "description": "Kelola profil dan pengaturan keamanan Anda.",
+    "email": {
+      "title": "Ubah Email",
+      "description": "Email Anda saat ini adalah",
+      "description_oauth": "Email Anda dikelola oleh akun Google Anda. Untuk mengubahnya, silakan perbarui di pengaturan Google Anda.",
+      "label": "Alamat Email Baru",
+      "button": "Perbarui Email",
+      "toast_success": "Email konfirmasi terkirim!",
+      "toast_success_desc": "Silakan periksa kotak masuk Anda untuk mengkonfirmasi perubahan.",
+      "toast_error": "Gagal memperbarui email",
+      "toast_info": "Silakan masukkan alamat email baru yang berbeda."
+    },
+    "password": {
+      "title": "Ubah Sandi",
+      "description": "Pilih sandi baru yang kuat. Anda akan dikeluarkan setelah tindakan ini.",
+      "description_oauth": "Anda saat ini masuk dengan Google. Mengatur sandi akan memungkinkan Anda untuk masuk dengan email dan sandi juga.",
+      "label": "Sandi Baru",
+      "label_confirm": "Konfirmasi Sandi Baru",
+      "button": "Perbarui Sandi",
+      "button_oauth": "Atur Sandi",
+      "toast_success": "Sandi berhasil diperbarui!",
+      "toast_success_desc": "Anda akan dikeluarkan demi keamanan.",
+      "toast_error": "Gagal memperbarui sandi",
+      "toast_error_short": "Sandi terlalu pendek",
+      "toast_error_short_desc": "Sandi harus terdiri dari minimal 6 karakter.",
+      "toast_error_mismatch": "Sandi tidak cocok."
+    }
+  },
+  "reauthModal": {
+    "title": "Konfirmasi Tindakan Anda",
+    "description": "Untuk keamanan Anda, kami perlu memverifikasi identitas Anda sebelum {{action}}.",
+    "action": {
+      "changing_email": "mengubah alamat email Anda",
+      "changing_password": "mengubah sandi Anda",
+      "setting_password": "mengatur sandi Anda"
+    },
+    "body_1": "Klik \"Konfirmasi\" untuk melanjutkan.",
+    "body_2": "Jika Anda sudah lama tidak aktif, Anda mungkin akan diminta untuk masuk kembali.",
+    "password_label": "Sandi Saat Ini",
+    "error_incorrect": "Sandi yang Anda masukkan salah. Silakan coba lagi.",
+    "toast_success": "Sandi terkonfirmasi.",
+    "toast_error": "Autentikasi Gagal",
+    "toast_error_desc": "Silakan keluar dan masuk kembali, lalu coba lagi.",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi"
   }
 }

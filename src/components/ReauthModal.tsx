@@ -14,6 +14,7 @@ import { Loader2 } from 'lucide-react'
 import { supabase } from '@/lib/supabaseClient'
 import { toast } from 'sonner'
 import { useAuth } from '@/context/AuthContext'
+import { useTranslation } from 'react-i18next'
 
 interface ReauthModalProps {
   isOpen: boolean
@@ -28,6 +29,7 @@ export function ReauthModal({
   onSuccess,
   actionDescription,
 }: ReauthModalProps) {
+  const { t } = useTranslation();
   const { session } = useAuth()
   const [currentPassword, setCurrentPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -62,9 +64,9 @@ export function ReauthModal({
     setLoading(false)
 
     if (signInError) {
-      setError('The password you entered is incorrect. Please try again.')
+      setError(t('reauthModal.error_incorrect'))
     } else {
-      toast.success('Password confirmed.')
+      toast.success(t('reauthModal.toast_success'))
       onSuccess() // Jalankan aksi utama (update email/password)
       onOpenChange(false) // Tutup modal
     }
@@ -74,20 +76,21 @@ export function ReauthModal({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Confirm Your Identity</DialogTitle>
+          <DialogTitle>{t('reauthModal.title')}</DialogTitle>
           <DialogDescription>
-            For your security, please enter your current password to confirm you
-            want to {actionDescription}.
+            {t('reauthModal.description', { action: actionDescription })}
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 space-y-4">
+          <p className="text-sm text-gray-600">{t('reauthModal.body_1')}</p>
+          <p className="text-sm text-gray-500">{t('reauthModal.body_2')}</p>
           {error && (
             <p className="text-sm text-red-500 bg-red-50 p-3 rounded-md">
               {error}
             </p>
           )}
           <div className="space-y-2">
-            <Label htmlFor="current-password">Current Password</Label>
+            <Label htmlFor="current-password">{t('reauthModal.password_label')}</Label>
             <Input
               id="current-password"
               type="password"
@@ -104,14 +107,14 @@ export function ReauthModal({
             onClick={() => onOpenChange(false)}
             disabled={loading}
           >
-            Cancel
+            {t('reauthModal.cancel')}
           </Button>
           <Button
             onClick={handleConfirm}
             disabled={loading || !currentPassword}
           >
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Confirm
+            {t('reauthModal.confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>

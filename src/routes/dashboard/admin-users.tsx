@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { createFileRoute, Navigate } from '@tanstack/react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Input } from '@/components/ui/input'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,11 +55,31 @@ function AdminUsersPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<SupabaseUser | null>(null)
   const [newRole, setNewRole] = useState<'free' | 'pro' | 'admin'>('free')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(searchTerm)
 
-  const { data: users, isLoading } = useQuery({
+  // Debounce search term
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm)
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [searchTerm])
+
+  const { data: allUsers, isLoading } = useQuery({
     queryKey: ['admin-users'],
     queryFn: getUsers,
   })
+
+  // Filter users based on search term
+  const users = useMemo(() => {
+    if (!allUsers || !debouncedSearchTerm) {
+      return allUsers
+    }
+    return allUsers.filter(user => 
+      user.email?.toLowerCase().includes(debouncedSearchTerm.toLowerCase())
+    )
+  }, [allUsers, debouncedSearchTerm])
 
   const { mutate: updateRoleMutate, isPending: isUpdating } = useMutation({
     mutationFn: updateUserRole,
@@ -90,6 +111,14 @@ function AdminUsersPage() {
   return (
     <div>
       <h2 className="text-xl font-semibold mb-4">{t('admin.users.title')}</h2>
+      <div className="mb-4">
+        <Input
+          placeholder={t('admin.users.searchPlaceholder')}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="max-w-sm"
+        />
+      </div>
       <div className="border rounded-lg bg-white">
         <Table>
           <TableHeader>
@@ -110,29 +139,37 @@ function AdminUsersPage() {
                 </TableCell>
               </TableRow>
             )}
-            {users?.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell>{user.email}</TableCell>
-                <TableCell>{user.app_metadata.role || 'free'}</TableCell>
-                <TableCell>
-                  {new Date(user.created_at).toLocaleString()}
-                </TableCell>
-                <TableCell className="text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => openRoleModal(user)}>
-                        {t('admin.users.changeRole')}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+            {!isLoading && (!users || users.length === 0) ? (
+              <TableRow>
+                <TableCell colSpan={4} className="text-center text-gray-500">
+                  {t('admin.users.noResults', { term: debouncedSearchTerm })}
                 </TableCell>
               </TableRow>
-            ))}
+            ) : (
+              users?.map((user) => (
+                <TableRow key={user.id}>
+                  <TableCell>{user.email}</TableCell>
+                  <TableCell>{user.app_metadata.role || 'free'}</TableCell>
+                  <TableCell>
+                    {new Date(user.created_at).toLocaleString()}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => openRoleModal(user)}>
+                          {t('admin.users.changeRole')}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </div>

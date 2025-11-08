@@ -204,6 +204,12 @@
     "others": "Lain-lain",
     "noResults": "No rules found for \"{{term}}\"."
   },
+  "admin": {
+    "users": {
+      "searchPlaceholder": "Search by email...",
+      "noResults": "No users found for \"{{term}}\"."
+    }
+  },
   "resultsPanel": {
     "found_one": "Found {{count}} verse:",
     "found_other": "Found {{count}} verses:",
@@ -229,5 +235,53 @@
     },
     "rulesLabel": "Tajwid Rules Found:",
     "noRules": "No specific rules found in this verse."
+  },
+  "settings": {
+    "title": "Account Settings",
+    "description": "Manage your profile and security settings.",
+    "email": {
+      "title": "Change Email",
+      "description": "Your current email is",
+      "description_oauth": "Your email is managed by your Google account. To change it, please update it within your Google settings.",
+      "label": "New Email Address",
+      "button": "Update Email",
+      "toast_success": "Confirmation email sent!",
+      "toast_success_desc": "Please check your inbox to confirm the change.",
+      "toast_error": "Failed to update email",
+      "toast_info": "Please enter a new, different email address."
+    },
+    "password": {
+      "title": "Change Password",
+      "description": "Choose a new, strong password. You will be logged out after this action.",
+      "description_oauth": "You are currently logged in with Google. Setting a password will allow you to log in with email and password as well.",
+      "label": "New Password",
+      "label_confirm": "Confirm New Password",
+      "button": "Update Password",
+      "button_oauth": "Set Password",
+      "toast_success": "Password updated successfully!",
+      "toast_success_desc": "You will be logged out for security.",
+      "toast_error": "Failed to update password",
+      "toast_error_short": "Password is too short",
+      "toast_error_short_desc": "Password must be at least 6 characters long.",
+      "toast_error_mismatch": "Passwords do not match."
+    }
+  },
+  "reauthModal": {
+    "title": "Confirm Your Action",
+    "description": "For your security, we need to verify it's you before {{action}}.",
+    "action": {
+      "changing_email": "changing your email address",
+      "changing_password": "changing your password",
+      "setting_password": "setting a password"
+    },
+    "body_1": "Click \"Confirm\" to proceed.",
+    "body_2": "If you have been inactive for a while, you may be asked to sign in again.",
+    "password_label": "Current Password",
+    "error_incorrect": "The password you entered is incorrect. Please try again.",
+    "toast_success": "Password confirmed.",
+    "toast_error": "Authentication Failed",
+    "toast_error_desc": "Please log out and log back in, then try again.",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
   }
 }
