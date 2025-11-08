@@ -14,7 +14,6 @@ import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as UpdatePasswordRouteImport } from './routes/update-password'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
-import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
@@ -61,11 +60,6 @@ const RegisterRoute = RegisterRouteImport.update({
 const RecoveryRoute = RecoveryRouteImport.update({
   id: '/recovery',
   path: '/recovery',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -193,7 +187,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/update-password': typeof UpdatePasswordRoute
@@ -222,7 +215,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/update-password': typeof UpdatePasswordRoute
@@ -249,7 +241,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/update-password': typeof UpdatePasswordRoute
@@ -281,7 +272,6 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/login'
-    | '/pricing'
     | '/recovery'
     | '/register'
     | '/update-password'
@@ -310,7 +300,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
-    | '/pricing'
     | '/recovery'
     | '/register'
     | '/update-password'
@@ -336,7 +325,6 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/login'
-    | '/pricing'
     | '/recovery'
     | '/register'
     | '/update-password'
@@ -367,7 +355,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
-  PricingRoute: typeof PricingRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
   UpdatePasswordRoute: typeof UpdatePasswordRoute
@@ -411,13 +398,6 @@ declare module '@tanstack/react-router' {
       path: '/recovery'
       fullPath: '/recovery'
       preLoaderRoute: typeof RecoveryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -677,7 +657,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
-  PricingRoute: PricingRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,
   UpdatePasswordRoute: UpdatePasswordRoute,

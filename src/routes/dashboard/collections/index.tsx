@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
 import type { Collection } from '@/types/api'
@@ -36,14 +36,6 @@ import {
 } from '@/components/ui/alert-dialog'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
-import { useAuth } from '@/context/AuthContext'
-import { UpgradeModal } from '@/components/UpgradeModal'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
 
 export const Route = createFileRoute('/dashboard/collections/')({
   component: CollectionsPage,
@@ -54,11 +46,8 @@ const getCollections = (): Promise<Collection[]> =>
 
 function CollectionsPage() {
   const { t } = useTranslation()
-  const { session } = useAuth()
-  const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [itemToDelete, setItemToDelete] = useState<Collection | null>(null)
-  const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false)
 
   const {
     data: collections,
@@ -69,10 +58,6 @@ function CollectionsPage() {
     queryKey: ['collections'],
     queryFn: getCollections,
   })
-
-  const isFreeUser = session?.role === 'free'
-  const collectionCount = collections?.length || 0
-  const atCollectionLimit = isFreeUser && collectionCount >= 3
 
   const deleteMutation = useMutation({
     mutationFn: (collectionId: number): Promise<null> =>
@@ -88,55 +73,26 @@ function CollectionsPage() {
     },
   })
 
-  const handleCreateClick = () => {
-    if (atCollectionLimit) {
-      setIsUpgradeModalOpen(true)
-    } else {
-      navigate({ to: '/dashboard/collections/new' })
-    }
-  }
-
   return (
     <>
       <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center gap-4">
-          <h1 className="text-3xl font-bold">{t('collection.title')}</h1>
-          {isFreeUser && !isLoading && (
-            <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-              {t('freemium.usage', { count: collectionCount, limit: 3 })}
-            </span>
-          )}
-        </div>
-        <TooltipProvider>
-          <Tooltip open={atCollectionLimit ? undefined : false}>
-            <TooltipTrigger asChild>
-              <div
-                onClick={handleCreateClick}
-                className="inline-block cursor-pointer"
-              >
-                <Button
-                  disabled={atCollectionLimit}
-                  className="pointer-events-none"
-                >
-                  <PlusCircleIcon className="mr-2 h-4 w-4" />
-                  {t('collection.createNew')}
-                </Button>
-              </div>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{t('freemium.collectionLimitTooltip')}</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
+        <h1 className="text-3xl font-bold">{t('collection.title')}</h1>
+        {/* Tombol Create New sekarang sederhana dan selalu aktif */}
+        <Button asChild>
+          <Link to="/dashboard/collections/new">
+            <PlusCircleIcon className="mr-2 h-4 w-4" />
+            {t('collection.createNew')}
+          </Link>
+        </Button>
       </div>
 
-      {/* Sisa dari komponen JSX tidak berubah */}
       {isLoading && <p>{t('collection.loading')}</p>}
       {isError && (
         <p className="text-red-500">
           {t('collection.error', { message: error.message })}
         </p>
       )}
+
       {collections && collections.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {collections.map((coll) => (
@@ -198,6 +154,7 @@ function CollectionsPage() {
           ))}
         </div>
       )}
+
       {collections && collections.length === 0 && (
         <div className="text-center py-12 border-2 border-dashed rounded-lg">
           <h3 className="text-lg font-semibold">
@@ -244,11 +201,6 @@ function CollectionsPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <UpgradeModal
-        isOpen={isUpgradeModalOpen}
-        onOpenChange={setIsUpgradeModalOpen}
-        featureName={t('freemium.features.collections')}
-      />
     </>
   )
 }

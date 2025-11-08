@@ -21,7 +21,6 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { InfoIcon } from 'lucide-react'
-import { UpgradeModal } from '@/components/UpgradeModal'
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -62,7 +61,6 @@ function Index() {
   const [isDebouncing, setIsDebouncing] = useState(false)
   const debouncedFilters = useDebounce(filters, 500)
   const [currentPage, setCurrentPage] = useState(1)
-  const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false)
 
   const { data: collections } = useQuery({
     queryKey: ['collections'],
@@ -81,17 +79,7 @@ function Index() {
       }
     },
     onError: (err) => {
-      // PERUBAHAN LOGIKA UTAMA ADA DI SINI
-      // Coba parse pesan error untuk mendapatkan error_code
-      try {
-        const errorData = JSON.parse(err.message)
-        if (errorData.error_code === 'VERSE_LIMIT_REACHED') {
-          setIsUpgradeModalOpen(true)
-          return
-        }
-      } catch (e) {
-        // Jika pesan bukan JSON, lanjutkan ke toast error biasa
-      }
+      // Logika penanganan error limit dihapus
       toast.error(`${t('verseCard.toast.addedError')}: ${err.message}`)
     },
   })
@@ -135,86 +123,72 @@ function Index() {
 
   if (isDesktop) {
     return (
-      <>
-        <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
-          <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0">
-            <div className="p-4 border-b">
-              <div className="flex items-center justify-between">
-                {StrictModeToggle}
-                <Switch
-                  id="strict-mode-toggle"
-                  checked={isStrict}
-                  onCheckedChange={setIsStrict}
-                />
-              </div>
-            </div>
-            <div className="flex-grow overflow-y-auto p-4">
-              <FilterPanel
-                includeMap={filters.include}
-                excludeMap={filters.exclude}
-                onMapChange={setFilters}
+      <div className="flex flex-row" style={{ height: 'calc(100vh - 4rem)' }}>
+        <aside className="w-[380px] border-r bg-gray-50 overflow-y-auto flex flex-col shrink-0">
+          <div className="p-4 border-b">
+            <div className="flex items-center justify-between">
+              {StrictModeToggle}
+              <Switch
+                id="strict-mode-toggle"
+                checked={isStrict}
+                onCheckedChange={setIsStrict}
               />
             </div>
-          </aside>
-          <div className="flex-grow flex flex-col">
-            <QueryBuilder
+          </div>
+          <div className="flex-grow overflow-y-auto p-4">
+            <FilterPanel
               includeMap={filters.include}
               excludeMap={filters.exclude}
               onMapChange={setFilters}
             />
-            <main className="flex-grow overflow-y-auto bg-gray-100 p-4 scrollbar-gutter-stable">
-              <ResultsPanel
-                includeParams={includeParams}
-                excludeParams={excludeParams}
-                isStrict={isStrict}
-                isDebouncing={isDebouncing}
-                currentPage={currentPage}
-                onPageChange={setCurrentPage}
-                collections={session ? collections : undefined}
-                onAddToCollection={addToCollectionMutation.mutate}
-                isAddingToCollection={addToCollectionMutation.isPending}
-              />
-            </main>
           </div>
+        </aside>
+        <div className="flex-grow flex flex-col">
+          <QueryBuilder
+            includeMap={filters.include}
+            excludeMap={filters.exclude}
+            onMapChange={setFilters}
+          />
+          <main className="flex-grow overflow-y-auto bg-gray-100 p-4 scrollbar-gutter-stable">
+            <ResultsPanel
+              includeParams={includeParams}
+              excludeParams={excludeParams}
+              isStrict={isStrict}
+              isDebouncing={isDebouncing}
+              currentPage={currentPage}
+              onPageChange={setCurrentPage}
+              collections={session ? collections : undefined}
+              onAddToCollection={addToCollectionMutation.mutate}
+              isAddingToCollection={addToCollectionMutation.isPending}
+            />
+          </main>
         </div>
-        <UpgradeModal
-          isOpen={isUpgradeModalOpen}
-          onOpenChange={setIsUpgradeModalOpen}
-          featureName={t('freemium.features.verses')}
-        />
-      </>
+      </div>
     )
   }
 
   // Mobile View
   return (
-    <>
-      <div>
-        <MobileFilterSheet
-          filters={filters}
-          setFilters={setFilters}
-          isStrict={isStrict}
-          setIsStrict={setIsStrict}
-        />
-        <main className="bg-gray-100 p-4 scrollbar-gutter-stable">
-          <ResultsPanel
-            includeParams={includeParams}
-            excludeParams={excludeParams}
-            isStrict={isStrict}
-            isDebouncing={isDebouncing}
-            currentPage={currentPage}
-            onPageChange={setCurrentPage}
-            collections={session ? collections : undefined}
-            onAddToCollection={addToCollectionMutation.mutate}
-            isAddingToCollection={addToCollectionMutation.isPending}
-          />
-        </main>
-      </div>
-      <UpgradeModal
-        isOpen={isUpgradeModalOpen}
-        onOpenChange={setIsUpgradeModalOpen}
-        featureName={t('freemium.features.verses')}
+    <div>
+      <MobileFilterSheet
+        filters={filters}
+        setFilters={setFilters}
+        isStrict={isStrict}
+        setIsStrict={setIsStrict}
       />
-    </>
+      <main className="bg-gray-100 p-4 scrollbar-gutter-stable">
+        <ResultsPanel
+          includeParams={includeParams}
+          excludeParams={excludeParams}
+          isStrict={isStrict}
+          isDebouncing={isDebouncing}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+          collections={session ? collections : undefined}
+          onAddToCollection={addToCollectionMutation.mutate}
+          isAddingToCollection={addToCollectionMutation.isPending}
+        />
+      </main>
+    </div>
   )
 }
