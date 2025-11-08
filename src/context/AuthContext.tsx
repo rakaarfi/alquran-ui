@@ -10,7 +10,7 @@ import {
 import { supabase } from '@/lib/supabaseClient'
 import type { Session, User } from '@supabase/supabase-js'
 import { Loader2 } from 'lucide-react'
-import { type Router } from '@tanstack/react-router'
+import { type Router, useNavigate } from '@tanstack/react-router'
 
 export interface AppSession {
   user: User
@@ -38,6 +38,7 @@ export function AuthProvider({
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const [isHydrated, setIsHydrated] = useState(false)
+  const navigate = useNavigate() // Gunakan hook useNavigate
 
   const fetchCurrentSession = useCallback(async () => {
     // Jangan set loading true di sini agar tidak ada flicker saat refetch
@@ -68,11 +69,13 @@ export function AuthProvider({
   }, [fetchCurrentSession])
 
   const logout = useCallback(async () => {
+    // Navigasi ke halaman utama DULU untuk menghindari race condition
+    // dengan guard di rute yang dilindungi.
+    navigate({ to: '/', replace: true })
+    // SETELAH itu, baru lakukan sign out.
     await supabase.auth.signOut()
-    // Setelah signOut berhasil, onAuthStateChange akan menangani pembaruan state.
-    // Kita bisa langsung navigasi ke halaman utama.
-    router.navigate({ to: '/' })
-  }, [router])
+    // onAuthStateChange akan menangani pembaruan state sesi.
+  }, [navigate])
 
   const value = useMemo(() => {
     const user = session?.user
