@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from '@/lib/supabaseClient'
 
 // Helper function untuk membuat panggilan API yang diautentikasi ke backend kita.
 export const authenticatedFetch = async (url: string, options: RequestInit = {}) => {

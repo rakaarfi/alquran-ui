@@ -1,19 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
 import type { Curriculum, Level, TajwidRule } from '@/types/api'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { humanizeRuleName } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { PlusCircleIcon, Trash2Icon, PencilIcon } from 'lucide-react'
+import { PlusCircleIcon } from 'lucide-react'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,6 +17,20 @@ import {
 } from '@/components/ui/alert-dialog'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
+import {
+  DndContext,
+  closestCenter,
+  type DragEndEvent,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core'
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  arrayMove,
+} from '@dnd-kit/sortable'
+import { SortableLevelCard } from '@/components/curriculum/SortableLevelCard'
 
 export const Route = createFileRoute('/dashboard/curriculums/$curriculumId/')({
   component: CurriculumDetailPage,
@@ -38,11 +43,26 @@ const getAllTajwidRules = (): Promise<TajwidRule[]> =>
 const deleteLevel = (levelId: number): Promise<null> =>
   authenticatedFetch(`/levels/${levelId}`, { method: 'DELETE' })
 
+// --- FUNGSI MUTATION BARU ---
+const reorderLevels = ({
+  curriculumId,
+  level_ids,
+}: {
+  curriculumId: string
+  level_ids: number[]
+}): Promise<null> => {
+  return authenticatedFetch(`/curriculums/${curriculumId}/reorder-levels`, {
+    method: 'PUT',
+    body: JSON.stringify({ level_ids }),
+  })
+}
+
 function CurriculumDetailPage() {
   const { t } = useTranslation()
   const { curriculumId } = Route.useParams()
   const queryClient = useQueryClient()
   const [levelToDelete, setLevelToDelete] = useState<Level | null>(null)
+  const [levels, setLevels] = useState<Level[]>([])
 
   const {
     data: curriculum,
@@ -54,10 +74,29 @@ function CurriculumDetailPage() {
     queryFn: () => getCurriculumDetails(curriculumId),
   })
 
+  useEffect(() => {
+    if (curriculum?.levels) {
+      setLevels(curriculum.levels)
+    }
+  }, [curriculum])
+
   const { data: allRules } = useQuery({
     queryKey: ['allTajwidRules'],
     queryFn: getAllTajwidRules,
     staleTime: Infinity,
+  })
+
+  const reorderMutation = useMutation({
+    mutationFn: reorderLevels,
+    onSuccess: () => {
+      toast.success('Levels reordered successfully!')
+      queryClient.invalidateQueries({ queryKey: ['curriculum', curriculumId] })
+    },
+    onError: (err, variables) => {
+      toast.error(`Failed to reorder: ${err.message}`)
+      // Rollback optimistic update on error by refetching
+      queryClient.invalidateQueries({ queryKey: ['curriculum', curriculumId] })
+    },
   })
 
   const deleteMutation = useMutation({
@@ -80,6 +119,36 @@ function CurriculumDetailPage() {
     allRules.forEach((rule) => ruleIdToNameMap.set(rule.id, rule.rule_name))
   }
 
+  // Gunakan sensor untuk kontrol drag yang lebih baik
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8, // Mulai drag setelah mouse bergerak 8px
+      },
+    }),
+  )
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event
+    if (over && active.id !== over.id) {
+      const oldIndex = levels.findIndex((l) => l.id === active.id)
+      const newIndex = levels.findIndex((l) => l.id === over.id)
+
+      // Perbarui UI secara optimis
+      const newLevels = arrayMove(levels, oldIndex, newIndex).map(
+        (level, index) => ({
+          ...level,
+          level_order: index + 1,
+        }),
+      )
+      setLevels(newLevels)
+
+      // Kirim perubahan ke backend
+      const level_ids = newLevels.map((l) => l.id)
+      reorderMutation.mutate({ curriculumId, level_ids })
+    }
+  }
+
   if (isLoading) return <div>{t('curriculum.loadingDetails')}</div>
   if (isError)
     return (
@@ -94,7 +163,9 @@ function CurriculumDetailPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">{curriculum.name}</h1>
-          <p className="text-lg text-muted-foreground mt-1">{curriculum.description}</p>
+          <p className="text-lg text-muted-foreground mt-1">
+            {curriculum.description}
+          </p>
         </div>
 
         <div className="space-y-4">
@@ -113,65 +184,30 @@ function CurriculumDetailPage() {
             </Button>
           </div>
 
-          {curriculum.levels && curriculum.levels.length > 0 ? (
-            <div className="space-y-4">
-              {curriculum.levels.map((level) => (
-                <Card key={level.id}>
-                  <CardHeader className="flex flex-row justify-between items-start">
-                    <div>
-                      <CardTitle>
-                        {t('level.cardTitle', {
-                          order: level.level_order,
-                          name: level.name,
-                        })}
-                      </CardTitle>
-                      {level.description && (
-                        <CardDescription>{level.description}</CardDescription>
-                      )}
-                    </div>
-                    <div className="flex items-center">
-                      <Button asChild variant="ghost" size="icon">
-                        <Link
-                          to="/dashboard/curriculums/$curriculumId/levels/$Lid/edit"
-                          params={{ curriculumId, Lid: level.id.toString() }}
-                        >
-                          <PencilIcon className="h-4 w-4 text-blue-500" />
-                        </Link>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => setLevelToDelete(level)}
-                        disabled={deleteMutation.isPending}
-                      >
-                        <Trash2Icon className="h-4 w-4 text-red-500" />
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <h4 className="font-semibold mb-2">
-                      {t('level.rulesLabel')}
-                    </h4>
-                    {level.rules.length > 0 ? (
-                      <div className="flex flex-wrap gap-2">
-                        {level.rules.map((ruleId) => (
-                          <Badge key={ruleId} variant="secondary">
-                            {humanizeRuleName(
-                              ruleIdToNameMap.get(ruleId) ||
-                                `Rule ID: ${ruleId}`,
-                            )}
-                          </Badge>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">
-                        {t('level.noRules')}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+          {levels.length > 0 ? (
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragEnd={handleDragEnd}
+            >
+              <SortableContext
+                items={levels.map((l) => l.id)}
+                strategy={verticalListSortingStrategy}
+              >
+                <div className="space-y-4">
+                  {levels.map((level) => (
+                    <SortableLevelCard
+                      key={level.id}
+                      level={level}
+                      ruleIdToNameMap={ruleIdToNameMap}
+                      curriculumId={curriculumId}
+                      onDelete={setLevelToDelete}
+                      isDeleting={deleteMutation.isPending}
+                    />
+                  ))}
+                </div>
+              </SortableContext>
+            </DndContext>
           ) : (
             <p>{t('curriculum.detail.noLevels')}</p>
           )}
