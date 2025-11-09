@@ -1,7 +1,18 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, Navigate } from '@tanstack/react-router'
+import { useAuth } from '@/context/AuthContext'
 
-// File ini sekarang bertindak sebagai layout untuk semua rute di bawah /curriculums.
-// Tugasnya hanya menyediakan <Outlet /> agar child routes (index, new, $curriculumId) bisa dirender.
+// Layout untuk semua rute di bawah /curriculums dengan verification guard
 export const Route = createFileRoute('/dashboard/curriculums')({
-  component: () => <Outlet />,
+  component: CurriculumsLayout,
 })
+
+function CurriculumsLayout() {
+  const { session } = useAuth()
+  
+  // Block access if user is not verified
+  if (session && !session.isVerified) {
+    return <Navigate to="/dashboard" replace />
+  }
+  
+  return <Outlet />
+}

@@ -26,7 +26,7 @@ export const Route = createFileRoute('/login')({
 function LoginPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { session } = useAuth()
+  const { session, setUnverifiedSession } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -49,6 +49,15 @@ function LoginPage() {
     })
     setLoading(false)
     if (error) {
+      // Check if error is due to unverified email
+      if (error.message.includes('Email not confirmed') || 
+          error.message.includes('not confirmed') ||
+          error.message.includes('confirm your email')) {
+        // Create placeholder session for unverified user
+        setUnverifiedSession(email)
+        navigate({ to: '/dashboard' })
+        return
+      }
       setError(error.message)
     }
   }

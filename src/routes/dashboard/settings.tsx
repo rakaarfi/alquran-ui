@@ -30,7 +30,8 @@ function SettingsPage() {
   const [isReauthModalForEmailOpen, setIsReauthModalForEmailOpen] = useState(false);
   const [isReauthModalForPasswordOpen, setIsReauthModalForPasswordOpen] = useState(false);
   
-  const isOAuthUser = session?.user.app_metadata.provider === 'google';
+  const isOAuthUser = session?.user?.app_metadata && 
+                      session.user.app_metadata.provider === 'google';
 
   const performEmailUpdate = async () => {
     setEmailLoading(true);

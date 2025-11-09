@@ -26,7 +26,8 @@ export const Route = createFileRoute('/register')({
 function RegisterPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { session } = useAuth()
+  // Ambil setUnverifiedSession dari useAuth
+  const { session, setUnverifiedSession } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -35,7 +36,8 @@ function RegisterPage() {
   const [googleLoading, setGoogleLoading] = useState(false)
 
   useEffect(() => {
-    if (session) {
+    // Redirect jika sudah ada sesi asli (bukan placeholder)
+    if (session && !session.isPlaceholder) {
       navigate({ to: '/dashboard', replace: true })
     }
   }, [session, navigate])
@@ -58,7 +60,11 @@ function RegisterPage() {
     if (error) {
       setError(error.message)
     } else {
-      navigate({ to: '/verify', search: { email } })
+      // --- PERUBAHAN KUNCI ---
+      // 1. Set sesi sementara
+      setUnverifiedSession(email)
+      // 2. Arahkan ke dashboard
+      navigate({ to: '/dashboard' })
     }
   }
 

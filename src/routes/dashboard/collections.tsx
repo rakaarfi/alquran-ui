@@ -1,7 +1,18 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, Navigate } from '@tanstack/react-router'
+import { useAuth } from '@/context/AuthContext'
 
-// This component acts as a layout for all routes under /collections.
-// It simply provides an <Outlet /> for child routes (index, new, $collectionId) to be rendered into.
+// Layout for all routes under /collections with verification guard
 export const Route = createFileRoute('/dashboard/collections')({
-  component: () => <Outlet />,
+  component: CollectionsLayout,
 })
+
+function CollectionsLayout() {
+  const { session } = useAuth()
+  
+  // Block access if user is not verified
+  if (session && !session.isVerified) {
+    return <Navigate to="/dashboard" replace />
+  }
+  
+  return <Outlet />
+}

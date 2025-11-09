@@ -445,6 +445,15 @@
     "confirmNewPassword": "Konfirmasi Sandi Baru",
     "button": "Perbarui Sandi"
   },
+  "verifyEmail": {
+    "bannerTitle": "Verifikasi Alamat Email Anda",
+    "bannerText": "Akun Anda belum aktif sepenuhnya. Silakan periksa kotak masuk Anda untuk tautan verifikasi.",
+    "resendButton": "Kirim Ulang Email",
+    "toast": {
+      "resentSuccess": "Email verifikasi berhasil dikirim ulang!",
+      "resentError": "Gagal mengirim email"
+    }
+  },
   "verifyPage": {
     "title": "Harap Verifikasi Email Anda",
     "description": "Kami telah mengirimkan tautan verifikasi ke <strong>{{email}}</strong>. Silakan periksa kotak masuk Anda dan klik tautan tersebut untuk mengaktifkan akun Anda.",
