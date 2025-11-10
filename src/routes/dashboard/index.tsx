@@ -87,7 +87,7 @@ function DashboardIndex() {
               </Link>
             </Button>
             <Button asChild variant="secondary" className="w-full">
-              <Link to="/">
+              <Link to="/app">
                 <SlidersHorizontalIcon className="mr-2 h-4 w-4" />
                 {t('dashboard.quickAccess.goToFilter')}
               </Link>

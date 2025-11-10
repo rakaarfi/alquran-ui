@@ -61,11 +61,7 @@ export default function Header() {
               </TooltipProvider>
             )}
           </div>
-          <Button
-            onClick={handleLogout}
-            variant="outline"
-            size="sm"
-          >
+          <Button onClick={handleLogout} variant="outline" size="sm">
             {t('nav.logout')}
           </Button>
         </div>
@@ -73,13 +69,13 @@ export default function Header() {
     }
     return (
       <>
-        <Link to="/login" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+        <Link
+          to="/login"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+        >
           {t('nav.login')}
         </Link>
-        <Button
-          asChild
-          size="sm"
-        >
+        <Button asChild size="sm">
           <Link to="/register">{t('nav.register')}</Link>
         </Button>
       </>
@@ -89,18 +85,13 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 h-16 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b flex items-center p-4 z-50">
       <div className="container mx-auto flex justify-between items-center">
-        <Link
-          to="/"
-          className="text-xl font-bold"
-        >
+        <Link to="/app" className="text-xl font-bold">
           {t('appName')}
         </Link>
         <div className="flex items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <div className="flex items-center gap-4">
-            {renderAuthStatus()}
-          </div>
+          <div className="flex items-center gap-4">{renderAuthStatus()}</div>
         </div>
       </div>
     </header>

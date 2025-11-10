@@ -1,4 +1,50 @@
 {
+  "landing": {
+    "hero": {
+      "title": "Temukan Ayat Al-Quran Spesifik, Seketika.",
+      "subtitle": "Alat esensial untuk guru Al-Quran dan pelajar tingkat lanjut. Cari ayat berdasarkan aturan Tajwid yang kompleks untuk membuat materi ajar yang terarah.",
+      "cta": "Buka Alat Filter"
+    },
+    "features": {
+      "title": "Alur Kerja yang Efektif untuk Pendidikan Al-Quran",
+      "subtitle": "Dari penemuan hingga penyampaian, semua yang Anda butuhkan untuk menyiapkan pelajaran.",
+      "filter": {
+        "title": "Filter Tajwid Canggih",
+        "description": "Gabungkan beberapa aturan Tajwid dengan logika sertakan/kecualikan untuk menemukan contoh persis yang Anda butuhkan untuk kelas Anda."
+      },
+      "collections": {
+        "title": "Koleksi Kustom",
+        "description": "Kelompokkan dan simpan ayat ke dalam koleksi khusus. Atur temuan Anda berdasarkan topik, level siswa, atau rencana pelajaran."
+      },
+      "export": {
+        "title": "Ekspor ke PDF",
+        "description": "Hasilkan dokumen PDF yang rapi dan profesional dari koleksi Anda, siap untuk dibagikan kepada siswa Anda."
+      }
+    },
+    "faq": {
+      "title": "Pertanyaan yang Sering Diajukan",
+      "subtitle": "Punya pertanyaan? Kami punya jawaban. Jika Anda butuh bantuan lebih lanjut, jangan ragu untuk menghubungi kami.",
+      "items": [
+        {
+          "question": "Untuk siapa aplikasi ini?",
+          "answer": "Alat ini dirancang terutama untuk para guru Al-Quran, pengajar tahsin, dan siswa tingkat lanjut yang perlu mencari contoh spesifik dari aturan Tajwid untuk pengajaran, latihan, atau penelitian. Ini membantu menjembatani kesenjangan antara mengetahui suatu aturan dan menemukan banyak contoh yang jelas di dalam Al-Quran."
+        },
+        {
+          "question": "Apakah aplikasi ini benar-benar gratis?",
+          "answer": "Ya, semua fitur aplikasi ini, termasuk memfilter, membuat koleksi, dan mengekspor ke PDF, sepenuhnya gratis untuk digunakan oleh semua pengguna terdaftar. Kami percaya bahwa alat untuk mempelajari Al-Quran harus dapat diakses oleh semua orang."
+        },
+        {
+          "question": "Bagaimana saya bisa mendukung proyek ini?",
+          "answer": "Proyek ini adalah hasil kerja keras yang didasari kecintaan dan dikelola melalui donasi sukarela. Jika Anda merasa alat ini bermanfaat, mohon pertimbangkan untuk mendukung biaya pengembangan dan server melalui halaman Saweria kami. Setiap kontribusi, besar atau kecil, sangat kami hargai dan membantu layanan ini tetap berjalan."
+        }
+      ]
+    },
+    "donation": {
+      "title": "Dukung Proyek Ini",
+      "subtitle": "Jika alat kami telah membantu perjalanan mengajar atau belajar Anda, mohon pertimbangkan untuk memberikan donasi. Dukungan Anda membantu menutupi biaya server dan mendorong pengembangan di masa depan.",
+      "cta": "Donasi via Saweria"
+    }
+  },
   "appName": "Filter Tajwid Al-Quran",
   "common": {
     "error": "Error",

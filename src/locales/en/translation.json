@@ -1,4 +1,50 @@
 {
+  "landing": {
+    "hero": {
+      "title": "Find Specific Quranic Verses, Instantly.",
+      "subtitle": "The ultimate tool for Quran teachers and advanced students. Effortlessly search for verses based on complex Tajwid rules to create targeted learning materials.",
+      "cta": "Open Filter Tool"
+    },
+    "features": {
+      "title": "A Powerful Workflow for Quranic Education",
+      "subtitle": "From discovery to delivery, everything you need to prepare your lessons.",
+      "filter": {
+        "title": "Advanced Tajwid Filter",
+        "description": "Combine multiple Tajwid rules with include/exclude logic to find the exact examples you need for your class."
+      },
+      "collections": {
+        "title": "Custom Collections",
+        "description": "Group and save verses into custom collections. Organize your findings by topic, student level, or lesson plan."
+      },
+      "export": {
+        "title": "Export to PDF",
+        "description": "Generate clean, professional PDF documents from your collections, ready to be shared with your students."
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Have questions? We have answers. If you need more help, feel free to reach out.",
+      "items": [
+        {
+          "question": "Who is this application for?",
+          "answer": "This tool is primarily designed for Quran teachers, tahsin instructors, and advanced students who need to find specific examples of Tajwid rules for teaching, practice, or research. It helps bridge the gap between knowing a rule and finding multiple, clear examples of it in the Quran."
+        },
+        {
+          "question": "Is this application really free?",
+          "answer": "Yes, all features of this application, including filtering, creating collections, and exporting to PDF, are completely free to use for all registered users. We believe that tools for learning the Quran should be accessible to everyone."
+        },
+        {
+          "question": "How can I support this project?",
+          "answer": "This project is a labor of love and is maintained through voluntary donations. If you find this tool useful, please consider supporting its development and server costs through our Saweria page. Every contribution, big or small, is greatly appreciated and helps keep the service running."
+        }
+      ]
+    },
+    "donation": {
+      "title": "Support the Project",
+      "subtitle": "If our tool has helped your teaching or learning journey, please consider making a donation. Your support helps cover server costs and fuels future development.",
+      "cta": "Donate via Saweria"
+    }
+  },
   "appName": "Al-Quran Tajwid Filter",
   "common": {
     "error": "Error",

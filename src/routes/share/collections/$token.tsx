@@ -66,7 +66,7 @@ function SharedVerseCard({ verse }: { verse: VerseDetail }) {
 }
 
 function SharedCollectionPage() {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   const { token } = Route.useParams()
 
   const {
@@ -121,7 +121,7 @@ function SharedCollectionPage() {
         <footer className="text-center mt-12 text-sm text-muted-foreground">
           <p>
             {t('sharedCollectionPage.footer')}{' '}
-            <a href="/" className="underline hover:text-foreground">
+            <a href="/app" className="underline hover:text-foreground">
               {t('sharedCollectionPage.appName')}
             </a>
           </p>

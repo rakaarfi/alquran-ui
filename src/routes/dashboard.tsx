@@ -18,7 +18,7 @@ export const Route = createFileRoute('/dashboard')({
 function DashboardLayout() {
   const { t } = useTranslation()
   const { session, isHydrated } = useAuth()
-  console.log('DEBUG: Session object in DashboardLayout:', session);
+  console.log('DEBUG: Session object in DashboardLayout:', session)
 
   if (!isHydrated) {
     return (
@@ -43,7 +43,7 @@ function DashboardLayout() {
       <aside className="w-64 border-r bg-muted/30 p-4 shrink-0 overflow-y-auto">
         <nav className="flex flex-col gap-2">
           <Link
-            to="/"
+            to="/app"
             className="flex items-center gap-2 p-2 rounded-md hover:bg-accent font-semibold text-primary border-b mb-2"
           >
             <SlidersHorizontalIcon className="h-4 w-4" />
@@ -105,7 +105,7 @@ function DashboardLayout() {
         {/* --- PENAMBAHAN SOFT GATE BANNER --- */}
         {!session.isVerified && <VerificationWarning />}
         <div className="p-6 pt-0">
-            <Outlet />
+          <Outlet />
         </div>
       </main>
     </div>

@@ -33,11 +33,7 @@ const EXPIRATION_TIME_MS = 60 * 60 * 1000 // 1 hour in milliseconds
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-export function AuthProvider({
-  children,
-}: {
-  children: ReactNode
-}) {
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -51,7 +47,7 @@ export function AuthProvider({
       try {
         const { email, timestamp } = JSON.parse(storedData)
         const ageInMs = Date.now() - timestamp
-        
+
         if (ageInMs < EXPIRATION_TIME_MS) {
           // Session still valid
           setUnverifiedEmail(email)
@@ -87,7 +83,9 @@ export function AuthProvider({
 
   useEffect(() => {
     fetchCurrentSession()
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
       // Jika ada sesi baru (misalnya setelah login/verifikasi), hapus email sementara
       if (session) {
@@ -101,7 +99,7 @@ export function AuthProvider({
   const logout = useCallback(async () => {
     setUnverifiedEmail(null)
     localStorage.removeItem(UNVERIFIED_EMAIL_KEY) // Hapus dari localStorage saat logout
-    navigate({ to: '/', replace: true })
+    navigate({ to: '/app', replace: true })
     await supabase.auth.signOut()
   }, [navigate])
 
@@ -109,7 +107,7 @@ export function AuthProvider({
     setUnverifiedEmail(email)
     const data = {
       email,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     }
     localStorage.setItem(UNVERIFIED_EMAIL_KEY, JSON.stringify(data))
   }
@@ -142,7 +140,14 @@ export function AuthProvider({
       refetchSession: fetchCurrentSession,
       setUnverifiedSession,
     }
-  }, [session, unverifiedEmail, loading, isHydrated, logout, fetchCurrentSession])
+  }, [
+    session,
+    unverifiedEmail,
+    loading,
+    isHydrated,
+    logout,
+    fetchCurrentSession,
+  ])
 
   if (!isHydrated) {
     return (
