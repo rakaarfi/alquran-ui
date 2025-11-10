@@ -9,7 +9,6 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VerifyCodeRouteImport } from './routes/verify-code'
 import { Route as UpdatePasswordRouteImport } from './routes/update-password'
 import { Route as TestDarkModeRouteImport } from './routes/test-dark-mode'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -18,7 +17,6 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as DashboardVerifyCodeRouteImport } from './routes/dashboard/verify-code'
 import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
 import { Route as DashboardCurriculumsRouteImport } from './routes/dashboard/curriculums'
 import { Route as DashboardCollectionsRouteImport } from './routes/dashboard/collections'
@@ -37,11 +35,6 @@ import { Route as DashboardCollectionsCollectionIdEditRouteImport } from './rout
 import { Route as DashboardCurriculumsCurriculumIdLevelsNewRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/new'
 import { Route as DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
 
-const VerifyCodeRoute = VerifyCodeRouteImport.update({
-  id: '/verify-code',
-  path: '/verify-code',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const UpdatePasswordRoute = UpdatePasswordRouteImport.update({
   id: '/update-password',
   path: '/update-password',
@@ -80,11 +73,6 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardVerifyCodeRoute = DashboardVerifyCodeRouteImport.update({
-  id: '/verify-code',
-  path: '/verify-code',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
@@ -191,12 +179,10 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/verify-code': typeof DashboardVerifyCodeRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
@@ -219,10 +205,8 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/verify-code': typeof DashboardVerifyCodeRoute
   '/dashboard': typeof DashboardIndexRoute
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
   '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
@@ -245,12 +229,10 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/verify-code': typeof VerifyCodeRoute
   '/dashboard/admin-users': typeof DashboardAdminUsersRoute
   '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/verify-code': typeof DashboardVerifyCodeRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
   '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
@@ -276,12 +258,10 @@ export interface FileRouteTypes {
     | '/register'
     | '/test-dark-mode'
     | '/update-password'
-    | '/verify-code'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
     | '/dashboard/settings'
-    | '/dashboard/verify-code'
     | '/dashboard/'
     | '/dashboard/collections/$collectionId'
     | '/dashboard/collections/new'
@@ -304,10 +284,8 @@ export interface FileRouteTypes {
     | '/register'
     | '/test-dark-mode'
     | '/update-password'
-    | '/verify-code'
     | '/dashboard/admin-users'
     | '/dashboard/settings'
-    | '/dashboard/verify-code'
     | '/dashboard'
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/new'
@@ -329,12 +307,10 @@ export interface FileRouteTypes {
     | '/register'
     | '/test-dark-mode'
     | '/update-password'
-    | '/verify-code'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
     | '/dashboard/settings'
-    | '/dashboard/verify-code'
     | '/dashboard/'
     | '/dashboard/collections/$collectionId'
     | '/dashboard/collections/new'
@@ -359,19 +335,11 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   TestDarkModeRoute: typeof TestDarkModeRoute
   UpdatePasswordRoute: typeof UpdatePasswordRoute
-  VerifyCodeRoute: typeof VerifyCodeRoute
   ShareCollectionsTokenRoute: typeof ShareCollectionsTokenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/verify-code': {
-      id: '/verify-code'
-      path: '/verify-code'
-      fullPath: '/verify-code'
-      preLoaderRoute: typeof VerifyCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/update-password': {
       id: '/update-password'
       path: '/update-password'
@@ -426,13 +394,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/verify-code': {
-      id: '/dashboard/verify-code'
-      path: '/verify-code'
-      fullPath: '/dashboard/verify-code'
-      preLoaderRoute: typeof DashboardVerifyCodeRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/settings': {
@@ -636,7 +597,6 @@ interface DashboardRouteChildren {
   DashboardCollectionsRoute: typeof DashboardCollectionsRouteWithChildren
   DashboardCurriculumsRoute: typeof DashboardCurriculumsRouteWithChildren
   DashboardSettingsRoute: typeof DashboardSettingsRoute
-  DashboardVerifyCodeRoute: typeof DashboardVerifyCodeRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
@@ -645,7 +605,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCollectionsRoute: DashboardCollectionsRouteWithChildren,
   DashboardCurriculumsRoute: DashboardCurriculumsRouteWithChildren,
   DashboardSettingsRoute: DashboardSettingsRoute,
-  DashboardVerifyCodeRoute: DashboardVerifyCodeRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 
@@ -661,7 +620,6 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   TestDarkModeRoute: TestDarkModeRoute,
   UpdatePasswordRoute: UpdatePasswordRoute,
-  VerifyCodeRoute: VerifyCodeRoute,
   ShareCollectionsTokenRoute: ShareCollectionsTokenRoute,
 }
 export const routeTree = rootRouteImport

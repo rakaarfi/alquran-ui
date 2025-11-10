@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import type { Collection, VerseDetail } from '@/types/api'
+import { publicFetch } from '@/api/client'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { CopyIcon, CheckIcon } from 'lucide-react'
@@ -12,15 +13,7 @@ export const Route = createFileRoute('/share/collections/$token')({
 })
 
 const getSharedCollection = async (token: string): Promise<Collection> => {
-  const { t } = useTranslation();
-  const res = await fetch(`http://localhost:3000/public/collections/${token}`)
-  if (!res.ok) {
-    if (res.status === 404) {
-      throw new Error(t('sharedCollectionPage.notFound'));
-    }
-    throw new Error(t('sharedCollectionPage.fetchFailed'));
-  }
-  return res.json()
+  return publicFetch(`/collections/${token}`, {}, true)
 }
 
 function SharedVerseCard({ verse }: { verse: VerseDetail }) {

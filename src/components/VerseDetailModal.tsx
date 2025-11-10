@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { authenticatedFetch } from '@/api/client'
+import { authenticatedFetch, publicFetch } from '@/api/client'
 import type { VerseDetail } from '@/types/api'
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -13,9 +13,7 @@ interface VerseDetailModalProps {
 }
 
 const getVerseDetails = (id: number): Promise<VerseDetail> => {
-  return fetch(`http://localhost:3000/api/v1/verses/${id}`).then((res) =>
-    res.json(),
-  )
+  return publicFetch(`/verses/${id}`)
 }
 
 export default function VerseDetailModal({ verseId }: VerseDetailModalProps) {

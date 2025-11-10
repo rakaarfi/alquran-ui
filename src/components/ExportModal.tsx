@@ -14,7 +14,7 @@ import { Switch } from '@/components/ui/switch'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { authenticatedFetch } from '@/api/client'
+import { authenticatedFetch, authenticatedFetchBlob } from '@/api/client'
 import type { Collection, VerseDetail } from '@/types/api'
 import { toast } from 'sonner'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -363,25 +363,10 @@ type ExportOptions = {
 
 // Fungsi fetch yang disederhanakan
 const fetchPdfBlob = async (collectionId: number, options: ExportOptions) => {
-  const response = await fetch(
-    `http://localhost:3000/api/v1/collections/${collectionId}/export`,
-    {
-      method: 'POST',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(options),
-    },
-  )
-
-  if (!response.ok) {
-    const errorData = await response
-      .json()
-      .catch(() => ({ message: 'An unknown error occurred' }))
-    throw new Error(errorData.message || 'Failed to generate PDF')
-  }
-  return response.blob()
+  return authenticatedFetchBlob(`/collections/${collectionId}/export`, {
+    method: 'POST',
+    body: JSON.stringify(options),
+  })
 }
 
 export function ExportModal({

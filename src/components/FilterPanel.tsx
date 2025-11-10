@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState, useMemo, useEffect } from 'react'
 import type { RuleGroup } from '@/types/api'
+import { publicFetch } from '@/api/client'
 import {
   Accordion,
   AccordionContent,
@@ -25,19 +26,11 @@ interface TajwidRule {
 }
 
 async function fetchRuleGroups(): Promise<RuleGroup[]> {
-  const res = await fetch('http://localhost:3000/api/v1/rule_groups')
-  if (!res.ok) {
-    throw new Error('Failed to fetch rule groups')
-  }
-  return res.json()
+  return publicFetch('/rule_groups')
 }
 
 async function fetchAllRules(): Promise<TajwidRule[]> {
-  const res = await fetch('http://localhost:3000/api/v1/rules')
-  if (!res.ok) {
-    throw new Error('Failed to fetch all rules')
-  }
-  return res.json()
+  return publicFetch('/rules')
 }
 
 interface FilterPanelProps {

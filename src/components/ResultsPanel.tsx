@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { PaginatedApiResponse, Collection, RuleGroup } from '@/types/api'
+import { publicFetch } from '@/api/client'
 import VerseCard from './VerseCard'
 import VerseCardSkeleton from './VerseCardSkeleton'
 import EmptyState from './EmptyState'
@@ -37,9 +38,7 @@ interface ResultsPanelProps {
 }
 
 async function fetchRuleGroups(): Promise<RuleGroup[]> {
-  const res = await fetch('http://localhost:3000/api/v1/rule_groups')
-  if (!res.ok) { throw new Error('Failed to fetch rule groups') }
-  return res.json()
+  return publicFetch('/rule_groups')
 }
 
 async function fetchFilteredVerses({
@@ -67,13 +66,7 @@ async function fetchFilteredVerses({
   params.append('page', currentPage.toString())
   params.append('limit', '10')
 
-  const res = await fetch(
-    `http://localhost:3000/api/v1/filter?${params.toString()}`,
-  )
-  if (!res.ok) {
-    throw new Error('Network response was not ok')
-  }
-  return res.json()
+  return publicFetch(`/filter?${params.toString()}`)
 }
 
 export default function ResultsPanel({
