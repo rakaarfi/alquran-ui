@@ -14,7 +14,7 @@ export function FeatureCard({ icon: Icon, title, description }: FeatureCardProps
         <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 mb-4">
           <Icon className="h-6 w-6 text-primary" />
         </div>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className='font-heading'>{title}</CardTitle>
         <CardDescription className="pt-2">{description}</CardDescription>
       </CardHeader>
     </Card>

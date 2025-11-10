@@ -28,8 +28,12 @@ const config = {
     },
     extend: {
       fontFamily: {
+        // NOTE: These fonts are also manually defined in src/styles.css
+        // as a workaround for a Tailwind JIT generation issue.
+        // To change a font, update it in BOTH places.
         sans: ['Inter', ...defaultTheme.fontFamily.sans],
         arabic: [`"${arabicFontName}"`, ...defaultTheme.fontFamily.serif],
+        heading: ['Parkinsans', ...defaultTheme.fontFamily.sans],
       },
     },
   },

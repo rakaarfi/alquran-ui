@@ -26,7 +26,7 @@ function LandingPage() {
       {/* Hero Section */}
       <section className="py-24 sm:py-32">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
             {t('landing.hero.title')}
           </h1>
           <p className="mt-6 text-lg max-w-2xl mx-auto text-muted-foreground">
@@ -46,7 +46,7 @@ function LandingPage() {
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-3xl font-bold tracking-tight font-heading">
               {t('landing.features.title')}
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
@@ -77,7 +77,7 @@ function LandingPage() {
       <section className="py-20">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-3xl font-bold tracking-tight font-heading">
               {t('landing.faq.title')}
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
@@ -98,7 +98,7 @@ function LandingPage() {
       {/* Donation Section */}
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-3xl font-bold tracking-tight font-heading">
             {t('landing.donation.title')}
           </h2>
           <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
