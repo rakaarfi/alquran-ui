@@ -7,21 +7,19 @@ RUN bun install --frozen-lockfile
 COPY . .
 RUN bun run build
 
-# --- STAGE 2: FINAL ---
-FROM nginx:alpine
+# --- STAGE 2: PRODUCTION ---
+FROM node:20-alpine
+WORKDIR /app
 
-# Hapus semua file default dari direktori Nginx
-RUN rm -rf /usr/share/nginx/html/*
+# Copy package files and install production dependencies only
+COPY package.json bun.lock ./
+RUN npm install -g bun && bun install --frozen-lockfile --production
 
-# Salin hasil build dari stage 'builder'
-COPY --from=builder /app/dist/client /usr/share/nginx/html
+# Copy built application from builder stage
+COPY --from=builder /app/dist ./dist
 
-# PERBAIKAN KUNCI: Ubah kepemilikan file yang disalin ke user 'nginx'
-# -R berarti rekursif (untuk semua file dan subdirektori)
-RUN chown -R nginx:nginx /usr/share/nginx/html
+# Expose port 3000 (TanStack Start default)
+EXPOSE 3000
 
-# Salin konfigurasi Nginx kustom kita
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+# Start the Node.js server
+CMD ["bun", "run", "start"]
