@@ -85,13 +85,26 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 h-16 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b flex items-center p-4 z-50">
       <div className="container mx-auto flex justify-between items-center">
-        <Link to="/app" className="text-xl font-bold font-heading">
-          {t('appName')}
+        <Link to="/app" className="flex items-center">
+          {/* Logo untuk Dark Mode */}
+          <img
+            src="/logo-white.png"
+            alt={t('appName')}
+            className="h-8 hidden dark:block"
+          />
+          {/* Logo untuk Light Mode */}
+          <img
+            src="/logo-color.png"
+            alt={t('appName')}
+            className="h-8 block dark:hidden"
+          />
         </Link>
         <div className="flex items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <div className="flex items-center gap-4">{renderAuthStatus()}</div>
+          <div className="flex items-center gap-4">
+            {renderAuthStatus()}
+          </div>
         </div>
       </div>
     </header>

@@ -58,6 +58,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 function AppShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isSharePage = pathname.startsWith('/share')
+  const isLandingPage = pathname === '/'
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -65,7 +66,8 @@ function AppShell() {
       <main className={`flex-grow ${!isSharePage ? 'pt-16' : ''}`}>
         <Outlet />
       </main>
-      {!isSharePage && <Footer />}
+      {/* Footer sekarang hanya muncul jika BUKAN landing page DAN BUKAN share page */}
+      {!isLandingPage && !isSharePage && <Footer />}
       <Toaster />
     </div>
   )
@@ -78,9 +80,6 @@ function RootComponent() {
     <html suppressHydrationWarning>
       <head>
         <HeadContent />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body>
         <Suspense fallback={<div>{t('common.loading')}</div>}>
