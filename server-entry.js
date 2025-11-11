@@ -46,6 +46,26 @@ const server = createServer(async (req, res) => {
         console.error('Static file not found:', url.pathname)
       }
     }
+    
+    // Serve static files from public folder (fonts, images, etc)
+    if (url.pathname.startsWith('/fonts/') || 
+        url.pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp|ttf|woff|woff2|eot)$/)) {
+      try {
+        const filePath = join(process.cwd(), 'dist/client', url.pathname)
+        const content = await readFile(filePath)
+        const ext = extname(filePath)
+        const mimeType = MIME_TYPES[ext] || 'application/octet-stream'
+        
+        res.statusCode = 200
+        res.setHeader('Content-Type', mimeType)
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        res.end(content)
+        return
+      } catch (err) {
+        // File not found, continue to TanStack handler
+        console.error('Public file not found:', url.pathname)
+      }
+    }
 
     // Handle through TanStack Start
     const request = new Request(new URL(req.url || '/', `http://${req.headers.host}`), {
