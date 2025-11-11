@@ -8,7 +8,7 @@ RUN npm install -g bun
 WORKDIR /app
 
 # Salin file package.json dan bun.lockb untuk caching dependensi
-COPY package.json bun.lockb ./
+COPY package.json bun.lock ./
 RUN bun install
 
 # Salin sisa kode aplikasi
