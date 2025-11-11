@@ -7,29 +7,33 @@ RUN npm install -g bun
 
 WORKDIR /app
 
-# Salin file package.json dan bun.lockb untuk caching dependensi
+# Salin file package.json dan bun.lock untuk caching dependensi
 COPY package.json bun.lock ./
-RUN bun install
+
+# --frozen-lockfile memastikan instalasi sesuai dengan lockfile
+RUN bun install --frozen-lockfile
 
 # Salin sisa kode aplikasi
 COPY . .
 
-# Jalankan perintah build dengan variabel lingkungan
-# (Variabel VITE_* akan diinjeksikan oleh Coolify di sini)
+# Jalankan perintah build
 RUN bun run build
 
 # --- STAGE 2: FINAL ---
-# Menggunakan image Nginx yang sangat ringan
-FROM nginx:alpine
+# Mulai dari image Node yang sama, tapi lebih kecil
+FROM node:20-alpine
 
-# Salin hasil build dari stage 'builder' ke direktori default Nginx
-COPY --from=builder /app/dist /usr/share/nginx/html
+WORKDIR /app
 
-# Salin konfigurasi Nginx kustom kita
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Salin dependensi produksi dan hasil build dari stage pertama
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+COPY package.json .
 
-# Expose port 80 (port default Nginx)
-EXPOSE 80
+# Expose port yang akan digunakan oleh vite preview
+# Coolify akan secara otomatis memetakan port 80 ke port ini.
+EXPOSE 4173
 
-# Perintah default untuk menjalankan Nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Perintah untuk menjalankan server preview Vite.
+# --host 0.0.0.0 penting agar bisa diakses dari luar kontainer.
+CMD ["bun", "run", "serve", "--host", "0.0.0.0"]
