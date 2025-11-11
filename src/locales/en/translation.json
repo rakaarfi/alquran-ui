@@ -6,19 +6,27 @@
       "cta": "Open Filter Tool"
     },
     "features": {
-      "title": "A Powerful Workflow for Quranic Education",
-      "subtitle": "From discovery to delivery, everything you need to prepare your lessons.",
+      "title": "A Seamless Workflow, From Search to Share",
       "filter": {
+        "badge": "Step 1: Find",
         "title": "Advanced Tajwid Filter",
-        "description": "Combine multiple Tajwid rules with include/exclude logic to find the exact examples you need for your class."
+        "description": "Combine multiple Tajwid rules with include/exclude logic to find the exact examples you need for your class.",
+        "point1": "Mix and match dozens of specific Tajwid rules.",
+        "point2": "Use powerful group filters like 'any Idghaam' or 'any Madd Lazim'."
       },
       "collections": {
+        "badge": "Step 2: Organize & Prepare",
         "title": "Custom Collections",
         "description": "Group and save verses into custom collections. Organize your findings by topic, student level, or lesson plan."
       },
       "export": {
         "title": "Export to PDF",
         "description": "Generate clean, professional PDF documents from your collections, ready to be shared with your students."
+      },
+      "share": {
+        "badge": "Step 3: Share",
+        "title": "Share with a Public Link",
+        "description": "Instantly share your curated collections with students or colleagues. A single link gives them access to a clean, focused view of the verses you have prepared, perfect for digital learning and review."
       }
     },
     "faq": {
@@ -36,6 +44,10 @@
         {
           "question": "How can I support this project?",
           "answer": "This project is a labor of love and is maintained through voluntary donations. If you find this tool useful, please consider supporting its development and server costs through our Saweria page. Every contribution, big or small, is greatly appreciated and helps keep the service running."
+        },
+        {
+          "question": "How can I provide feedback or report a bug?",
+          "answer": "We would love to hear from you! For any feedback, suggestions, or bug reports, please send an email to help@tajweedly.app. Your input is valuable in helping us improve the application."
         }
       ]
     },

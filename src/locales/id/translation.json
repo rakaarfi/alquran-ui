@@ -6,19 +6,27 @@
       "cta": "Buka Alat Filter"
     },
     "features": {
-      "title": "Alur Kerja yang Efektif untuk Pendidikan Al-Quran",
-      "subtitle": "Dari penemuan hingga penyampaian, semua yang Anda butuhkan untuk menyiapkan pelajaran.",
+      "title": "Alur Kerja yang Mulus, dari Pencarian hingga Berbagi",
       "filter": {
+        "badge": "Langkah 1: Temukan",
         "title": "Filter Tajwid Canggih",
-        "description": "Gabungkan beberapa aturan Tajwid dengan logika sertakan/kecualikan untuk menemukan contoh persis yang Anda butuhkan untuk kelas Anda."
+        "description": "Gabungkan beberapa aturan Tajwid dengan logika sertakan/kecualikan untuk menemukan contoh persis yang Anda butuhkan untuk kelas Anda.",
+        "point1": "Kombinasikan puluhan aturan Tajwid yang spesifik.",
+        "point2": "Gunakan filter grup yang kuat seperti 'semua jenis Idghaam' atau 'semua jenis Madd Lazim'."
       },
       "collections": {
+        "badge": "Langkah 2: Atur & Siapkan",
         "title": "Koleksi Kustom",
         "description": "Kelompokkan dan simpan ayat ke dalam koleksi khusus. Atur temuan Anda berdasarkan topik, level siswa, atau rencana pelajaran."
       },
       "export": {
         "title": "Ekspor ke PDF",
         "description": "Hasilkan dokumen PDF yang rapi dan profesional dari koleksi Anda, siap untuk dibagikan kepada siswa Anda."
+      },
+      "share": {
+        "badge": "Langkah 3: Bagikan",
+        "title": "Bagikan dengan Tautan Publik",
+        "description": "Bagikan koleksi pilihan Anda secara instan dengan siswa atau rekan kerja. Satu tautan memberi mereka akses ke tampilan ayat yang rapi dan terfokus, sempurna untuk pembelajaran dan ulasan digital."
       }
     },
     "faq": {
@@ -36,6 +44,10 @@
         {
           "question": "Bagaimana saya bisa mendukung proyek ini?",
           "answer": "Proyek ini adalah hasil kerja keras yang didasari kecintaan dan dikelola melalui donasi sukarela. Jika Anda merasa alat ini bermanfaat, mohon pertimbangkan untuk mendukung biaya pengembangan dan server melalui halaman Saweria kami. Setiap kontribusi, besar atau kecil, sangat kami hargai dan membantu layanan ini tetap berjalan."
+        },
+        {
+          "question": "Bagaimana cara memberikan masukan atau melaporkan bug?",
+          "answer": "Kami sangat ingin mendengar dari Anda! Untuk setiap masukan, saran, atau laporan bug, silakan kirim email ke help@tajweedly.app. Input Anda sangat berharga untuk membantu kami meningkatkan aplikasi."
         }
       ]
     },

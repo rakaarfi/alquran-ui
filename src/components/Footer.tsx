@@ -20,6 +20,9 @@ export default function Footer() {
         >
           Support the project via Saweria
         </a>
+        <div className="mt-4">
+          <a href="mailto:help@tajweedly.app" className="text-sm text-muted-foreground hover:text-foreground underline">Contact for Feedback or Support</a>
+        </div>
         <p className="text-sm text-muted-foreground mt-4">
           &copy; {currentYear} Al-Quran Tajwid Filter. All Rights Reserved.
         </p>
