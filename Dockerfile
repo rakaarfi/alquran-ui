@@ -18,11 +18,16 @@ RUN npm install -g bun && bun install --frozen-lockfile
 # Copy built application from builder stage
 COPY --from=builder /app/dist ./dist
 
+# Copy startup script
+COPY start-server.sh ./
+RUN chmod +x start-server.sh
+
 # Set NODE_ENV to production
 ENV NODE_ENV=production
+ENV PORT=3000
 
-# Expose port 3000 (TanStack Start default)
+# Expose port 3000 (can be overridden by PORT env var)
 EXPOSE 3000
 
 # Start the Node.js server
-CMD ["bun", "run", "start"]
+CMD ["./start-server.sh"]
