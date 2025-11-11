@@ -13,7 +13,7 @@ export default function Footer() {
           </p>
         </div>
         <a
-          href="https://saweria.co/rakaarfi"
+          href="https://saweria.co/tajweedly"
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-blue-600 hover:underline"
