@@ -24,10 +24,10 @@ RUN chmod +x start-server.sh
 
 # Set NODE_ENV to production
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV PORT=5173
 
-# Expose port 3000 (can be overridden by PORT env var)
-EXPOSE 3000
+# Expose port 5173 (to avoid conflict with backend on 3000)
+EXPOSE 5173
 
 # Start the Node.js server
 CMD ["./start-server.sh"]

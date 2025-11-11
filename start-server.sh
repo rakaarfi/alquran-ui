@@ -2,9 +2,8 @@
 set -e
 
 # TanStack Start listens on PORT environment variable
-# Coolify sets PORT=80, but we need to map it to 3000 internally
-# So we override it here to use 3000, and Coolify will handle the external mapping
-export PORT=3000
+# Using port 5173 to avoid conflict with backend-go on port 3000
+export PORT=5173
 
 echo "Starting TanStack Start server on port $PORT"
 
