@@ -18,6 +18,8 @@ import { PasswordInput } from '@/components/ui/PasswordInput'
 import GoogleIcon from '@/components/ui/GoogleIcon'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
+import Turnstile from 'react-turnstile'
+import { env } from '@/config/env'
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
@@ -32,9 +34,10 @@ function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
 
   useEffect(() => {
-    if (session) {
+    if (session && !session.isPlaceholder) {
       navigate({ to: '/dashboard', replace: true })
     }
   }, [session, navigate])
@@ -46,19 +49,21 @@ function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
+      options: {
+        captchaToken: captchaToken || undefined,
+      },
     })
     setLoading(false)
+
     if (error) {
-      // Check if error is due to unverified email
-      if (error.message.includes('Email not confirmed') || 
-          error.message.includes('not confirmed') ||
-          error.message.includes('confirm your email')) {
-        // Create placeholder session for unverified user
+      const errorMsg = error.message.toLowerCase()
+      if (errorMsg.includes('email not confirmed')) {
         setUnverifiedSession(email)
         navigate({ to: '/dashboard' })
         return
       }
       setError(error.message)
+      setCaptchaToken(null)
     }
   }
 
@@ -68,7 +73,9 @@ function LoginPage() {
       provider: 'google',
     })
     if (error) {
-      toast.error(t('loginPage.toast.googleFailed'), { description: error.message })
+      toast.error(t('loginPage.toast.googleFailed'), {
+        description: error.message,
+      })
       setGoogleLoading(false)
     }
   }
@@ -78,9 +85,7 @@ function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>{t('loginPage.title')}</CardTitle>
-          <CardDescription>
-            {t('loginPage.description')}
-          </CardDescription>
+          <CardDescription>{t('loginPage.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Button
@@ -137,13 +142,25 @@ function LoginPage() {
                 disabled={loading || googleLoading}
               />
             </div>
+
+            <div className="flex justify-center">
+              <Turnstile
+                sitekey={env.turnstile.siteKey}
+                onVerify={(token: string) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken(null)}
+                key={error ? captchaToken : 'ok'}
+              />
+            </div>
+
             <Button
               type="submit"
               className="w-full"
-              disabled={loading || googleLoading}
+              disabled={loading || googleLoading || !captchaToken}
             >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {loading ? t('loginPage.loggingIn') : t('loginPage.loginWithEmail')}
+              {loading
+                ? t('loginPage.loggingIn')
+                : t('loginPage.loginWithEmail')}
             </Button>
           </form>
         </CardContent>
