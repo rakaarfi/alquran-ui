@@ -11,12 +11,15 @@ RUN bun run build
 FROM node:20-alpine
 WORKDIR /app
 
-# Copy package files and install production dependencies only
+# Copy package files and install ALL dependencies (TanStack Start needs them at runtime)
 COPY package.json bun.lock ./
-RUN npm install -g bun && bun install --frozen-lockfile --production
+RUN npm install -g bun && bun install --frozen-lockfile
 
 # Copy built application from builder stage
 COPY --from=builder /app/dist ./dist
+
+# Set NODE_ENV to production
+ENV NODE_ENV=production
 
 # Expose port 3000 (TanStack Start default)
 EXPOSE 3000
