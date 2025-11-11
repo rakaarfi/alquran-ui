@@ -18,6 +18,8 @@ import { PasswordInput } from '@/components/ui/PasswordInput'
 import GoogleIcon from '@/components/ui/GoogleIcon'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
+import Turnstile from 'react-turnstile'
+import { env } from '@/config/env'
 
 export const Route = createFileRoute('/register')({
   component: RegisterPage,
@@ -26,7 +28,6 @@ export const Route = createFileRoute('/register')({
 function RegisterPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  // Ambil setUnverifiedSession dari useAuth
   const { session, setUnverifiedSession } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -34,9 +35,9 @@ function RegisterPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
 
   useEffect(() => {
-    // Redirect jika sudah ada sesi asli (bukan placeholder)
     if (session && !session.isPlaceholder) {
       navigate({ to: '/dashboard', replace: true })
     }
@@ -52,15 +53,21 @@ function RegisterPage() {
 
     setError(null)
     setLoading(true)
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        captchaToken: captchaToken || undefined,
+      },
     })
+
     setLoading(false)
     if (error) {
       setError(error.message)
+      // Reset captcha dengan mengubah key, ini cara yang lebih andal
+      setCaptchaToken(null)
     } else {
-      // --- PERUBAHAN KUNCI ---
       // 1. Set sesi sementara
       setUnverifiedSession(email)
       // 2. Arahkan ke dashboard
@@ -157,10 +164,21 @@ function RegisterPage() {
                 disabled={loading || googleLoading}
               />
             </div>
+
+            <div className="flex justify-center">
+              <Turnstile
+                sitekey={env.turnstile.siteKey}
+                onVerify={(token: string) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken(null)}
+                // Menambahkan key untuk me-reset widget saat error
+                key={error ? captchaToken : 'ok'}
+              />
+            </div>
+
             <Button
               type="submit"
               className="w-full"
-              disabled={loading || googleLoading}
+              disabled={loading || googleLoading || !captchaToken}
             >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {loading

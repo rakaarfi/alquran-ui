@@ -8,6 +8,7 @@ const requiredEnvVars = {
   VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL,
   VITE_SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY,
   VITE_API_BASE_URL: import.meta.env.VITE_API_BASE_URL,
+  VITE_TURNSTILE_SITE_KEY: import.meta.env.VITE_TURNSTILE_SITE_KEY,
 }
 
 // Check for missing required variables
@@ -38,6 +39,11 @@ export const env = {
   // Frontend Configuration
   app: {
     url: import.meta.env.VITE_APP_URL || 'http://localhost:5173',
+  },
+  
+  // Turnstile Configuration
+  turnstile: {
+    siteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY as string,
   },
 
   // Helper to check if we're in development mode
