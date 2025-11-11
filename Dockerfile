@@ -10,11 +10,9 @@ RUN bun run build
 # --- STAGE 2: FINAL ---
 FROM nginx:alpine
 
-# Salin hasil build dari stage 'builder'
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# LANGKAH DEBUG: Cetak isi direktori target untuk verifikasi di log build
-RUN ls -laR /usr/share/nginx/html
+# PERBAIKAN KUNCI: Salin HANYA isi dari subdirektori 'dist/client'
+# Titik (.) di akhir berarti "salin isi dari direktori sumber ke direktori tujuan saat ini".
+COPY --from=builder /app/dist/client/. /usr/share/nginx/html
 
 # Salin konfigurasi Nginx kustom kita
 COPY nginx.conf /etc/nginx/conf.d/default.conf
