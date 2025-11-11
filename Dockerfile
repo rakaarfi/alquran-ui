@@ -10,9 +10,11 @@ RUN bun run build
 # --- STAGE 2: FINAL ---
 FROM nginx:alpine
 
-# PERBAIKAN KUNCI: Salin HANYA isi dari subdirektori 'dist/client'
-# Titik (.) di akhir berarti "salin isi dari direktori sumber ke direktori tujuan saat ini".
-COPY --from=builder /app/dist/client/. /usr/share/nginx/html
+# PERBAIKAN KUNCI #1: Hapus semua file default dari direktori Nginx
+RUN rm -rf /usr/share/nginx/html/*
+
+# PERBAIKAN KUNCI #2: Salin isi dari subdirektori 'dist/client' ke direktori yang sekarang sudah kosong
+COPY --from=builder /app/dist/client /usr/share/nginx/html
 
 # Salin konfigurasi Nginx kustom kita
 COPY nginx.conf /etc/nginx/conf.d/default.conf
