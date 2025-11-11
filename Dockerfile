@@ -18,7 +18,8 @@ RUN npm install -g bun && bun install --frozen-lockfile
 # Copy built application from builder stage
 COPY --from=builder /app/dist ./dist
 
-# Copy startup script
+# Copy server entry point and startup script
+COPY server-entry.js ./
 COPY start-server.sh ./
 RUN chmod +x start-server.sh
 
