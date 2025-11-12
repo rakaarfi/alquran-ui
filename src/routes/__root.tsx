@@ -17,6 +17,7 @@ import { ThemeProvider } from '@/components/ThemeProvider'
 import '../i18n'
 import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
+import { env } from '@/config/env'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
@@ -89,7 +90,7 @@ function RootComponent() {
             </AuthProvider>
           </ThemeProvider>
 
-          <TanStackDevtools
+          {env.isDev && <TanStackDevtools
             config={{ position: 'bottom-right' }}
             plugins={[
               {
@@ -98,7 +99,7 @@ function RootComponent() {
               },
               { ...TanStackQueryDevtools, name: t('devtools.query') },
             ]}
-          />
+          />}
           <ReactQueryDevtools buttonPosition="bottom-left" />
         </Suspense>
         <Scripts />
