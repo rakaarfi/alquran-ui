@@ -2,58 +2,58 @@
   "landing": {
     "hero": {
       "title": "Find Specific Quranic Verses, Instantly.",
-      "subtitle": "The ultimate tool for Quran teachers and advanced students. Effortlessly search for verses based on complex Tajwid rules to create targeted learning materials.",
-      "cta": "Open Filter Tool"
+      "subtitle": "The perfect sidekick for Quran teachers and dedicated students. Explore and search for verses effortlessly, based on any Tajwid rules—even the complex ones, so you can whip up precise learning materials in no time.",
+      "cta": "Try the Filter Tool"
     },
     "features": {
       "title": "A Seamless Workflow, From Search to Share",
       "filter": {
         "badge": "Step 1: Find",
         "title": "Advanced Tajwid Filter",
-        "description": "Combine multiple Tajwid rules with include/exclude logic to find the exact examples you need for your class.",
-        "point1": "Mix and match dozens of specific Tajwid rules.",
-        "point2": "Use powerful group filters like 'any Idghaam' or 'any Madd Lazim'."
+        "description": "Bundle up multiple Tajwid rules with flexible include/exclude options, making it a breeze to find just the right examples for your lesson.",
+        "point1": "Mix and blend dozens of Tajwid rules however you like.",
+        "point2": "Apply powerful group filters, like 'any Idghaam' or 'any Madd Lazim'."
       },
       "collections": {
-        "badge": "Step 2: Organize & Prepare",
+        "badge": "Step 2: Organize & Prep",
         "title": "Custom Collections",
-        "description": "Group and save verses into custom collections. Organize your findings by topic, student level, or lesson plan."
+        "description": "Make your own collections of verses, then sort them by topic, student level, or whatever fits your lesson plan best."
       },
       "export": {
         "title": "Export to PDF",
-        "description": "Generate clean, professional PDF documents from your collections, ready to be shared with your students."
+        "description": "Generate neat, professional-ready PDFs from your collections. Perfect for printing and sharing with your students."
       },
       "share": {
         "badge": "Step 3: Share",
         "title": "Share with a Public Link",
-        "description": "Instantly share your curated collections with students or colleagues. A single link gives them access to a clean, focused view of the verses you have prepared, perfect for digital learning and review."
+        "description": "Send your curated collections straight to your students or colleagues in one click. They get instant access to a clean, focused view—ideal for digital study sessions.."
       }
     },
     "faq": {
       "title": "Frequently Asked Questions",
-      "subtitle": "Have questions? We have answers. If you need more help, feel free to reach out.",
+      "subtitle": "Got something to ask? Check out our answers below! And if you need a hand, just drop us a message.",
       "items": [
         {
           "question": "Who is this application for?",
-          "answer": "This tool is primarily designed for Quran teachers, tahsin instructors, and advanced students who need to find specific examples of Tajwid rules for teaching, practice, or research. It helps bridge the gap between knowing a rule and finding multiple, clear examples of it in the Quran."
+          "answer": "This tool is especially for Quran educators, tahsin teachers, and learners who want to easily find examples of Tajwid rules. It’s your shortcut from knowing a rule to having a bunch of clear, practical examples from the Quran at your fingertips."
         },
         {
           "question": "Is this application really free?",
-          "answer": "Yes, all features of this application, including filtering, creating collections, and exporting to PDF, are completely free to use for all registered users. We believe that tools for learning the Quran should be accessible to everyone."
+          "answer": "Absolutely! Every feature—from filtering and making collections, to exporting PDFs—is 100% free for all registered users. We’re serious about making Quran study tools available to everyone, no catch."
         },
         {
           "question": "How can I support this project?",
-          "answer": "This project is a labor of love and is maintained through voluntary donations. If you find this tool useful, please consider supporting its development and server costs through our Saweria page. Every contribution, big or small, is greatly appreciated and helps keep the service running."
+          "answer": "This project is built on passion and runs thanks to voluntary donations. If you love using this tool, help us keep it alive by supporting through our Saweria page. Big or small, every bit counts and means so much!"
         },
         {
           "question": "How can I provide feedback or report a bug?",
-          "answer": "We would love to hear from you! For any feedback, suggestions, or bug reports, please send an email to help@tajweedly.app. Your input is valuable in helping us improve the application."
+          "answer": "We’re always eager to hear from you! Suggestions, feedback, or bug reports—just shoot us an email at help@tajweedly.app. You’re helping us make this app even better!"
         }
       ]
     },
     "donation": {
       "title": "Support the Project",
-      "subtitle": "If our tool has helped your teaching or learning journey, please consider making a donation. Your support helps cover server costs and fuels future development.",
+      "subtitle": "If our tool has helped your teaching or learning journey, please consider making a donation. Your support keeps the server running and helps us grow new features.",
       "cta": "Donate via Saweria"
     }
   },

@@ -2,7 +2,7 @@
   "landing": {
     "hero": {
       "title": "Temukan Ayat Al-Quran Spesifik, Seketika.",
-      "subtitle": "Alat esensial untuk guru Al-Quran dan pelajar tingkat lanjut. Cari ayat berdasarkan aturan Tajwid yang kompleks untuk membuat materi ajar yang terarah.",
+      "subtitle": "Solusi ideal bagi guru Al-Quran dan pelajar tingkat lanjut. Temukan ayat-ayat Al-Quran dengan mudah berdasarkan aturan Tajwid, termasuk yang kompleks, untuk menyusun materi pembelajaran yang efektif",
       "cta": "Buka Alat Filter"
     },
     "features": {
@@ -12,7 +12,7 @@
         "title": "Filter Tajwid Canggih",
         "description": "Gabungkan beberapa aturan Tajwid dengan logika sertakan/kecualikan untuk menemukan contoh persis yang Anda butuhkan untuk kelas Anda.",
         "point1": "Kombinasikan puluhan aturan Tajwid yang spesifik.",
-        "point2": "Gunakan filter grup yang kuat seperti 'semua jenis Idghaam' atau 'semua jenis Madd Lazim'."
+        "point2": "Gunakan filter grup seperti 'semua jenis Idghaam' atau 'semua jenis Madd Lazim' untuk hasil yang lebih praktis."
       },
       "collections": {
         "badge": "Langkah 2: Atur & Siapkan",
@@ -21,39 +21,39 @@
       },
       "export": {
         "title": "Ekspor ke PDF",
-        "description": "Hasilkan dokumen PDF yang rapi dan profesional dari koleksi Anda, siap untuk dibagikan kepada siswa Anda."
+        "description": "Buat dokumen PDF yang rapi dan profesional dari koleksi Anda, siap dibagikan kepada siswa."
       },
       "share": {
         "badge": "Langkah 3: Bagikan",
         "title": "Bagikan dengan Tautan Publik",
-        "description": "Bagikan koleksi pilihan Anda secara instan dengan siswa atau rekan kerja. Satu tautan memberi mereka akses ke tampilan ayat yang rapi dan terfokus, sempurna untuk pembelajaran dan ulasan digital."
+        "description": "Bagikan koleksi pilihan Anda secara praktis kepada siswa atau rekan kerja. Satu tautan memberikan akses ke tampilan ayat yang terorganisir dan fokus, cocok untuk pembelajaran digital."
       }
     },
     "faq": {
       "title": "Pertanyaan yang Sering Diajukan",
-      "subtitle": "Punya pertanyaan? Kami punya jawaban. Jika Anda butuh bantuan lebih lanjut, jangan ragu untuk menghubungi kami.",
+      "subtitle": "Jika Anda memiliki pertanyaan, berikut jawabannya. Untuk bantuan lebih lanjut, jangan ragu menghubungi kami.",
       "items": [
         {
           "question": "Untuk siapa aplikasi ini?",
-          "answer": "Alat ini dirancang terutama untuk para guru Al-Quran, pengajar tahsin, dan siswa tingkat lanjut yang perlu mencari contoh spesifik dari aturan Tajwid untuk pengajaran, latihan, atau penelitian. Ini membantu menjembatani kesenjangan antara mengetahui suatu aturan dan menemukan banyak contoh yang jelas di dalam Al-Quran."
+          "answer": "Alat ini dirancang terutama untuk guru Al-Quran, pengajar tahsin, dan pelajar tingkat lanjut yang membutuhkan contoh spesifik aturan Tajwid untuk proses pengajaran, latihan, maupun penelitian. Fitur ini membantu menjembatani kebutuhan antara memahami teori aturan dan menemukan banyak contoh konkret dalam Al-Quran."
         },
         {
           "question": "Apakah aplikasi ini benar-benar gratis?",
-          "answer": "Ya, semua fitur aplikasi ini, termasuk memfilter, membuat koleksi, dan mengekspor ke PDF, sepenuhnya gratis untuk digunakan oleh semua pengguna terdaftar. Kami percaya bahwa alat untuk mempelajari Al-Quran harus dapat diakses oleh semua orang."
+          "answer": "Seluruh fitur di aplikasi ini, mulai dari filter, pembuatan koleksi, hingga ekspor PDF, dapat digunakan secara gratis oleh semua pengguna terdaftar. Kami percaya akses belajar Al-Quran harus terbuka untuk semua."
         },
         {
           "question": "Bagaimana saya bisa mendukung proyek ini?",
-          "answer": "Proyek ini adalah hasil kerja keras yang didasari kecintaan dan dikelola melalui donasi sukarela. Jika Anda merasa alat ini bermanfaat, mohon pertimbangkan untuk mendukung biaya pengembangan dan server melalui halaman Saweria kami. Setiap kontribusi, besar atau kecil, sangat kami hargai dan membantu layanan ini tetap berjalan."
+          "answer": "royek ini dijalankan dengan semangat dan didukung oleh donasi sukarela. Jika Anda merasa aplikasi ini bermanfaat, silakan dukung pengembangan dan biaya server melalui halaman Saweria kami. Setiap kontribusi sangat berarti untuk kelangsungan layanan ini."
         },
         {
           "question": "Bagaimana cara memberikan masukan atau melaporkan bug?",
-          "answer": "Kami sangat ingin mendengar dari Anda! Untuk setiap masukan, saran, atau laporan bug, silakan kirim email ke help@tajweedly.app. Input Anda sangat berharga untuk membantu kami meningkatkan aplikasi."
+          "answer": "Kami sangat menghargai setiap masukan. Untuk saran, kritik, atau laporan bug, Anda dapat mengirim email ke help@tajweedly.app. Setiap masukan Anda membantu kami memperbaiki aplikasi."
         }
       ]
     },
     "donation": {
       "title": "Dukung Proyek Ini",
-      "subtitle": "Jika alat kami telah membantu perjalanan mengajar atau belajar Anda, mohon pertimbangkan untuk memberikan donasi. Dukungan Anda membantu menutupi biaya server dan mendorong pengembangan di masa depan.",
+      "subtitle": "Jika aplikasi ini telah membantu kegiatan belajar atau mengajar Anda, pertimbangkan untuk berdonasi. Dukungan Anda membantu biaya server dan pengembangan fitur selanjutnya.",
       "cta": "Donasi via Saweria"
     }
   },
