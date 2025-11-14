@@ -1,4 +1,8 @@
 {
+  "legal": {
+    "terms": { "title": "Ketentuan Layanan" },
+    "privacy": { "title": "Kebijakan Privasi" }
+  },
   "landing": {
     "hero": {
       "title": "Temukan Ayat Al-Quran Spesifik, Seketika.",

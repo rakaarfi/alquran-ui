@@ -228,3 +228,18 @@ Untuk mencoba font Arab baru:
     line-height: 2.8;
   }
 }
+
+/* Custom Styles for Legals Page Content */
+@layer components {
+    .prose {
+      /* 1. Paksa SEMUA link di dalam .prose untuk menggunakan warna primary */
+      a {
+        @apply text-primary hover:underline;
+      }
+
+    /* 2. Hapus background putih dari elemen list di Prohibited Activities */
+    li span[style*='background-color: rgb(255, 255, 255)'] {
+      background-color: transparent !important;
+    }
+  }
+}

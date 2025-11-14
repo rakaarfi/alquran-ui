@@ -165,6 +165,10 @@ function RegisterPage() {
               />
             </div>
 
+            <p className="px-8 text-center text-sm text-muted-foreground">
+              By clicking register, you agree to our{' '}
+              <Link to="/terms" target="_blank" className="underline underline-offset-4 hover:text-primary">Terms & Privacy Policy</Link>.
+            </p>
             <div className="flex justify-center">
               <Turnstile
                 sitekey={env.turnstile.siteKey}

@@ -1,4 +1,8 @@
 {
+  "legal": {
+    "terms": { "title": "Terms of Service" },
+    "privacy": { "title": "Privacy Policy" }
+  },
   "landing": {
     "hero": {
       "title": "Find Specific Quranic Verses, Instantly.",

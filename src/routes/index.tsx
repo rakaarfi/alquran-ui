@@ -139,13 +139,10 @@ function LandingFooter() {
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} {t('appName')}. All Rights Reserved.
         </p>
-        <div className="mt-4">
-          <a
-            href="mailto:help@tajweedly.app"
-            className="text-sm text-muted-foreground hover:text-foreground underline"
-          >
-            Contact Us
-          </a>
+        <div className="mt-4 flex justify-center items-center space-x-4">
+          <Link to="/terms" target="_blank" className="text-sm text-muted-foreground hover:text-foreground underline">Terms & Privacy</Link>
+          <span className="text-muted-foreground">•</span>
+          <a href="mailto:help@tajweedly.app" className="text-sm text-muted-foreground hover:text-foreground underline">Contact Us</a>
         </div>
       </div>
     </footer>
