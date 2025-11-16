@@ -3,7 +3,6 @@ import type { LearningUnit, Collection } from '@/types/api'
 import { Button } from '@/components/ui/button'
 import { Link } from '@tanstack/react-router'
 import StagingVerseCard from './StagingVerseCard'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import {
   PackageOpenIcon,
   PlusCircle,
@@ -118,8 +117,8 @@ export default function StagingArea({
 
   return (
     <>
-    <aside className="fixed right-0 top-16 w-[420px] h-[calc(100vh-4rem)] border-l bg-muted/30 flex flex-col shrink-0 overflow-y-auto z-10">
-      <div className="p-4 border-b flex justify-between items-center">
+    <aside className="fixed right-0 top-16 w-[420px] h-[calc(100vh-4rem)] border-l bg-muted/30 flex flex-col shrink-0 z-10">
+      <div className="shrink-0 p-4 border-b flex justify-between items-center">
         <h3 className="text-lg font-bold">
           {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
         </h3>
@@ -133,7 +132,7 @@ export default function StagingArea({
 
       {hasItems ? (
         <>
-          <ScrollArea className="flex-grow p-4">
+          <div className="flex-grow overflow-y-auto p-4">
             <div className="space-y-3">
               {stagedVerses.map((verse) => (
                 <StagingVerseCard
@@ -143,7 +142,7 @@ export default function StagingArea({
                 />
               ))}
             </div>
-          </ScrollArea>
+          </div>
           {session ? (
             <div className="shrink-0 p-4 border-t space-y-2 bg-background">
               <p className="text-xs text-muted-foreground text-center mb-2">
