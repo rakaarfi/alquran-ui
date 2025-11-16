@@ -379,7 +379,18 @@
     "title": "Aturan Tajwid",
     "searchPlaceholder": "Cari nama aturan...",
     "others": "Lain-lain",
-    "noResults": "Aturan tidak ditemukan untuk \"{{term}}\"."
+    "noResults": "Aturan tidak ditemukan untuk \"{{term}}\".",
+    "showHelp": "Tampilkan tips filter",
+    "hideHelp": "Sembunyikan tips filter",
+    "howItWorksTitle": "Cara kerja filter:",
+    "groupExplain": "Mencentang grup",
+    "groupDescription": "Menampilkan ayat dengan minimal satu aturan dari grup tersebut",
+    "groupExample": "Contoh: \"Idghaam\" menampilkan semua jenis Idghaam",
+    "multipleExplain": "Mencentang beberapa item",
+    "multipleDescription": "Hanya menampilkan ayat yang memiliki semuanya",
+    "multipleExample": "Contoh: \"Idghaam\" + \"Qalqalah\" menampilkan ayat yang memiliki keduanya",
+    "excludeExplain": "Kecualikan (tombol X)",
+    "excludeDescription": "Menghapus ayat yang mengandung aturan tersebut"
   },
   "resultsPanel": {
     "found_one": "Ditemukan {{count}} ayat:",

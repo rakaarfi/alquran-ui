@@ -10,13 +10,11 @@ import {
 } from '@/components/ui/accordion'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import {
-  SegmentedControl,
-  type ControlValue,
-} from '@/components/ui/SegmentedControl'
-import { humanizeRuleName } from '@/lib/utils'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
+import { humanizeRuleName, cn } from '@/lib/utils'
 import FilterPanelSkeleton from './FilterPanelSkeleton'
-import { SearchIcon } from 'lucide-react'
+import { SearchIcon, XIcon, InfoIcon } from 'lucide-react'
 import type { FilterMap, FilterItemType } from './QueryBuilder'
 import { useTranslation } from 'react-i18next'
 
@@ -41,6 +39,63 @@ interface FilterPanelProps {
   >
 }
 
+// Reusable FilterItem component
+function FilterItem({
+  id,
+  label,
+  type,
+  isIncluded,
+  isExcluded,
+  onToggleInclude,
+  onToggleExclude,
+}: {
+  id: string
+  label: string
+  type: FilterItemType
+  isIncluded: boolean
+  isExcluded: boolean
+  onToggleInclude: () => void
+  onToggleExclude: () => void
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3 py-2">
+      <Label
+        htmlFor={`check-${id}`}
+        className="flex items-center gap-3 flex-1 cursor-pointer min-w-0"
+      >
+        <Checkbox
+          id={`check-${id}`}
+          checked={isIncluded}
+          onCheckedChange={onToggleInclude}
+          disabled={isExcluded}
+          className={cn(
+            isIncluded && 'border-green-600 data-[state=checked]:bg-green-600',
+          )}
+        />
+        <span
+          className={cn(
+            'text-sm transition-colors truncate',
+            isIncluded && 'text-green-600 dark:text-green-400 font-medium',
+            isExcluded && 'text-red-600 dark:text-red-400 line-through',
+          )}
+        >
+          {label}
+        </span>
+      </Label>
+      <Button
+        variant={isExcluded ? 'destructive' : 'ghost'}
+        size="icon"
+        className="h-8 w-8 shrink-0"
+        onClick={onToggleExclude}
+        disabled={isIncluded}
+        title={isExcluded ? 'Remove exclusion' : 'Exclude this rule'}
+      >
+        <XIcon className="h-4 w-4" />
+      </Button>
+    </div>
+  )
+}
+
 export default function FilterPanel({
   includeMap,
   excludeMap,
@@ -59,6 +114,7 @@ export default function FilterPanel({
 
   const [searchTerm, setSearchTerm] = useState('')
   const [openAccordionItems, setOpenAccordionItems] = useState<string[]>([])
+  const [showHelp, setShowHelp] = useState(false)
 
   const { filteredGroups, filteredIndividualRules } = useMemo(() => {
     if (!groupsData || !allRulesData) {
@@ -109,26 +165,30 @@ export default function FilterPanel({
     }
   }, [searchTerm, filteredGroups, filteredIndividualRules])
 
-  const handleSelectionChange = (
+  const handleToggle = (
+    mapType: 'include' | 'exclude',
     key: string,
     type: FilterItemType,
-    value: ControlValue,
   ) => {
     onMapChange((prev) => {
       const newInclude = new Map(prev.include)
       const newExclude = new Map(prev.exclude)
-      newInclude.delete(key)
-      newExclude.delete(key)
-      if (value === 'include') newInclude.set(key, type)
-      else if (value === 'exclude') newExclude.set(key, type)
+
+      const targetMap = mapType === 'include' ? newInclude : newExclude
+      const oppositeMap = mapType === 'include' ? newExclude : newInclude
+
+      // Mutual exclusivity: remove from opposite map
+      oppositeMap.delete(key)
+
+      // Toggle in target map
+      if (targetMap.has(key)) {
+        targetMap.delete(key)
+      } else {
+        targetMap.set(key, type)
+      }
+
       return { include: newInclude, exclude: newExclude }
     })
-  }
-
-  const getControlValue = (key: string): ControlValue => {
-    if (includeMap.has(key)) return 'include'
-    if (excludeMap.has(key)) return 'exclude'
-    return 'none'
   }
 
   if (isLoadingGroups || isLoadingAllRules) return <FilterPanelSkeleton />
@@ -136,6 +196,69 @@ export default function FilterPanel({
   return (
     <div>
       <h2 className="text-lg font-bold mb-4">{t('filterPanel.title')}</h2>
+
+      {/* Collapsible Help Section */}
+      <div className="mb-4">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-full justify-start text-muted-foreground hover:text-foreground -ml-2"
+          onClick={() => setShowHelp(!showHelp)}
+        >
+          <InfoIcon className="h-4 w-4 mr-2" />
+          {showHelp
+            ? t('filterPanel.hideHelp', 'Hide filtering tips')
+            : t('filterPanel.showHelp', 'Show filtering tips')}
+        </Button>
+
+        {showHelp && (
+          <div className="mt-2 p-3 bg-muted/50 rounded-md text-sm border">
+            <div className="flex items-start gap-2">
+              <div className="text-muted-foreground space-y-2">
+                <p className="font-medium text-foreground">
+                  {t('filterPanel.howItWorksTitle', 'How filtering works:')}
+                </p>
+                <ul className="space-y-1.5 text-xs leading-relaxed">
+                  <li>
+                    • <strong>{t('filterPanel.groupExplain', 'Checking a group')}:</strong>{' '}
+                    {t(
+                      'filterPanel.groupDescription',
+                      'Shows verses with at least one rule from that group',
+                    )}
+                    <br />
+                    <span className="text-muted-foreground/80 italic text-[11px] ml-2">
+                      {t(
+                        'filterPanel.groupExample',
+                        'Example: "Idghaam" shows any type of Idghaam',
+                      )}
+                    </span>
+                  </li>
+                  <li>
+                    • <strong>{t('filterPanel.multipleExplain', 'Checking multiple items')}:</strong>{' '}
+                    {t(
+                      'filterPanel.multipleDescription',
+                      'Shows only verses that have all of them',
+                    )}
+                    <br />
+                    <span className="text-muted-foreground/80 italic text-[11px] ml-2">
+                      {t(
+                        'filterPanel.multipleExample',
+                        'Example: "Idghaam" + "Qalqalah" shows verses with both',
+                      )}
+                    </span>
+                  </li>
+                  <li>
+                    • <strong>{t('filterPanel.excludeExplain', 'Exclude (X button)')}:</strong>{' '}
+                    {t('filterPanel.excludeDescription', 'Removes verses that contain that rule')}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Search */}
       <div className="relative mb-4">
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
@@ -146,6 +269,7 @@ export default function FilterPanel({
         />
       </div>
 
+      {/* Accordion with Groups */}
       <Accordion
         type="multiple"
         className="w-full"
@@ -154,65 +278,87 @@ export default function FilterPanel({
       >
         {filteredGroups.map((group) => (
           <AccordionItem value={group.group_name} key={group.id}>
-            <div className="flex items-center justify-between py-4 border-b">
-              <AccordionTrigger className="p-0 flex-1 text-left">
-                <Label className="font-semibold cursor-pointer">
+            {/* Group Header with Filters */}
+            <div className="flex items-center gap-2 border-b py-1">
+              <AccordionTrigger className="flex-1 py-3 hover:no-underline">
+                <span className="font-semibold text-left">
                   {humanizeRuleName(group.group_name)}
-                </Label>
+                </span>
               </AccordionTrigger>
-              <SegmentedControl
-                value={getControlValue(group.group_name)}
-                onValueChange={(value) =>
-                  handleSelectionChange(group.group_name, 'group', value)
-                }
-              />
+
+              {/* Group-level filter controls */}
+              <div className="flex items-center gap-1 pr-1">
+                <Checkbox
+                  checked={includeMap.has(group.group_name)}
+                  onCheckedChange={() =>
+                    handleToggle('include', group.group_name, 'group')
+                  }
+                  disabled={excludeMap.has(group.group_name)}
+                  onClick={(e) => e.stopPropagation()}
+                  className={cn(
+                    'h-4 w-4',
+                    includeMap.has(group.group_name) &&
+                      'border-green-600 data-[state=checked]:bg-green-600',
+                  )}
+                  title="Include any rule from this group"
+                />
+                <Button
+                  variant={excludeMap.has(group.group_name) ? 'destructive' : 'ghost'}
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handleToggle('exclude', group.group_name, 'group')
+                  }}
+                  disabled={includeMap.has(group.group_name)}
+                  title="Exclude all rules from this group"
+                >
+                  <XIcon className="h-3.5 w-3.5" />
+                </Button>
+              </div>
             </div>
+
+            {/* Group Members */}
             <AccordionContent>
-              <div className="flex flex-col space-y-3 pl-4 pt-2">
+              <div className="flex flex-col space-y-1 pl-6 pt-1">
                 {group.members.map((ruleName) => (
-                  <div
+                  <FilterItem
                     key={ruleName}
-                    className="flex items-center justify-between"
-                  >
-                    <Label htmlFor={ruleName} className="font-normal text-left">
-                      {humanizeRuleName(ruleName)}
-                    </Label>
-                    <SegmentedControl
-                      value={getControlValue(ruleName)}
-                      onValueChange={(value) =>
-                        handleSelectionChange(ruleName, 'rule', value)
-                      }
-                    />
-                  </div>
+                    id={`rule-${ruleName}`}
+                    label={humanizeRuleName(ruleName)}
+                    type="rule"
+                    isIncluded={includeMap.has(ruleName)}
+                    isExcluded={excludeMap.has(ruleName)}
+                    onToggleInclude={() => handleToggle('include', ruleName, 'rule')}
+                    onToggleExclude={() => handleToggle('exclude', ruleName, 'rule')}
+                  />
                 ))}
               </div>
             </AccordionContent>
           </AccordionItem>
         ))}
 
+        {/* Individual Rules (not in groups) */}
         {filteredIndividualRules.length > 0 && (
           <AccordionItem value="individual-rules">
             <AccordionTrigger>{t('filterPanel.others')}</AccordionTrigger>
             <AccordionContent>
-              <div className="flex flex-col space-y-3 pl-4 pt-2">
+              <div className="flex flex-col space-y-1 pl-2 pt-1">
                 {filteredIndividualRules.map((rule) => (
-                  <div
+                  <FilterItem
                     key={rule.rule_name}
-                    className="flex items-center justify-between"
-                  >
-                    <Label
-                      htmlFor={rule.rule_name}
-                      className="font-normal text-left"
-                    >
-                      {humanizeRuleName(rule.rule_name)}
-                    </Label>
-                    <SegmentedControl
-                      value={getControlValue(rule.rule_name)}
-                      onValueChange={(value) =>
-                        handleSelectionChange(rule.rule_name, 'rule', value)
-                      }
-                    />
-                  </div>
+                    id={`rule-${rule.rule_name}`}
+                    label={humanizeRuleName(rule.rule_name)}
+                    type="rule"
+                    isIncluded={includeMap.has(rule.rule_name)}
+                    isExcluded={excludeMap.has(rule.rule_name)}
+                    onToggleInclude={() =>
+                      handleToggle('include', rule.rule_name, 'rule')
+                    }
+                    onToggleExclude={() =>
+                      handleToggle('exclude', rule.rule_name, 'rule')
+                    }
+                  />
                 ))}
               </div>
             </AccordionContent>
@@ -220,6 +366,7 @@ export default function FilterPanel({
         )}
       </Accordion>
 
+      {/* No Results Message */}
       {searchTerm &&
         filteredGroups.length === 0 &&
         filteredIndividualRules.length === 0 && (

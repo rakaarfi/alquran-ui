@@ -379,7 +379,18 @@
     "title": "Tajwid Rules",
     "searchPlaceholder": "Search for a rule...",
     "others": "Others",
-    "noResults": "No rules found for \"{{term}}\"."
+    "noResults": "No rules found for \"{{term}}\".",
+    "showHelp": "Show filtering tips",
+    "hideHelp": "Hide filtering tips",
+    "howItWorksTitle": "How filtering works:",
+    "groupExplain": "Checking a group",
+    "groupDescription": "Shows verses with at least one rule from that group",
+    "groupExample": "Example: \"Idghaam\" shows any type of Idghaam",
+    "multipleExplain": "Checking multiple items",
+    "multipleDescription": "Shows only verses that have all of them",
+    "multipleExample": "Example: \"Idghaam\" + \"Qalqalah\" shows verses with both",
+    "excludeExplain": "Exclude (X button)",
+    "excludeDescription": "Removes verses that contain that rule"
   },
   "resultsPanel": {
     "found_one": "Found {{count}} verse:",

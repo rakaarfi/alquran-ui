@@ -8,15 +8,15 @@ export function cn(...inputs: ClassValue[]) {
 // --- NEW: Custom Rule Name Mapping Dictionary ---
 const ruleNameMap = new Map<string, string>([
   // Hukum Ra'
-  ['ra_tafkhim_fathah_dhammah', "Ra Tafkhim: رَ / رُ"],
-  ['ra_tafkhim_sukun_qbl_fathah_dhammah', "Ra Tafkhim: رْ ← ـَـ / ـُـ"],
-  ['ra_tafkhim_sukun_qbl_hamzatul_wasal', "Ra Tafkhim: رْ ← ٱ"],
-  ['ra_tafkhim_sukun_qbl_kasrah_ba_istila', "Ra Tafkhim: Huruf Isti'la ← رْ ← ـِـ"],
-  ['ra_tafkhim_waqaf_potential', "Ra Tafkhim (Waqaf): رْ ← ـَـ / ـُـ / ـْـ"],
-  ['ra_tarqiq_kasrah', "Ra Tarqiq: رِ"],
-  ['ra_tarqiq_sukun_qbl_kasrah', "Ra Tarqiq: (bukan Isti'la) ← رْ ← ـِـ"],
-  ['ra_tarqiq_sukun_qbl_ya_sukun', "Ra Tarqiq: رْ ← يْ"],
-  ['ra_tarqiq_waqaf_potential', "Ra Tarqiq (Waqaf): رْ ← ـِـ"],
+  ['ra_tafkhim_fathah_dhammah', "Ra Tafkhim: ـَـ / ـُـ ← ر"],
+  ['ra_tafkhim_sukun_qbl_fathah_dhammah', "Ra Tafkhim: ـَـ / ـُـ ← رْ"],
+  ['ra_tafkhim_sukun_qbl_hamzatul_wasal', "Ra Tafkhim: ﭐ ← رْ"],
+  ['ra_tafkhim_sukun_qbl_kasrah_ba_istila', "Ra Tafkhim: [isti‘lā] ← ـِـ ← رْ" ],
+  ['ra_tafkhim_waqaf_potential', "Ra Tafkhim (Waqaf): ـَـ / ـُـ / ـْـ ← رْ"],
+  ['ra_tarqiq_kasrah', "Ra Tarqiq: ـِـ ← ر"],
+  ['ra_tarqiq_sukun_qbl_kasrah', "Ra Tarqiq: ـِـ ← رْ"],
+  ['ra_tarqiq_sukun_qbl_ya_sukun', "Ra Tarqiq: يْ ← رْ"],
+  ['ra_tarqiq_waqaf_potential', "Ra Tarqiq (Waqaf): ـِـ ← رْ"],
   ['ra_jawazul_wajhain', "Ra Jawazul Wajhain"],
 
   // Hukum Nun Sukun & Tanwin
