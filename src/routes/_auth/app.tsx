@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useMemo, useEffect } from 'react'
-import { useQuery, useMutation } from '@tanstack/react-query'
-import { authenticatedFetch } from '@/api/client'
-import type { Collection } from '@/types/api'
-import { useAuth } from '@/context/AuthContext'
+import type { LearningUnit } from '@/types/api'
 import { toast } from 'sonner'
 import FilterPanel from '@/components/FilterPanel'
 import ResultsPanel from '@/components/ResultsPanel'
@@ -21,35 +18,14 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { InfoIcon } from 'lucide-react'
+import StagingArea from '@/components/StagingArea'
 
 export const Route = createFileRoute('/_auth/app')({
   component: AppPage,
 })
 
-const getCollections = (): Promise<Collection[]> =>
-  authenticatedFetch('/collections')
-
-type AddVerseResponse = {
-  status?: string
-  message?: string
-} | null
-
-const addVerseToCollection = ({
-  collectionId,
-  verseId,
-}: {
-  collectionId: number
-  verseId: number
-}): Promise<AddVerseResponse> => {
-  return authenticatedFetch(`/collections/${collectionId}/verses`, {
-    method: 'POST',
-    body: JSON.stringify({ verse_id: verseId }),
-  })
-}
-
 function AppPage() {
   const { t } = useTranslation()
-  const { session } = useAuth()
   const [filters, setFilters] = useState<{
     include: FilterMap
     exclude: FilterMap
@@ -62,26 +38,8 @@ function AppPage() {
   const debouncedFilters = useDebounce(filters, 500)
   const [currentPage, setCurrentPage] = useState(1)
 
-  const { data: collections } = useQuery({
-    queryKey: ['collections'],
-    queryFn: getCollections,
-    enabled: !!session,
-    staleTime: 5 * 60 * 1000,
-  })
-
-  const addToCollectionMutation = useMutation({
-    mutationFn: addVerseToCollection,
-    onSuccess: (data) => {
-      if (data?.status === 'exists') {
-        toast.info(t('verseCard.toast.alreadyExists'))
-      } else {
-        toast.success(t('verseCard.toast.addedSuccess'))
-      }
-    },
-    onError: (err) => {
-      toast.error(`${t('verseCard.toast.addedError')}: ${err.message}`)
-    },
-  })
+  // State for the new Staging Area
+  const [stagedVerses, setStagedVerses] = useState<LearningUnit[]>([])
 
   useEffect(() => {
     setIsDebouncing(true)
@@ -100,7 +58,29 @@ function AppPage() {
     setCurrentPage(1)
   }, [includeParams, excludeParams, isStrict])
 
-  const isDesktop = useMediaQuery('(min-width: 768px)')
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
+
+  // Handlers for Staging Area
+  const handleAddToStaging = (unit: LearningUnit) => {
+    // Check if verse already exists before updating state
+    const alreadyExists = stagedVerses.find((v) => v.id === unit.id)
+    if (alreadyExists) {
+      toast.info("Verse is already in the staging area.")
+      return
+    }
+    
+    // Add to staging
+    setStagedVerses((prev) => [...prev, unit])
+    toast.success(`${unit.surah_name} [${unit.verse_number}:${unit.surah_number}] added to staging.`)
+  }
+  const handleRemoveFromStaging = (unitId: number) => {
+    setStagedVerses((prev) => prev.filter((v) => v.id !== unitId))
+  }
+  const handleClearStaging = () => {
+    setStagedVerses([])
+  }
+
+  const stagedVerseIds = useMemo(() => new Set(stagedVerses.map(v => v.id)), [stagedVerses])
 
   const StrictModeToggle = (
     <TooltipProvider>
@@ -122,9 +102,9 @@ function AppPage() {
 
   if (isDesktop) {
     return (
-      // PERBAIKAN: Gunakan `h-full` dan `overflow-hidden` untuk layout flexbox yang robust
-      <div className="flex flex-row h-full overflow-hidden">
-        <aside className="w-[380px] border-r bg-muted/30 overflow-y-auto flex flex-col shrink-0">
+      <div className="grid grid-cols-[380px_1fr_420px] h-full overflow-hidden">
+        {/* Panel 1: Filters */}
+        <aside className="overflow-y-auto flex flex-col shrink-0 border-r">
           <div className="p-4 border-b">
             <div className="flex items-center justify-between">
               {StrictModeToggle}
@@ -143,13 +123,15 @@ function AppPage() {
             />
           </div>
         </aside>
-        <div className="flex-grow flex flex-col">
+
+        {/* Panel 2: Results */}
+        <div className="flex-grow flex flex-col overflow-hidden">
           <QueryBuilder
             includeMap={filters.include}
             excludeMap={filters.exclude}
             onMapChange={setFilters}
           />
-          <main className="flex-grow overflow-y-auto bg-muted/20 p-4 scrollbar-gutter-stable">
+          <main className="flex-grow overflow-y-auto bg-muted/20 p-4">
             <ResultsPanel
               includeParams={includeParams}
               excludeParams={excludeParams}
@@ -157,12 +139,18 @@ function AppPage() {
               isDebouncing={isDebouncing}
               currentPage={currentPage}
               onPageChange={setCurrentPage}
-              collections={session ? collections : undefined}
-              onAddToCollection={addToCollectionMutation.mutate}
-              isAddingToCollection={addToCollectionMutation.isPending}
+              onStageVerse={handleAddToStaging}
+              stagedVerseIds={stagedVerseIds}
             />
           </main>
         </div>
+
+        {/* Panel 3: Staging Area */}
+        <StagingArea
+          stagedVerses={stagedVerses}
+          onRemove={handleRemoveFromStaging}
+          onClear={handleClearStaging}
+        />
       </div>
     )
   }
@@ -176,7 +164,7 @@ function AppPage() {
         isStrict={isStrict}
         setIsStrict={setIsStrict}
       />
-      <main className="bg-muted/20 p-4 scrollbar-gutter-stable min-h-[calc(100vh-4rem)]">
+      <main className="bg-muted/20 p-4 min-h-[calc(100vh-4rem)]">
         <ResultsPanel
           includeParams={includeParams}
           excludeParams={excludeParams}
@@ -184,9 +172,8 @@ function AppPage() {
           isDebouncing={isDebouncing}
           currentPage={currentPage}
           onPageChange={setCurrentPage}
-          collections={session ? collections : undefined}
-          onAddToCollection={addToCollectionMutation.mutate}
-          isAddingToCollection={addToCollectionMutation.isPending}
+          onStageVerse={handleAddToStaging}
+          stagedVerseIds={stagedVerseIds}
         />
       </main>
     </div>

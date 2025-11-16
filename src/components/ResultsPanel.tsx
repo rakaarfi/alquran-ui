@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import type { PaginatedApiResponse, Collection, RuleGroup } from '@/types/api'
+import type { PaginatedApiResponse, LearningUnit, RuleGroup } from '@/types/api'
 import { publicFetch } from '@/api/client'
 import VerseCard from './VerseCard'
 import VerseCardSkeleton from './VerseCardSkeleton'
@@ -26,15 +26,8 @@ interface ResultsPanelProps {
   isDebouncing: boolean
   currentPage: number
   onPageChange: (page: number) => void
-  collections: Collection[] | undefined
-  onAddToCollection: ({
-    collectionId,
-    verseId,
-  }: {
-    collectionId: number
-    verseId: number
-  }) => void
-  isAddingToCollection: boolean
+  onStageVerse: (unit: LearningUnit) => void
+  stagedVerseIds: Set<number>
 }
 
 async function fetchRuleGroups(): Promise<RuleGroup[]> {
@@ -46,10 +39,7 @@ async function fetchFilteredVerses({
   excludeParams,
   isStrict,
   currentPage,
-}: Omit<
-  ResultsPanelProps,
-  'onPageChange' | 'isDebouncing'
->): Promise<PaginatedApiResponse> {
+}: Pick<ResultsPanelProps, 'includeParams' | 'excludeParams' | 'isStrict' | 'currentPage'>): Promise<PaginatedApiResponse> {
   if (includeParams.length === 0 && excludeParams.length === 0) {
     return {
       data: [],
@@ -76,9 +66,8 @@ export default function ResultsPanel({
   isDebouncing,
   currentPage,
   onPageChange,
-  collections,
-  onAddToCollection,
-  isAddingToCollection,
+  onStageVerse,
+  stagedVerseIds,
 }: ResultsPanelProps) {
   const { t } = useTranslation()
   const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null)
@@ -169,9 +158,8 @@ export default function ResultsPanel({
               key={unit.id}
               unit={unit}
               activeFilters={expandedActiveFilters}
-              collections={collections}
-              onAddToCollection={onAddToCollection}
-              isAddingToCollection={isAddingToCollection}
+              onStageVerse={onStageVerse}
+              isStaged={stagedVerseIds.has(unit.id)}
               onClick={() => setSelectedVerseId(unit.verse_id)}
             />
           ))}
