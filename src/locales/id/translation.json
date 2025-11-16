@@ -397,6 +397,9 @@
     "found_other": "Ditemukan {{count}} ayat:",
     "initialTitle": "Mulai Pencarian Anda",
     "initialDescription": "Pilih satu atau lebih aturan tajwid di panel kiri untuk melihat ayat-ayat yang relevan.",
+    "initialStep1": "Pilih aturan tajwid dari panel kiri",
+    "initialStep2": "Ayat dengan aturan tersebut akan muncul di sini",
+    "initialStep3": "Klik + untuk menyimpan ayat ke area penampungan",
     "noResultsTitle": "Tidak Ada Hasil Ditemukan",
     "noResultsDescription": "Coba ubah atau sederhanakan kombinasi filter Anda untuk menemukan hasil.",
     "detailsNotFound": "Tidak dapat memuat detail ayat."
@@ -407,6 +410,8 @@
     "createCollectionPrompt": "Buat koleksi baru...",
     "copySuccess": "Teks Arab berhasil disalin!",
     "copyFailed": "Gagal menyalin teks.",
+    "add": "Tambah",
+    "added": "Ditambahkan",
     "toast": {
       "addedSuccess": "Ayat berhasil ditambahkan ke koleksi!",
       "addedError": "Gagal menambahkan ayat",
@@ -420,6 +425,28 @@
     },
     "rulesLabel": "Aturan Tajwid Ditemukan:",
     "noRules": "Tidak ada aturan spesifik yang ditemukan pada ayat ini."
+  },
+  "stagingArea": {
+    "title": "Area Penampungan",
+    "clearAll": "Hapus Semua",
+    "savePrompt": "Simpan ayat yang tertampung ke dalam koleksi.",
+    "addToExisting": "Ke Koleksi Lama",
+    "saveAsNew": "Simpan Baru",
+    "noCollections": "Tidak ada koleksi tersedia.",
+    "loginTitle": "Login untuk Menyimpan Ayat",
+    "loginPrompt": "Anda memiliki {{count}} ayat tertampung. Masuk atau buat akun untuk menyimpannya ke koleksi permanen.",
+    "loginButton": "Login atau Daftar",
+    "emptyTitle": "Area Penampungan Anda Kosong",
+    "emptyDescription": "Klik tombol '+' pada ayat mana pun dari hasil pencarian untuk menambahkannya ke sini.",
+    "emptyFooterHint": "Tambahkan ayat untuk menyimpannya ke dalam koleksi.",
+    "collection": "koleksi",
+    "addSuccess": "{{added}} ayat berhasil ditambahkan ke \"{{name}}\"!",
+    "addSuccessWithDuplicates": "{{added}} ayat baru ditambahkan ke \"{{name}}\"! ({{skipped}} sudah ada sebelumnya)",
+    "addError": "Gagal menambahkan ayat: {{message}}"
+  },
+  "pagination": {
+    "previous": "Sebelumnya",
+    "next": "Berikutnya"
   },
   "settings": {
     "title": "Pengaturan Akun",

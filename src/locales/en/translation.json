@@ -397,6 +397,9 @@
     "found_other": "Found {{count}} verses:",
     "initialTitle": "Start Your Search",
     "initialDescription": "Select one or more tajwid rules in the left panel to see relevant verses.",
+    "initialStep1": "Select tajwid rules from the left panel",
+    "initialStep2": "Verses with those rules will appear here",
+    "initialStep3": "Click + to save verses to your staging area",
     "noResultsTitle": "No Results Found",
     "noResultsDescription": "Try changing or simplifying your filter combination to find results.",
     "detailsNotFound": "Could not load verse details."
@@ -407,6 +410,8 @@
     "createCollectionPrompt": "Create a new collection...",
     "copySuccess": "Arabic text copied to clipboard!",
     "copyFailed": "Failed to copy text.",
+    "add": "Add",
+    "added": "Added",
     "toast": {
       "addedSuccess": "Verse added to collection!",
       "addedError": "Failed to add verse",
@@ -420,6 +425,28 @@
     },
     "rulesLabel": "Tajwid Rules Found:",
     "noRules": "No specific rules found in this verse."
+  },
+  "stagingArea": {
+    "title": "Staging Area",
+    "clearAll": "Clear All",
+    "savePrompt": "Save staged verses into a collection.",
+    "addToExisting": "Add to Existing",
+    "saveAsNew": "Save as New",
+    "noCollections": "No collections available.",
+    "loginTitle": "Login to Save Verses",
+    "loginPrompt": "You have {{count}} verse(s) staged. Log in or create an account to save them to a permanent collection.",
+    "loginButton": "Login or Register",
+    "emptyTitle": "Your Staging Area is Empty",
+    "emptyDescription": "Click the '+' button on any verse from the search results to add it here.",
+    "emptyFooterHint": "Add verses to save them into a collection.",
+    "collection": "collection",
+    "addSuccess": "{{added}} verse(s) added to \"{{name}}\"!",
+    "addSuccessWithDuplicates": "{{added}} new verse(s) added to \"{{name}}\"! ({{skipped}} already existed)",
+    "addError": "Failed to add verses: {{message}}"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next"
   },
   "settings": {
     "title": "Account Settings",

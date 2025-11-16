@@ -107,7 +107,7 @@ function AppPage() {
       <div 
         className={`grid h-full overflow-hidden ${
           session 
-            ? 'grid-cols-[380px_1fr_420px]' 
+            ? 'grid-cols-[380px_1fr] pr-[420px]' 
             : 'grid-cols-[380px_1fr]'
         }`}
       >

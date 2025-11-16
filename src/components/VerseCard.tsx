@@ -75,7 +75,7 @@ export default function VerseCard({
             ) : (
               <PlusIcon className="h-4 w-4 mr-2" />
             )}
-            {isStaged ? 'Added' : 'Add'}
+            {isStaged ? t('verseCard.added', 'Added') : t('verseCard.add', 'Add')}
           </Button>
         )}
       </div>

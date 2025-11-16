@@ -24,6 +24,7 @@ import { authenticatedFetch } from '@/api/client'
 import { useAuth } from '@/context/AuthContext'
 import { toast } from 'sonner'
 import { SaveToNewCollectionModal } from './SaveToNewCollectionModal'
+import { useTranslation } from 'react-i18next'
 
 interface StagingAreaProps {
   stagedVerses: LearningUnit[]
@@ -59,6 +60,7 @@ export default function StagingArea({
   onRemove,
   onClear,
 }: StagingAreaProps) {
+  const { t } = useTranslation()
   const { session } = useAuth()
   const queryClient = useQueryClient()
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -75,16 +77,25 @@ export default function StagingArea({
     onSuccess: (data, variables) => {
       const collectionName =
         collections?.find((c) => c.id === variables.collectionId)?.name ||
-        'collection'
+        t('stagingArea.collection', 'collection')
       const total = data.total_sent
       const added = data.added_count
       const skipped = total - added
       if (skipped > 0) {
         toast.success(
-          `${added} new verse(s) added to "${collectionName}"! (${skipped} already existed)`,
+          t(
+            'stagingArea.addSuccessWithDuplicates',
+            '{{added}} new verse(s) added to "{{name}}"! ({{skipped}} already existed)',
+            { added, name: collectionName, skipped }
+          )
         )
       } else {
-        toast.success(`${added} verse(s) added to "${collectionName}"!`)
+        toast.success(
+          t('stagingArea.addSuccess', '{{added}} verse(s) added to "{{name}}"!', {
+            added,
+            name: collectionName,
+          })
+        )
       }
       queryClient.invalidateQueries({
         queryKey: ['collection', variables.collectionId.toString()],
@@ -92,7 +103,11 @@ export default function StagingArea({
       onClear()
     },
     onError: (err: Error) => {
-      toast.error(`Failed to add verses: ${err.message}`)
+      toast.error(
+        t('stagingArea.addError', 'Failed to add verses: {{message}}', {
+          message: err.message,
+        })
+      )
     },
   })
 
@@ -103,13 +118,15 @@ export default function StagingArea({
 
   return (
     <>
-    <aside className="w-[420px] border-l bg-muted/30 flex flex-col shrink-0">
+    <aside className="fixed right-0 top-16 w-[420px] h-[calc(100vh-4rem)] border-l bg-muted/30 flex flex-col shrink-0 overflow-y-auto z-10">
       <div className="p-4 border-b flex justify-between items-center">
-        <h3 className="text-lg font-bold">Staging Area ({stagedVerses.length})</h3>
+        <h3 className="text-lg font-bold">
+          {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
+        </h3>
         {hasItems && (
           <Button variant="ghost" size="sm" onClick={onClear} className="text-muted-foreground">
             <Trash2 className="h-4 w-4 mr-2" />
-            Clear All
+            {t('stagingArea.clearAll', 'Clear All')}
           </Button>
         )}
       </div>
@@ -128,9 +145,9 @@ export default function StagingArea({
             </div>
           </ScrollArea>
           {session ? (
-            <div className="p-4 border-t space-y-2 bg-background">
+            <div className="shrink-0 p-4 border-t space-y-2 bg-background">
               <p className="text-xs text-muted-foreground text-center mb-2">
-                Save staged verses into a collection.
+                {t('stagingArea.savePrompt', 'Save staged verses into a collection.')}
               </p>
               <div className="flex gap-2">
                 <DropdownMenu>
@@ -145,7 +162,7 @@ export default function StagingArea({
                       ) : (
                         <FolderPlus className="h-4 w-4 mr-2" />
                       )}
-                      Add to Existing
+                      {t('stagingArea.addToExisting', 'Add to Existing')}
                       <ChevronDown className="h-4 w-4 ml-auto" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -161,7 +178,7 @@ export default function StagingArea({
                       ))
                     ) : (
                       <DropdownMenuItem disabled>
-                        No collections available.
+                        {t('stagingArea.noCollections', 'No collections available.')}
                       </DropdownMenuItem>
                     )}
                   </DropdownMenuContent>
@@ -172,34 +189,53 @@ export default function StagingArea({
                   onClick={() => setIsModalOpen(true)}
                 >
                   <PlusCircle className="h-4 w-4 mr-2" />
-                  Save as New
+                  {t('stagingArea.saveAsNew', 'Save as New')}
                 </Button>
               </div>
             </div>
           ) : (
-            <div className="p-4 border-t space-y-2 bg-background text-center">
-              <p className="text-sm font-semibold">Login to Save Verses</p>
+            <div className="shrink-0 p-4 border-t space-y-2 bg-background text-center">
+              <p className="text-sm font-semibold">
+                {t('stagingArea.loginTitle', 'Login to Save Verses')}
+              </p>
               <p className="text-xs text-muted-foreground">
-                You have {stagedVerses.length} verse(s) staged. Log in or create an
-                account to save them to a permanent collection.
+                {t(
+                  'stagingArea.loginPrompt',
+                  'You have {{count}} verse(s) staged. Log in or create an account to save them to a permanent collection.',
+                  { count: stagedVerses.length }
+                )}
               </p>
               <Button className="w-full mt-2" asChild>
                 <Link to="/login" search={{ redirect: '/app' }}>
                   <LogInIcon className="h-4 w-4 mr-2" />
-                  Login or Register
+                  {t('stagingArea.loginButton', 'Login or Register')}
                 </Link>
               </Button>
             </div>
           )}
         </>
       ) : (
-        <div className="flex-grow flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
-          <PackageOpenIcon className="h-12 w-12 mb-4" />
-          <h4 className="font-semibold">Your Staging Area is Empty</h4>
-          <p className="text-sm mt-1">
-            Click the '+' button on any verse from the search results to add it here.
-          </p>
-        </div>
+        <>
+          <div className="flex-grow flex flex-col justify-start items-center text-center p-6 pt-16 text-muted-foreground">
+            <PackageOpenIcon className="h-12 w-12 mb-4" />
+            <h4 className="font-semibold">
+              {t('stagingArea.emptyTitle', 'Your Staging Area is Empty')}
+            </h4>
+            <p className="text-sm mt-1">
+              {t(
+                'stagingArea.emptyDescription',
+                "Click the '+' button on any verse from the search results to add it here."
+              )}
+            </p>
+          </div>
+          {session && (
+            <div className="sticky bottom-0 shrink-0 p-4 border-t space-y-2 bg-background/50 backdrop-blur-sm text-center">
+              <p className="text-xs text-muted-foreground">
+                {t('stagingArea.emptyFooterHint', 'Add verses to save them into a collection.')}
+              </p>
+            </div>
+          )}
+        </>
       )}
     </aside>
     {hasItems && session && (
