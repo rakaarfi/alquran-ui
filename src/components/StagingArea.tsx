@@ -1,9 +1,27 @@
-import type { LearningUnit } from '@/types/api'
+import { useState } from 'react'
+import type { LearningUnit, Collection } from '@/types/api'
 import { Button } from '@/components/ui/button'
-import { Link } from '@tanstack/react-router'
 import StagingVerseCard from './StagingVerseCard'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { PackageOpenIcon, PlusCircle, Trash2 } from 'lucide-react'
+import {
+  PackageOpenIcon,
+  PlusCircle,
+  Trash2,
+  FolderPlus,
+  ChevronDown,
+  Loader2,
+} from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { authenticatedFetch } from '@/api/client'
+import { useAuth } from '@/context/AuthContext'
+import { toast } from 'sonner'
+import { SaveToNewCollectionModal } from './SaveToNewCollectionModal'
 
 interface StagingAreaProps {
   stagedVerses: LearningUnit[]
@@ -11,14 +29,78 @@ interface StagingAreaProps {
   onClear: () => void
 }
 
+// API Functions
+const getCollections = (): Promise<Collection[]> =>
+  authenticatedFetch('/collections')
+
+type BatchAddResponse = {
+  message: string
+  added_count: number
+  total_sent: number
+}
+
+const batchAddVersesToCollection = ({
+  collectionId,
+  verse_ids,
+}: {
+  collectionId: number
+  verse_ids: number[]
+}): Promise<BatchAddResponse> => {
+  return authenticatedFetch(`/collections/${collectionId}/verses/batch`, {
+    method: 'POST',
+    body: JSON.stringify({ verse_ids }),
+  })
+}
+
 export default function StagingArea({
   stagedVerses,
   onRemove,
   onClear,
 }: StagingAreaProps) {
+  const { session } = useAuth()
+  const queryClient = useQueryClient()
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const hasItems = stagedVerses.length > 0
 
+  const { data: collections } = useQuery({
+    queryKey: ['collections'],
+    queryFn: getCollections,
+    enabled: !!session && hasItems,
+  })
+
+  const addVersesMutation = useMutation({
+    mutationFn: batchAddVersesToCollection,
+    onSuccess: (data, variables) => {
+      const collectionName =
+        collections?.find((c) => c.id === variables.collectionId)?.name ||
+        'collection'
+      const total = data.total_sent
+      const added = data.added_count
+      const skipped = total - added
+      if (skipped > 0) {
+        toast.success(
+          `${added} new verse(s) added to "${collectionName}"! (${skipped} already existed)`,
+        )
+      } else {
+        toast.success(`${added} verse(s) added to "${collectionName}"!`)
+      }
+      queryClient.invalidateQueries({
+        queryKey: ['collection', variables.collectionId.toString()],
+      })
+      onClear()
+    },
+    onError: (err: Error) => {
+      toast.error(`Failed to add verses: ${err.message}`)
+    },
+  })
+
+  const handleAddToCollection = (collectionId: number) => {
+    const verse_ids = stagedVerses.map((v) => v.verse_id)
+    addVersesMutation.mutate({ collectionId, verse_ids })
+  }
+
   return (
+    <>
     <aside className="w-[420px] border-l bg-muted/30 flex flex-col shrink-0">
       <div className="p-4 border-b flex justify-between items-center">
         <h3 className="text-lg font-bold">Staging Area ({stagedVerses.length})</h3>
@@ -44,16 +126,53 @@ export default function StagingArea({
             </div>
           </ScrollArea>
           <div className="p-4 border-t space-y-2 bg-background">
-             <p className="text-xs text-muted-foreground text-center mb-2">
+            <p className="text-xs text-muted-foreground text-center mb-2">
               Save staged verses into a collection.
             </p>
-            <Button className="w-full" asChild>
-                <Link to="/dashboard/collections/new">
-                    <PlusCircle className="h-4 w-4 mr-2" />
-                    Save as New Collection
-                </Link>
-            </Button>
-            {/* TODO: Add "Add to Existing Collection" functionality */}
+            <div className="flex gap-2">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="secondary"
+                    className="flex-1"
+                    disabled={!session || addVersesMutation.isPending}
+                  >
+                    {addVersesMutation.isPending ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <FolderPlus className="h-4 w-4 mr-2" />
+                    )}
+                    Add to Existing
+                    <ChevronDown className="h-4 w-4 ml-auto" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-[350px]">
+                  {collections && collections.length > 0 ? (
+                    collections.map((collection) => (
+                      <DropdownMenuItem
+                        key={collection.id}
+                        onClick={() => handleAddToCollection(collection.id)}
+                      >
+                        {collection.name}
+                      </DropdownMenuItem>
+                    ))
+                  ) : (
+                    <DropdownMenuItem disabled>
+                      No collections available.
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <Button
+                className="flex-1"
+                onClick={() => setIsModalOpen(true)}
+                disabled={!session}
+              >
+                <PlusCircle className="h-4 w-4 mr-2" />
+                Save as New
+              </Button>
+            </div>
           </div>
         </>
       ) : (
@@ -66,5 +185,14 @@ export default function StagingArea({
         </div>
       )}
     </aside>
+    {hasItems && (
+      <SaveToNewCollectionModal
+        isOpen={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        stagedVerses={stagedVerses}
+        onSuccess={onClear}
+      />
+    )}
+  </>
   )
 }
