@@ -83,7 +83,7 @@ export default function VerseCard({
       <div>
         <div className="mb-3 pb-2 border-b pr-48">
           <h4 className="font-semibold text-card-foreground">
-            {unit.surah_name} [{unit.verse_number}:{unit.surah_number}]
+            {unit.surah_name} [{unit.surah_number}:{unit.verse_number}]
           </h4>
         </div>
         <p

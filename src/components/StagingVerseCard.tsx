@@ -15,7 +15,7 @@ export default function StagingVerseCard({
     <div className="p-3 rounded-md border bg-background flex justify-between items-center">
       <div>
         <p className="text-sm font-semibold">
-          {verse.surah_name} [{verse.verse_number}:{verse.surah_number}]
+          {verse.surah_name} [{verse.surah_number}:{verse.verse_number}]
         </p>
         <p className="text-xs text-muted-foreground truncate max-w-[250px]">
           {verse.text_snippet}

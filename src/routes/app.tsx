@@ -93,7 +93,7 @@ function AppPage() {
     
     // Add to staging
     setStagedVerses((prev) => [...prev, unit])
-    toast.success(`${unit.surah_name} [${unit.verse_number}:${unit.surah_number}] added to staging.`)
+    toast.success(`${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`)
   }
   const handleRemoveFromStaging = (unitId: number) => {
     setStagedVerses((prev) => prev.filter((v) => v.id !== unitId))
