@@ -155,6 +155,7 @@ function CollectionDetailPage() {
   } = useQuery({
     queryKey: ['collection', collectionId],
     queryFn: () => getCollectionDetails(collectionId),
+    enabled: !!session,
   })
 
   const { mutate: deleteCollectionMutate } = useMutation({

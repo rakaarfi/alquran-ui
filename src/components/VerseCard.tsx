@@ -7,6 +7,7 @@ import { PlusIcon, CopyIcon, CheckIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useAuth } from '@/context/AuthContext'
 
 interface VerseCardProps {
   unit: LearningUnit
@@ -24,6 +25,7 @@ export default function VerseCard({
   onClick,
 }: VerseCardProps) {
   const { t } = useTranslation()
+  const { session } = useAuth()
   const activeFilterSet = new Set(activeFilters)
   const [hasCopied, setHasCopied] = useState(false)
   const isDesktop = useMediaQuery('(min-width: 1024px)')
@@ -62,7 +64,7 @@ export default function VerseCard({
           )}
           <span className="ml-2 hidden sm:inline">{t('common.copy')}</span>
         </Button>
-        {isDesktop && (
+        {isDesktop && session && (
           <Button
             variant={isStaged ? 'default' : 'ghost'}
             size="sm"

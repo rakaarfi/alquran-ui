@@ -7,7 +7,12 @@ export const Route = createFileRoute('/_auth/dashboard/collections')({
 })
 
 function CollectionsLayout() {
-  const { session } = useAuth()
+  const { session, isHydrated } = useAuth()
+  
+  // Wait for auth to hydrate before checking verification
+  if (!isHydrated) {
+    return null // or loading spinner
+  }
   
   // Block access if user is not verified
   if (session && !session.isVerified) {

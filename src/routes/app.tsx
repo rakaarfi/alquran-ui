@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState, useMemo, useEffect } from 'react'
 import type { LearningUnit } from '@/types/api'
 import { toast } from 'sonner'
+import { useAuth } from '@/context/AuthContext'
 import FilterPanel from '@/components/FilterPanel'
 import ResultsPanel from '@/components/ResultsPanel'
 import QueryBuilder, { type FilterMap } from '@/components/QueryBuilder'
@@ -20,12 +21,13 @@ import {
 import { InfoIcon } from 'lucide-react'
 import StagingArea from '@/components/StagingArea'
 
-export const Route = createFileRoute('/_auth/app')({
+export const Route = createFileRoute('/app')({
   component: AppPage,
 })
 
 function AppPage() {
   const { t } = useTranslation()
+  const { session } = useAuth()
   const [filters, setFilters] = useState<{
     include: FilterMap
     exclude: FilterMap
@@ -102,7 +104,13 @@ function AppPage() {
 
   if (isDesktop) {
     return (
-      <div className="grid grid-cols-[380px_1fr_420px] h-full overflow-hidden">
+      <div 
+        className={`grid h-full overflow-hidden ${
+          session 
+            ? 'grid-cols-[380px_1fr_420px]' 
+            : 'grid-cols-[380px_1fr]'
+        }`}
+      >
         {/* Panel 1: Filters */}
         <aside className="overflow-y-auto flex flex-col shrink-0 border-r">
           <div className="p-4 border-b">
@@ -145,12 +153,14 @@ function AppPage() {
           </main>
         </div>
 
-        {/* Panel 3: Staging Area */}
-        <StagingArea
-          stagedVerses={stagedVerses}
-          onRemove={handleRemoveFromStaging}
-          onClear={handleClearStaging}
-        />
+        {/* Panel 3: Staging Area - Only for logged in users */}
+        {session && (
+          <StagingArea
+            stagedVerses={stagedVerses}
+            onRemove={handleRemoveFromStaging}
+            onClear={handleClearStaging}
+          />
+        )}
       </div>
     )
   }

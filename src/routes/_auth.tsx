@@ -1,15 +1,15 @@
-import { createFileRoute, Link, Outlet, Navigate } from '@tanstack/react-router'
+import { createFileRoute, Link, Outlet, Navigate, useLocation } from '@tanstack/react-router'
 import { useAuth } from '@/context/AuthContext'
 import {
   BookMarkedIcon,
   LayoutDashboardIcon,
-  SlidersHorizontalIcon,
   ShieldIcon,
   SettingsIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
 import { VerificationWarning } from '@/components/VerificationWarning'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 export const Route = createFileRoute('/_auth')({
   component: AuthLayout,
@@ -18,6 +18,7 @@ export const Route = createFileRoute('/_auth')({
 function AuthLayout() {
   const { t } = useTranslation()
   const { session, isHydrated } = useAuth()
+  const location = useLocation()
 
   if (!isHydrated) {
     return (
@@ -35,13 +36,6 @@ function AuthLayout() {
     <div className="flex h-[calc(100vh-4rem)]">
       <aside className="w-64 border-r bg-muted/30 p-4 shrink-0 overflow-y-auto">
         <nav className="flex flex-col gap-2">
-          <Link
-            to="/app"
-            className="flex items-center gap-2 p-2 rounded-md hover:bg-accent font-semibold text-primary border-b mb-2"
-          >
-            <SlidersHorizontalIcon className="h-4 w-4" />
-            <span>{t('nav.filterTool')}</span>
-          </Link>
           <Link
             to="/dashboard"
             className="flex items-center gap-2 p-2 rounded-md hover:bg-accent"
@@ -96,7 +90,10 @@ function AuthLayout() {
       </aside>
       <main className="flex-1 overflow-y-auto bg-muted/20">
         {!session.isVerified && <VerificationWarning />}
-        <Outlet />
+        <Breadcrumbs />
+        <div className="px-6 pb-6">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

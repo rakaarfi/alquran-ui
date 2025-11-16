@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { LearningUnit, Collection } from '@/types/api'
 import { Button } from '@/components/ui/button'
+import { Link } from '@tanstack/react-router'
 import StagingVerseCard from './StagingVerseCard'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import {
@@ -10,6 +11,7 @@ import {
   FolderPlus,
   ChevronDown,
   Loader2,
+  LogInIcon,
 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -125,55 +127,70 @@ export default function StagingArea({
               ))}
             </div>
           </ScrollArea>
-          <div className="p-4 border-t space-y-2 bg-background">
-            <p className="text-xs text-muted-foreground text-center mb-2">
-              Save staged verses into a collection.
-            </p>
-            <div className="flex gap-2">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="secondary"
-                    className="flex-1"
-                    disabled={!session || addVersesMutation.isPending}
-                  >
-                    {addVersesMutation.isPending ? (
-                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+          {session ? (
+            <div className="p-4 border-t space-y-2 bg-background">
+              <p className="text-xs text-muted-foreground text-center mb-2">
+                Save staged verses into a collection.
+              </p>
+              <div className="flex gap-2">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="secondary"
+                      className="flex-1"
+                      disabled={addVersesMutation.isPending}
+                    >
+                      {addVersesMutation.isPending ? (
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      ) : (
+                        <FolderPlus className="h-4 w-4 mr-2" />
+                      )}
+                      Add to Existing
+                      <ChevronDown className="h-4 w-4 ml-auto" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-[350px]">
+                    {collections && collections.length > 0 ? (
+                      collections.map((collection) => (
+                        <DropdownMenuItem
+                          key={collection.id}
+                          onClick={() => handleAddToCollection(collection.id)}
+                        >
+                          {collection.name}
+                        </DropdownMenuItem>
+                      ))
                     ) : (
-                      <FolderPlus className="h-4 w-4 mr-2" />
-                    )}
-                    Add to Existing
-                    <ChevronDown className="h-4 w-4 ml-auto" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-[350px]">
-                  {collections && collections.length > 0 ? (
-                    collections.map((collection) => (
-                      <DropdownMenuItem
-                        key={collection.id}
-                        onClick={() => handleAddToCollection(collection.id)}
-                      >
-                        {collection.name}
+                      <DropdownMenuItem disabled>
+                        No collections available.
                       </DropdownMenuItem>
-                    ))
-                  ) : (
-                    <DropdownMenuItem disabled>
-                      No collections available.
-                    </DropdownMenuItem>
-                  )}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
 
-              <Button
-                className="flex-1"
-                onClick={() => setIsModalOpen(true)}
-                disabled={!session}
-              >
-                <PlusCircle className="h-4 w-4 mr-2" />
-                Save as New
+                <Button
+                  className="flex-1"
+                  onClick={() => setIsModalOpen(true)}
+                >
+                  <PlusCircle className="h-4 w-4 mr-2" />
+                  Save as New
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="p-4 border-t space-y-2 bg-background text-center">
+              <p className="text-sm font-semibold">Login to Save Verses</p>
+              <p className="text-xs text-muted-foreground">
+                You have {stagedVerses.length} verse(s) staged. Log in or create an
+                account to save them to a permanent collection.
+              </p>
+              <Button className="w-full mt-2" asChild>
+                <Link to="/login" search={{ redirect: '/app' }}>
+                  <LogInIcon className="h-4 w-4 mr-2" />
+                  Login or Register
+                </Link>
               </Button>
             </div>
-          </div>
+          )}
         </>
       ) : (
         <div className="flex-grow flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
@@ -185,7 +202,7 @@ export default function StagingArea({
         </div>
       )}
     </aside>
-    {hasItems && (
+    {hasItems && session && (
       <SaveToNewCollectionModal
         isOpen={isModalOpen}
         onOpenChange={setIsModalOpen}

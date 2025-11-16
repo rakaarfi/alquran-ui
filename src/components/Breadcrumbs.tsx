@@ -1,0 +1,132 @@
+import { Link, useLocation, useMatches } from '@tanstack/react-router'
+import { ChevronRightIcon } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
+import { authenticatedFetch } from '@/api/client'
+import type { Collection, Curriculum } from '@/types/api'
+
+// Helper function to humanize path segments
+function humanize(str: string): string {
+  // Handle special cases
+  const specialCases: Record<string, string> = {
+    dashboard: 'Dashboard',
+    collections: 'My Collections',
+    curriculums: 'My Curriculums',
+    settings: 'Settings',
+    new: 'New',
+    edit: 'Edit',
+    levels: 'Levels',
+    'admin-users': 'User Management',
+  }
+
+  // Check if it's a special case
+  if (specialCases[str]) {
+    return specialCases[str]
+  }
+
+  // Check if it's an ID (number or UUID-like)
+  if (/^\d+$/.test(str) || /^[a-f0-9-]{36}$/.test(str)) {
+    return `#${str.slice(0, 8)}...` // Show shortened ID
+  }
+
+  // Default: capitalize first letter and replace hyphens/underscores
+  return str
+    .split(/[-_]/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+}
+
+export function Breadcrumbs() {
+  const location = useLocation()
+  const pathname = location.pathname
+  const matches = useMatches()
+  
+  // Extract IDs from pathname for fetching names
+  const collectionIdMatch = pathname.match(/\/collections\/(\d+)/)
+  const curriculumIdMatch = pathname.match(/\/curriculums\/(\d+)/)
+  
+  const collectionId = collectionIdMatch?.[1]
+  const curriculumId = curriculumIdMatch?.[1]
+  
+  // Fetch collection name if on a collection page
+  const { data: collection } = useQuery<Collection>({
+    queryKey: ['collection', collectionId],
+    queryFn: () => authenticatedFetch(`/collections/${collectionId}`),
+    enabled: !!collectionId,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  })
+  
+  // Fetch curriculum name if on a curriculum page
+  const { data: curriculum } = useQuery<Curriculum>({
+    queryKey: ['curriculum', curriculumId],
+    queryFn: () => authenticatedFetch(`/curriculums/${curriculumId}`),
+    enabled: !!curriculumId,
+    staleTime: 5 * 60 * 1000,
+  })
+
+  // Create a simple map with fetched names
+  const routeDataMap = new Map<string, string>()
+  
+  // Add collection name if we have it
+  if (collection?.name && collectionId) {
+    const basePath = `/dashboard/collections/${collectionId}`
+    routeDataMap.set(basePath, collection.name)
+    routeDataMap.set(basePath + '/', collection.name)
+  }
+  
+  // Add curriculum name if we have it
+  if (curriculum?.name && curriculumId) {
+    const basePath = `/dashboard/curriculums/${curriculumId}`
+    routeDataMap.set(basePath, curriculum.name)
+    routeDataMap.set(basePath + '/', curriculum.name)
+  }
+
+  // Split path and filter out empty segments
+  const segments = pathname.split('/').filter(Boolean)
+
+  // Don't show breadcrumbs on root paths or single-level paths
+  if (segments.length <= 1) {
+    return null
+  }
+
+  // Build breadcrumb items
+  const breadcrumbs = segments.map((segment, index) => {
+    const to = '/' + segments.slice(0, index + 1).join('/')
+    const isLast = index === segments.length - 1
+
+    // Try to get dynamic name - check both with and without trailing slash
+    const dynamicName = routeDataMap.get(to) || routeDataMap.get(to + '/')
+    
+    let label = humanize(segment)
+
+    // Override with dynamic name if available
+    if (dynamicName) {
+      label = dynamicName
+    }
+
+    return {
+      label,
+      to,
+      isLast,
+    }
+  })
+
+  return (
+    <nav className="flex items-center space-x-2 text-sm text-muted-foreground mb-6 px-6 pt-6">
+      {breadcrumbs.map((crumb, index) => (
+        <div key={index} className="flex items-center space-x-2">
+          {index > 0 && <ChevronRightIcon className="h-4 w-4" />}
+          {crumb.isLast ? (
+            <span className="font-medium text-foreground">{crumb.label}</span>
+          ) : (
+            <Link
+              to={crumb.to}
+              className="hover:text-foreground transition-colors"
+            >
+              {crumb.label}
+            </Link>
+          )}
+        </div>
+      ))}
+    </nav>
+  )
+}

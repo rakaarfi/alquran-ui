@@ -15,9 +15,9 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthAppRouteImport } from './routes/_auth/app'
 import { Route as AuthDashboardIndexRouteImport } from './routes/_auth/dashboard/index'
 import { Route as ShareCollectionsTokenRouteImport } from './routes/share/collections/$token'
 import { Route as AuthDashboardSettingsRouteImport } from './routes/_auth/dashboard/settings'
@@ -67,6 +67,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
@@ -75,11 +80,6 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthAppRoute = AuthAppRouteImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => AuthRoute,
 } as any)
 const AuthDashboardIndexRoute = AuthDashboardIndexRouteImport.update({
   id: '/dashboard/',
@@ -188,13 +188,13 @@ const AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRoute
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/app': typeof AuthAppRoute
   '/dashboard/admin-users': typeof AuthDashboardAdminUsersRoute
   '/dashboard/collections': typeof AuthDashboardCollectionsRouteWithChildren
   '/dashboard/curriculums': typeof AuthDashboardCurriculumsRouteWithChildren
@@ -216,13 +216,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app': typeof AppRoute
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/app': typeof AuthAppRoute
   '/dashboard/admin-users': typeof AuthDashboardAdminUsersRoute
   '/dashboard/settings': typeof AuthDashboardSettingsRoute
   '/share/collections/$token': typeof ShareCollectionsTokenRoute
@@ -242,13 +242,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
+  '/app': typeof AppRoute
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/_auth/app': typeof AuthAppRoute
   '/_auth/dashboard/admin-users': typeof AuthDashboardAdminUsersRoute
   '/_auth/dashboard/collections': typeof AuthDashboardCollectionsRouteWithChildren
   '/_auth/dashboard/curriculums': typeof AuthDashboardCurriculumsRouteWithChildren
@@ -272,13 +272,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/app'
     | '/login'
     | '/recovery'
     | '/register'
     | '/terms'
     | '/test-dark-mode'
     | '/update-password'
-    | '/app'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
@@ -300,13 +300,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/app'
     | '/login'
     | '/recovery'
     | '/register'
     | '/terms'
     | '/test-dark-mode'
     | '/update-password'
-    | '/app'
     | '/dashboard/admin-users'
     | '/dashboard/settings'
     | '/share/collections/$token'
@@ -325,13 +325,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_auth'
+    | '/app'
     | '/login'
     | '/recovery'
     | '/register'
     | '/terms'
     | '/test-dark-mode'
     | '/update-password'
-    | '/_auth/app'
     | '/_auth/dashboard/admin-users'
     | '/_auth/dashboard/collections'
     | '/_auth/dashboard/curriculums'
@@ -355,6 +355,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
+  AppRoute: typeof AppRoute
   LoginRoute: typeof LoginRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
@@ -408,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth': {
       id: '/_auth'
       path: ''
@@ -421,13 +429,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_auth/app': {
-      id: '/_auth/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AuthAppRouteImport
-      parentRoute: typeof AuthRoute
     }
     '/_auth/dashboard/': {
       id: '/_auth/dashboard/'
@@ -639,7 +640,6 @@ const AuthDashboardCurriculumsRouteWithChildren =
   )
 
 interface AuthRouteChildren {
-  AuthAppRoute: typeof AuthAppRoute
   AuthDashboardAdminUsersRoute: typeof AuthDashboardAdminUsersRoute
   AuthDashboardCollectionsRoute: typeof AuthDashboardCollectionsRouteWithChildren
   AuthDashboardCurriculumsRoute: typeof AuthDashboardCurriculumsRouteWithChildren
@@ -648,7 +648,6 @@ interface AuthRouteChildren {
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
-  AuthAppRoute: AuthAppRoute,
   AuthDashboardAdminUsersRoute: AuthDashboardAdminUsersRoute,
   AuthDashboardCollectionsRoute: AuthDashboardCollectionsRouteWithChildren,
   AuthDashboardCurriculumsRoute: AuthDashboardCurriculumsRouteWithChildren,
@@ -661,6 +660,7 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
+  AppRoute: AppRoute,
   LoginRoute: LoginRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,
