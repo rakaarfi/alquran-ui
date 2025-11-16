@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
-import type { Curriculum } from '@/types/api'
+import type { Collection } from '@/types/api'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -37,41 +37,38 @@ import {
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 
-export const Route = createFileRoute('/dashboard/curriculums/')({
-  component: CurriculumsPage,
+export const Route = createFileRoute('/_auth/dashboard/collections/')({
+  component: CollectionsPage,
 })
 
-const getCurriculums = (): Promise<Curriculum[]> =>
-  authenticatedFetch('/curriculums')
-const deleteCurriculum = (curriculum: Curriculum): Promise<null> =>
-  authenticatedFetch(`/curriculums/${curriculum.id}`, { method: 'DELETE' })
+const getCollections = (): Promise<Collection[]> =>
+  authenticatedFetch('/collections')
 
-function CurriculumsPage() {
+function CollectionsPage() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const [itemToDelete, setItemToDelete] = useState<Curriculum | null>(null)
+  const [itemToDelete, setItemToDelete] = useState<Collection | null>(null)
 
   const {
-    data: curriculums,
+    data: collections,
     isLoading,
     isError,
     error,
   } = useQuery({
-    queryKey: ['curriculums'],
-    queryFn: getCurriculums,
+    queryKey: ['collections'],
+    queryFn: getCollections,
   })
 
   const deleteMutation = useMutation({
-    mutationFn: deleteCurriculum,
-    onSuccess: (_, deletedCurriculum) => {
-      queryClient.invalidateQueries({ queryKey: ['curriculums'] })
-      toast.success(
-        t('curriculum.deleteDialog.success', { name: deletedCurriculum.name }),
-      )
+    mutationFn: (collectionId: number): Promise<null> =>
+      authenticatedFetch(`/collections/${collectionId}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['collections'] })
+      toast.success(t('collection.toast.deletedSuccess'))
       setItemToDelete(null)
     },
     onError: (err) => {
-      toast.error(t('curriculum.deleteDialog.error', { message: err.message }))
+      toast.error(t('collection.toast.deletedError', { message: err.message }))
       setItemToDelete(null)
     },
   })
@@ -79,29 +76,29 @@ function CurriculumsPage() {
   return (
     <>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">{t('curriculum.title')}</h1>
+        <h1 className="text-3xl font-bold">{t('collection.title')}</h1>
         <Button asChild>
-          <Link to="/dashboard/curriculums/new">
+          <Link to="/dashboard/collections/new">
             <PlusCircleIcon className="mr-2 h-4 w-4" />
-            {t('curriculum.createNew')}
+            {t('collection.createNew')}
           </Link>
         </Button>
       </div>
 
-      {isLoading && <p>{t('curriculum.loading')}</p>}
+      {isLoading && <p>{t('collection.loading')}</p>}
       {isError && (
         <p className="text-red-500">
-          {t('curriculum.error', { message: error.message })}
+          {t('collection.error', { message: error.message })}
         </p>
       )}
 
-      {curriculums && (
+      {collections && collections.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {curriculums.map((curr) => (
-            <Card key={curr.id}>
+          {collections.map((coll) => (
+            <Card key={coll.id}>
               <CardHeader>
                 <div className="flex justify-between items-start">
-                  <CardTitle className="pr-4">{curr.name}</CardTitle>
+                  <CardTitle className="pr-4">{coll.name}</CardTitle>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
@@ -112,48 +109,64 @@ function CurriculumsPage() {
                         <MoreHorizontal className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent>
+                    <DropdownMenuContent align="end">
                       <DropdownMenuItem asChild>
                         <Link
-                          to="/dashboard/curriculums/$curriculumId/edit"
-                          params={{ curriculumId: curr.id.toString() }}
+                          to="/dashboard/collections/$collectionId/edit"
+                          params={{ collectionId: coll.id.toString() }}
                         >
                           <PencilIcon className="mr-2 h-4 w-4" />
-                          <span>{t('curriculum.actions.edit')}</span>
+                          <span>{t('collection.actions.edit')}</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
-                        onClick={() => setItemToDelete(curr)}
-                        className="text-red-600 focus:text-red-600 focus:bg-red-50"
+                        onClick={() => setItemToDelete(coll)}
+                        className="text-red-600 focus:text-red-600"
                       >
                         <Trash2Icon className="mr-2 h-4 w-4" />
-                        <span>{t('curriculum.actions.delete')}</span>
+                        <span>{t('collection.actions.delete')}</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
                 <CardDescription>
-                  {curr.description || t('curriculum.noDescription')}
+                  {coll.description || t('collection.noDescription')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  {t('curriculum.created')}:{' '}
-                  {new Date(curr.created_at).toLocaleDateString()}
+                  {t('collection.created')}:{' '}
+                  {new Date(coll.created_at).toLocaleDateString()}
                 </p>
               </CardContent>
               <CardFooter>
                 <Button asChild className="w-full">
                   <Link
-                    to="/dashboard/curriculums/$curriculumId"
-                    params={{ curriculumId: curr.id.toString() }}
+                    to="/dashboard/collections/$collectionId"
+                    params={{ collectionId: coll.id.toString() }}
                   >
-                    {t('curriculum.viewDetails')}
+                    {t('collection.viewDetails')}
                   </Link>
                 </Button>
               </CardFooter>
             </Card>
           ))}
+        </div>
+      )}
+
+      {collections && collections.length === 0 && (
+        <div className="text-center py-12 border-2 border-dashed rounded-lg">
+          <h3 className="text-lg font-semibold">
+            {t('collection.empty.title')}
+          </h3>
+          <p className="text-muted-foreground mt-2">
+            {t('collection.empty.description')}
+          </p>
+          <Button asChild className="mt-4">
+            <Link to="/dashboard/collections/new">
+              {t('collection.empty.cta')}
+            </Link>
+          </Button>
         </div>
       )}
 
@@ -164,25 +177,25 @@ function CurriculumsPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t('curriculum.deleteDialog.title')}
+              {t('collection.deleteDialog.title')}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t('curriculum.deleteDialog.description', {
+              {t('collection.deleteDialog.description.collection', {
                 name: itemToDelete?.name,
               })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>
-              {t('curriculum.deleteDialog.cancel')}
+              {t('collection.deleteDialog.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={() =>
-                itemToDelete && deleteMutation.mutate(itemToDelete)
+                itemToDelete && deleteMutation.mutate(itemToDelete.id)
               }
               className="bg-red-500 hover:bg-red-600"
             >
-              {t('curriculum.deleteDialog.confirm')}
+              {t('collection.deleteDialog.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

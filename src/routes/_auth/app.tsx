@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/tooltip'
 import { InfoIcon } from 'lucide-react'
 
-export const Route = createFileRoute('/app')({
+export const Route = createFileRoute('/_auth/app')({
   component: AppPage,
 })
 

@@ -32,7 +32,7 @@ import {
 } from '@dnd-kit/sortable'
 import { SortableLevelCard } from '@/components/curriculum/SortableLevelCard'
 
-export const Route = createFileRoute('/dashboard/curriculums/$curriculumId/')({
+export const Route = createFileRoute('/_auth/dashboard/curriculums/$curriculumId/')({
   component: CurriculumDetailPage,
 })
 

@@ -17,7 +17,7 @@ import {
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 
-export const Route = createFileRoute('/dashboard/collections/$collectionId/edit')({
+export const Route = createFileRoute('/_auth/dashboard/collections/$collectionId/edit')({
   component: EditCollectionPage,
 })
 

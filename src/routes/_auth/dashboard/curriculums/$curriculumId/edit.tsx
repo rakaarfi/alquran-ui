@@ -18,7 +18,7 @@ import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute(
-  '/dashboard/curriculums/$curriculumId/edit',
+  '/_auth/dashboard/curriculums/$curriculumId/edit',
 )({
   component: EditCurriculumPage,
 })

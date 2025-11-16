@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 
-export const Route = createFileRoute('/dashboard/collections/new')({
+export const Route = createFileRoute('/_auth/dashboard/collections/new')({
     component: NewCollectionPage,
 })
 

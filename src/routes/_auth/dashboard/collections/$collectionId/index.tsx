@@ -40,7 +40,7 @@ import { InfoCard } from '@/components/InfoCard'
 import { ExportModal } from '@/components/ExportModal'
 import { ShareModal } from '@/components/ShareModal'
 
-export const Route = createFileRoute('/dashboard/collections/$collectionId/')({
+export const Route = createFileRoute('/_auth/dashboard/collections/$collectionId/')({
   component: CollectionDetailPage,
 })
 

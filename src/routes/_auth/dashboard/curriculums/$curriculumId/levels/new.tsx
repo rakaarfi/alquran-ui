@@ -19,7 +19,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
 
 export const Route = createFileRoute(
-  '/dashboard/curriculums/$curriculumId/levels/new',
+  '/_auth/dashboard/curriculums/$curriculumId/levels/new',
 )({
   component: NewLevelPage,
 })

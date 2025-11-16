@@ -12,7 +12,7 @@ import { ReauthModal } from '@/components/ReauthModal'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import { useTranslation } from 'react-i18next'
 
-export const Route = createFileRoute('/dashboard/settings')({
+export const Route = createFileRoute('/_auth/dashboard/settings')({
   component: SettingsPage,
 })
 

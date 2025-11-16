@@ -9,16 +9,15 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
-import { VerificationWarning } from '@/components/VerificationWarning' // Impor komponen baru
+import { VerificationWarning } from '@/components/VerificationWarning'
 
-export const Route = createFileRoute('/dashboard')({
-  component: DashboardLayout,
+export const Route = createFileRoute('/_auth')({
+  component: AuthLayout,
 })
 
-function DashboardLayout() {
+function AuthLayout() {
   const { t } = useTranslation()
   const { session, isHydrated } = useAuth()
-  console.log('DEBUG: Session object in DashboardLayout:', session)
 
   if (!isHydrated) {
     return (
@@ -31,12 +30,6 @@ function DashboardLayout() {
   if (!session) {
     return <Navigate to="/login" search={{ redirect: location.pathname }} />
   }
-
-  // --- PENGHAPUSAN HARD GATE ---
-  // Blok if (!session.isVerified) di bawah ini telah dihapus.
-  // if (!session.isVerified) {
-  //   return <Navigate to="/verify" search={{ email: session.user.email }} />
-  // }
 
   return (
     <div className="flex h-[calc(100vh-4rem)]">
@@ -102,11 +95,8 @@ function DashboardLayout() {
         </nav>
       </aside>
       <main className="flex-1 overflow-y-auto bg-muted/20">
-        {/* --- PENAMBAHAN SOFT GATE BANNER --- */}
         {!session.isVerified && <VerificationWarning />}
-        <div className="p-6 pt-0">
-          <Outlet />
-        </div>
+        <Outlet />
       </main>
     </div>
   )

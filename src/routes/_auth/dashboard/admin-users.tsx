@@ -224,6 +224,6 @@ function AdminGuard() {
   return <AdminUsersPage />
 }
 
-export const Route = createFileRoute('/dashboard/admin-users')({
+export const Route = createFileRoute('/_auth/dashboard/admin-users')({
   component: AdminGuard,
 })

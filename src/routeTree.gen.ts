@@ -15,27 +15,27 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AppRouteImport } from './routes/app'
+import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
-import { Route as DashboardCurriculumsRouteImport } from './routes/dashboard/curriculums'
-import { Route as DashboardCollectionsRouteImport } from './routes/dashboard/collections'
-import { Route as DashboardAdminUsersRouteImport } from './routes/dashboard/admin-users'
-import { Route as DashboardCurriculumsIndexRouteImport } from './routes/dashboard/curriculums/index'
-import { Route as DashboardCollectionsIndexRouteImport } from './routes/dashboard/collections/index'
+import { Route as AuthAppRouteImport } from './routes/_auth/app'
+import { Route as AuthDashboardIndexRouteImport } from './routes/_auth/dashboard/index'
 import { Route as ShareCollectionsTokenRouteImport } from './routes/share/collections/$token'
-import { Route as DashboardCurriculumsNewRouteImport } from './routes/dashboard/curriculums/new'
-import { Route as DashboardCurriculumsCurriculumIdRouteImport } from './routes/dashboard/curriculums/$curriculumId'
-import { Route as DashboardCollectionsNewRouteImport } from './routes/dashboard/collections/new'
-import { Route as DashboardCollectionsCollectionIdRouteImport } from './routes/dashboard/collections/$collectionId'
-import { Route as DashboardCurriculumsCurriculumIdIndexRouteImport } from './routes/dashboard/curriculums/$curriculumId/index'
-import { Route as DashboardCollectionsCollectionIdIndexRouteImport } from './routes/dashboard/collections/$collectionId/index'
-import { Route as DashboardCurriculumsCurriculumIdEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/edit'
-import { Route as DashboardCollectionsCollectionIdEditRouteImport } from './routes/dashboard/collections/$collectionId/edit'
-import { Route as DashboardCurriculumsCurriculumIdLevelsNewRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/new'
-import { Route as DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport } from './routes/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
+import { Route as AuthDashboardSettingsRouteImport } from './routes/_auth/dashboard/settings'
+import { Route as AuthDashboardCurriculumsRouteImport } from './routes/_auth/dashboard/curriculums'
+import { Route as AuthDashboardCollectionsRouteImport } from './routes/_auth/dashboard/collections'
+import { Route as AuthDashboardAdminUsersRouteImport } from './routes/_auth/dashboard/admin-users'
+import { Route as AuthDashboardCurriculumsIndexRouteImport } from './routes/_auth/dashboard/curriculums/index'
+import { Route as AuthDashboardCollectionsIndexRouteImport } from './routes/_auth/dashboard/collections/index'
+import { Route as AuthDashboardCurriculumsNewRouteImport } from './routes/_auth/dashboard/curriculums/new'
+import { Route as AuthDashboardCurriculumsCurriculumIdRouteImport } from './routes/_auth/dashboard/curriculums/$curriculumId'
+import { Route as AuthDashboardCollectionsNewRouteImport } from './routes/_auth/dashboard/collections/new'
+import { Route as AuthDashboardCollectionsCollectionIdRouteImport } from './routes/_auth/dashboard/collections/$collectionId'
+import { Route as AuthDashboardCurriculumsCurriculumIdIndexRouteImport } from './routes/_auth/dashboard/curriculums/$curriculumId/index'
+import { Route as AuthDashboardCollectionsCollectionIdIndexRouteImport } from './routes/_auth/dashboard/collections/$collectionId/index'
+import { Route as AuthDashboardCurriculumsCurriculumIdEditRouteImport } from './routes/_auth/dashboard/curriculums/$curriculumId/edit'
+import { Route as AuthDashboardCollectionsCollectionIdEditRouteImport } from './routes/_auth/dashboard/collections/$collectionId/edit'
+import { Route as AuthDashboardCurriculumsCurriculumIdLevelsNewRouteImport } from './routes/_auth/dashboard/curriculums/$curriculumId/levels/new'
+import { Route as AuthDashboardCurriculumsCurriculumIdLevelsLidEditRouteImport } from './routes/_auth/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
 
 const UpdatePasswordRoute = UpdatePasswordRouteImport.update({
   id: '/update-password',
@@ -67,14 +67,8 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -82,212 +76,219 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardRoute,
+const AuthAppRoute = AuthAppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => AuthRoute,
 } as any)
-const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => DashboardRoute,
+const AuthDashboardIndexRoute = AuthDashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => AuthRoute,
 } as any)
-const DashboardCurriculumsRoute = DashboardCurriculumsRouteImport.update({
-  id: '/curriculums',
-  path: '/curriculums',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardCollectionsRoute = DashboardCollectionsRouteImport.update({
-  id: '/collections',
-  path: '/collections',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAdminUsersRoute = DashboardAdminUsersRouteImport.update({
-  id: '/admin-users',
-  path: '/admin-users',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardCurriculumsIndexRoute =
-  DashboardCurriculumsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => DashboardCurriculumsRoute,
-  } as any)
-const DashboardCollectionsIndexRoute =
-  DashboardCollectionsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => DashboardCollectionsRoute,
-  } as any)
 const ShareCollectionsTokenRoute = ShareCollectionsTokenRouteImport.update({
   id: '/share/collections/$token',
   path: '/share/collections/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardCurriculumsNewRoute = DashboardCurriculumsNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => DashboardCurriculumsRoute,
+const AuthDashboardSettingsRoute = AuthDashboardSettingsRouteImport.update({
+  id: '/dashboard/settings',
+  path: '/dashboard/settings',
+  getParentRoute: () => AuthRoute,
 } as any)
-const DashboardCurriculumsCurriculumIdRoute =
-  DashboardCurriculumsCurriculumIdRouteImport.update({
+const AuthDashboardCurriculumsRoute =
+  AuthDashboardCurriculumsRouteImport.update({
+    id: '/dashboard/curriculums',
+    path: '/dashboard/curriculums',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthDashboardCollectionsRoute =
+  AuthDashboardCollectionsRouteImport.update({
+    id: '/dashboard/collections',
+    path: '/dashboard/collections',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthDashboardAdminUsersRoute = AuthDashboardAdminUsersRouteImport.update({
+  id: '/dashboard/admin-users',
+  path: '/dashboard/admin-users',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthDashboardCurriculumsIndexRoute =
+  AuthDashboardCurriculumsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthDashboardCurriculumsRoute,
+  } as any)
+const AuthDashboardCollectionsIndexRoute =
+  AuthDashboardCollectionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthDashboardCollectionsRoute,
+  } as any)
+const AuthDashboardCurriculumsNewRoute =
+  AuthDashboardCurriculumsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthDashboardCurriculumsRoute,
+  } as any)
+const AuthDashboardCurriculumsCurriculumIdRoute =
+  AuthDashboardCurriculumsCurriculumIdRouteImport.update({
     id: '/$curriculumId',
     path: '/$curriculumId',
-    getParentRoute: () => DashboardCurriculumsRoute,
+    getParentRoute: () => AuthDashboardCurriculumsRoute,
   } as any)
-const DashboardCollectionsNewRoute = DashboardCollectionsNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => DashboardCollectionsRoute,
-} as any)
-const DashboardCollectionsCollectionIdRoute =
-  DashboardCollectionsCollectionIdRouteImport.update({
+const AuthDashboardCollectionsNewRoute =
+  AuthDashboardCollectionsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthDashboardCollectionsRoute,
+  } as any)
+const AuthDashboardCollectionsCollectionIdRoute =
+  AuthDashboardCollectionsCollectionIdRouteImport.update({
     id: '/$collectionId',
     path: '/$collectionId',
-    getParentRoute: () => DashboardCollectionsRoute,
+    getParentRoute: () => AuthDashboardCollectionsRoute,
   } as any)
-const DashboardCurriculumsCurriculumIdIndexRoute =
-  DashboardCurriculumsCurriculumIdIndexRouteImport.update({
+const AuthDashboardCurriculumsCurriculumIdIndexRoute =
+  AuthDashboardCurriculumsCurriculumIdIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
+    getParentRoute: () => AuthDashboardCurriculumsCurriculumIdRoute,
   } as any)
-const DashboardCollectionsCollectionIdIndexRoute =
-  DashboardCollectionsCollectionIdIndexRouteImport.update({
+const AuthDashboardCollectionsCollectionIdIndexRoute =
+  AuthDashboardCollectionsCollectionIdIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => DashboardCollectionsCollectionIdRoute,
+    getParentRoute: () => AuthDashboardCollectionsCollectionIdRoute,
   } as any)
-const DashboardCurriculumsCurriculumIdEditRoute =
-  DashboardCurriculumsCurriculumIdEditRouteImport.update({
+const AuthDashboardCurriculumsCurriculumIdEditRoute =
+  AuthDashboardCurriculumsCurriculumIdEditRouteImport.update({
     id: '/edit',
     path: '/edit',
-    getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
+    getParentRoute: () => AuthDashboardCurriculumsCurriculumIdRoute,
   } as any)
-const DashboardCollectionsCollectionIdEditRoute =
-  DashboardCollectionsCollectionIdEditRouteImport.update({
+const AuthDashboardCollectionsCollectionIdEditRoute =
+  AuthDashboardCollectionsCollectionIdEditRouteImport.update({
     id: '/edit',
     path: '/edit',
-    getParentRoute: () => DashboardCollectionsCollectionIdRoute,
+    getParentRoute: () => AuthDashboardCollectionsCollectionIdRoute,
   } as any)
-const DashboardCurriculumsCurriculumIdLevelsNewRoute =
-  DashboardCurriculumsCurriculumIdLevelsNewRouteImport.update({
+const AuthDashboardCurriculumsCurriculumIdLevelsNewRoute =
+  AuthDashboardCurriculumsCurriculumIdLevelsNewRouteImport.update({
     id: '/levels/new',
     path: '/levels/new',
-    getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
+    getParentRoute: () => AuthDashboardCurriculumsCurriculumIdRoute,
   } as any)
-const DashboardCurriculumsCurriculumIdLevelsLidEditRoute =
-  DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport.update({
+const AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute =
+  AuthDashboardCurriculumsCurriculumIdLevelsLidEditRouteImport.update({
     id: '/levels/$Lid/edit',
     path: '/levels/$Lid/edit',
-    getParentRoute: () => DashboardCurriculumsCurriculumIdRoute,
+    getParentRoute: () => AuthDashboardCurriculumsCurriculumIdRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
-  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/dashboard/admin-users': typeof DashboardAdminUsersRoute
-  '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
-  '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
-  '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
-  '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
-  '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRouteWithChildren
-  '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/app': typeof AuthAppRoute
+  '/dashboard/admin-users': typeof AuthDashboardAdminUsersRoute
+  '/dashboard/collections': typeof AuthDashboardCollectionsRouteWithChildren
+  '/dashboard/curriculums': typeof AuthDashboardCurriculumsRouteWithChildren
+  '/dashboard/settings': typeof AuthDashboardSettingsRoute
   '/share/collections/$token': typeof ShareCollectionsTokenRoute
-  '/dashboard/collections/': typeof DashboardCollectionsIndexRoute
-  '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
-  '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
-  '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
-  '/dashboard/collections/$collectionId/': typeof DashboardCollectionsCollectionIdIndexRoute
-  '/dashboard/curriculums/$curriculumId/': typeof DashboardCurriculumsCurriculumIdIndexRoute
-  '/dashboard/curriculums/$curriculumId/levels/new': typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
-  '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
+  '/dashboard': typeof AuthDashboardIndexRoute
+  '/dashboard/collections/$collectionId': typeof AuthDashboardCollectionsCollectionIdRouteWithChildren
+  '/dashboard/collections/new': typeof AuthDashboardCollectionsNewRoute
+  '/dashboard/curriculums/$curriculumId': typeof AuthDashboardCurriculumsCurriculumIdRouteWithChildren
+  '/dashboard/curriculums/new': typeof AuthDashboardCurriculumsNewRoute
+  '/dashboard/collections/': typeof AuthDashboardCollectionsIndexRoute
+  '/dashboard/curriculums/': typeof AuthDashboardCurriculumsIndexRoute
+  '/dashboard/collections/$collectionId/edit': typeof AuthDashboardCollectionsCollectionIdEditRoute
+  '/dashboard/curriculums/$curriculumId/edit': typeof AuthDashboardCurriculumsCurriculumIdEditRoute
+  '/dashboard/collections/$collectionId/': typeof AuthDashboardCollectionsCollectionIdIndexRoute
+  '/dashboard/curriculums/$curriculumId/': typeof AuthDashboardCurriculumsCurriculumIdIndexRoute
+  '/dashboard/curriculums/$curriculumId/levels/new': typeof AuthDashboardCurriculumsCurriculumIdLevelsNewRoute
+  '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/dashboard/admin-users': typeof DashboardAdminUsersRoute
-  '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard': typeof DashboardIndexRoute
-  '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
-  '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/app': typeof AuthAppRoute
+  '/dashboard/admin-users': typeof AuthDashboardAdminUsersRoute
+  '/dashboard/settings': typeof AuthDashboardSettingsRoute
   '/share/collections/$token': typeof ShareCollectionsTokenRoute
-  '/dashboard/collections': typeof DashboardCollectionsIndexRoute
-  '/dashboard/curriculums': typeof DashboardCurriculumsIndexRoute
-  '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
-  '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
-  '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdIndexRoute
-  '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdIndexRoute
-  '/dashboard/curriculums/$curriculumId/levels/new': typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
-  '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
+  '/dashboard': typeof AuthDashboardIndexRoute
+  '/dashboard/collections/new': typeof AuthDashboardCollectionsNewRoute
+  '/dashboard/curriculums/new': typeof AuthDashboardCurriculumsNewRoute
+  '/dashboard/collections': typeof AuthDashboardCollectionsIndexRoute
+  '/dashboard/curriculums': typeof AuthDashboardCurriculumsIndexRoute
+  '/dashboard/collections/$collectionId/edit': typeof AuthDashboardCollectionsCollectionIdEditRoute
+  '/dashboard/curriculums/$curriculumId/edit': typeof AuthDashboardCurriculumsCurriculumIdEditRoute
+  '/dashboard/collections/$collectionId': typeof AuthDashboardCollectionsCollectionIdIndexRoute
+  '/dashboard/curriculums/$curriculumId': typeof AuthDashboardCurriculumsCurriculumIdIndexRoute
+  '/dashboard/curriculums/$curriculumId/levels/new': typeof AuthDashboardCurriculumsCurriculumIdLevelsNewRoute
+  '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/_auth': typeof AuthRouteWithChildren
   '/login': typeof LoginRoute
   '/recovery': typeof RecoveryRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/test-dark-mode': typeof TestDarkModeRoute
   '/update-password': typeof UpdatePasswordRoute
-  '/dashboard/admin-users': typeof DashboardAdminUsersRoute
-  '/dashboard/collections': typeof DashboardCollectionsRouteWithChildren
-  '/dashboard/curriculums': typeof DashboardCurriculumsRouteWithChildren
-  '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/collections/$collectionId': typeof DashboardCollectionsCollectionIdRouteWithChildren
-  '/dashboard/collections/new': typeof DashboardCollectionsNewRoute
-  '/dashboard/curriculums/$curriculumId': typeof DashboardCurriculumsCurriculumIdRouteWithChildren
-  '/dashboard/curriculums/new': typeof DashboardCurriculumsNewRoute
+  '/_auth/app': typeof AuthAppRoute
+  '/_auth/dashboard/admin-users': typeof AuthDashboardAdminUsersRoute
+  '/_auth/dashboard/collections': typeof AuthDashboardCollectionsRouteWithChildren
+  '/_auth/dashboard/curriculums': typeof AuthDashboardCurriculumsRouteWithChildren
+  '/_auth/dashboard/settings': typeof AuthDashboardSettingsRoute
   '/share/collections/$token': typeof ShareCollectionsTokenRoute
-  '/dashboard/collections/': typeof DashboardCollectionsIndexRoute
-  '/dashboard/curriculums/': typeof DashboardCurriculumsIndexRoute
-  '/dashboard/collections/$collectionId/edit': typeof DashboardCollectionsCollectionIdEditRoute
-  '/dashboard/curriculums/$curriculumId/edit': typeof DashboardCurriculumsCurriculumIdEditRoute
-  '/dashboard/collections/$collectionId/': typeof DashboardCollectionsCollectionIdIndexRoute
-  '/dashboard/curriculums/$curriculumId/': typeof DashboardCurriculumsCurriculumIdIndexRoute
-  '/dashboard/curriculums/$curriculumId/levels/new': typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
-  '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
+  '/_auth/dashboard/': typeof AuthDashboardIndexRoute
+  '/_auth/dashboard/collections/$collectionId': typeof AuthDashboardCollectionsCollectionIdRouteWithChildren
+  '/_auth/dashboard/collections/new': typeof AuthDashboardCollectionsNewRoute
+  '/_auth/dashboard/curriculums/$curriculumId': typeof AuthDashboardCurriculumsCurriculumIdRouteWithChildren
+  '/_auth/dashboard/curriculums/new': typeof AuthDashboardCurriculumsNewRoute
+  '/_auth/dashboard/collections/': typeof AuthDashboardCollectionsIndexRoute
+  '/_auth/dashboard/curriculums/': typeof AuthDashboardCurriculumsIndexRoute
+  '/_auth/dashboard/collections/$collectionId/edit': typeof AuthDashboardCollectionsCollectionIdEditRoute
+  '/_auth/dashboard/curriculums/$curriculumId/edit': typeof AuthDashboardCurriculumsCurriculumIdEditRoute
+  '/_auth/dashboard/collections/$collectionId/': typeof AuthDashboardCollectionsCollectionIdIndexRoute
+  '/_auth/dashboard/curriculums/$curriculumId/': typeof AuthDashboardCurriculumsCurriculumIdIndexRoute
+  '/_auth/dashboard/curriculums/$curriculumId/levels/new': typeof AuthDashboardCurriculumsCurriculumIdLevelsNewRoute
+  '/_auth/dashboard/curriculums/$curriculumId/levels/$Lid/edit': typeof AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/app'
-    | '/dashboard'
     | '/login'
     | '/recovery'
     | '/register'
     | '/terms'
     | '/test-dark-mode'
     | '/update-password'
+    | '/app'
     | '/dashboard/admin-users'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
     | '/dashboard/settings'
-    | '/dashboard/'
+    | '/share/collections/$token'
+    | '/dashboard'
     | '/dashboard/collections/$collectionId'
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/$curriculumId'
     | '/dashboard/curriculums/new'
-    | '/share/collections/$token'
     | '/dashboard/collections/'
     | '/dashboard/curriculums/'
     | '/dashboard/collections/$collectionId/edit'
@@ -299,19 +300,19 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/app'
     | '/login'
     | '/recovery'
     | '/register'
     | '/terms'
     | '/test-dark-mode'
     | '/update-password'
+    | '/app'
     | '/dashboard/admin-users'
     | '/dashboard/settings'
+    | '/share/collections/$token'
     | '/dashboard'
     | '/dashboard/collections/new'
     | '/dashboard/curriculums/new'
-    | '/share/collections/$token'
     | '/dashboard/collections'
     | '/dashboard/curriculums'
     | '/dashboard/collections/$collectionId/edit'
@@ -323,38 +324,37 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/app'
-    | '/dashboard'
+    | '/_auth'
     | '/login'
     | '/recovery'
     | '/register'
     | '/terms'
     | '/test-dark-mode'
     | '/update-password'
-    | '/dashboard/admin-users'
-    | '/dashboard/collections'
-    | '/dashboard/curriculums'
-    | '/dashboard/settings'
-    | '/dashboard/'
-    | '/dashboard/collections/$collectionId'
-    | '/dashboard/collections/new'
-    | '/dashboard/curriculums/$curriculumId'
-    | '/dashboard/curriculums/new'
+    | '/_auth/app'
+    | '/_auth/dashboard/admin-users'
+    | '/_auth/dashboard/collections'
+    | '/_auth/dashboard/curriculums'
+    | '/_auth/dashboard/settings'
     | '/share/collections/$token'
-    | '/dashboard/collections/'
-    | '/dashboard/curriculums/'
-    | '/dashboard/collections/$collectionId/edit'
-    | '/dashboard/curriculums/$curriculumId/edit'
-    | '/dashboard/collections/$collectionId/'
-    | '/dashboard/curriculums/$curriculumId/'
-    | '/dashboard/curriculums/$curriculumId/levels/new'
-    | '/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
+    | '/_auth/dashboard/'
+    | '/_auth/dashboard/collections/$collectionId'
+    | '/_auth/dashboard/collections/new'
+    | '/_auth/dashboard/curriculums/$curriculumId'
+    | '/_auth/dashboard/curriculums/new'
+    | '/_auth/dashboard/collections/'
+    | '/_auth/dashboard/curriculums/'
+    | '/_auth/dashboard/collections/$collectionId/edit'
+    | '/_auth/dashboard/curriculums/$curriculumId/edit'
+    | '/_auth/dashboard/collections/$collectionId/'
+    | '/_auth/dashboard/curriculums/$curriculumId/'
+    | '/_auth/dashboard/curriculums/$curriculumId/levels/new'
+    | '/_auth/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AppRoute: typeof AppRoute
-  DashboardRoute: typeof DashboardRouteWithChildren
+  AuthRoute: typeof AuthRouteWithChildren
   LoginRoute: typeof LoginRoute
   RecoveryRoute: typeof RecoveryRoute
   RegisterRoute: typeof RegisterRoute
@@ -408,18 +408,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -429,54 +422,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/': {
-      id: '/dashboard/'
-      path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
+    '/_auth/app': {
+      id: '/_auth/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthAppRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/dashboard/settings': {
-      id: '/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof DashboardSettingsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/curriculums': {
-      id: '/dashboard/curriculums'
-      path: '/curriculums'
-      fullPath: '/dashboard/curriculums'
-      preLoaderRoute: typeof DashboardCurriculumsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/collections': {
-      id: '/dashboard/collections'
-      path: '/collections'
-      fullPath: '/dashboard/collections'
-      preLoaderRoute: typeof DashboardCollectionsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/admin-users': {
-      id: '/dashboard/admin-users'
-      path: '/admin-users'
-      fullPath: '/dashboard/admin-users'
-      preLoaderRoute: typeof DashboardAdminUsersRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/curriculums/': {
-      id: '/dashboard/curriculums/'
-      path: '/'
-      fullPath: '/dashboard/curriculums/'
-      preLoaderRoute: typeof DashboardCurriculumsIndexRouteImport
-      parentRoute: typeof DashboardCurriculumsRoute
-    }
-    '/dashboard/collections/': {
-      id: '/dashboard/collections/'
-      path: '/'
-      fullPath: '/dashboard/collections/'
-      preLoaderRoute: typeof DashboardCollectionsIndexRouteImport
-      parentRoute: typeof DashboardCollectionsRoute
+    '/_auth/dashboard/': {
+      id: '/_auth/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthDashboardIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/share/collections/$token': {
       id: '/share/collections/$token'
@@ -485,177 +443,224 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShareCollectionsTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/curriculums/new': {
-      id: '/dashboard/curriculums/new'
+    '/_auth/dashboard/settings': {
+      id: '/_auth/dashboard/settings'
+      path: '/dashboard/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof AuthDashboardSettingsRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/dashboard/curriculums': {
+      id: '/_auth/dashboard/curriculums'
+      path: '/dashboard/curriculums'
+      fullPath: '/dashboard/curriculums'
+      preLoaderRoute: typeof AuthDashboardCurriculumsRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/dashboard/collections': {
+      id: '/_auth/dashboard/collections'
+      path: '/dashboard/collections'
+      fullPath: '/dashboard/collections'
+      preLoaderRoute: typeof AuthDashboardCollectionsRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/dashboard/admin-users': {
+      id: '/_auth/dashboard/admin-users'
+      path: '/dashboard/admin-users'
+      fullPath: '/dashboard/admin-users'
+      preLoaderRoute: typeof AuthDashboardAdminUsersRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/dashboard/curriculums/': {
+      id: '/_auth/dashboard/curriculums/'
+      path: '/'
+      fullPath: '/dashboard/curriculums/'
+      preLoaderRoute: typeof AuthDashboardCurriculumsIndexRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsRoute
+    }
+    '/_auth/dashboard/collections/': {
+      id: '/_auth/dashboard/collections/'
+      path: '/'
+      fullPath: '/dashboard/collections/'
+      preLoaderRoute: typeof AuthDashboardCollectionsIndexRouteImport
+      parentRoute: typeof AuthDashboardCollectionsRoute
+    }
+    '/_auth/dashboard/curriculums/new': {
+      id: '/_auth/dashboard/curriculums/new'
       path: '/new'
       fullPath: '/dashboard/curriculums/new'
-      preLoaderRoute: typeof DashboardCurriculumsNewRouteImport
-      parentRoute: typeof DashboardCurriculumsRoute
+      preLoaderRoute: typeof AuthDashboardCurriculumsNewRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsRoute
     }
-    '/dashboard/curriculums/$curriculumId': {
-      id: '/dashboard/curriculums/$curriculumId'
+    '/_auth/dashboard/curriculums/$curriculumId': {
+      id: '/_auth/dashboard/curriculums/$curriculumId'
       path: '/$curriculumId'
       fullPath: '/dashboard/curriculums/$curriculumId'
-      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdRouteImport
-      parentRoute: typeof DashboardCurriculumsRoute
+      preLoaderRoute: typeof AuthDashboardCurriculumsCurriculumIdRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsRoute
     }
-    '/dashboard/collections/new': {
-      id: '/dashboard/collections/new'
+    '/_auth/dashboard/collections/new': {
+      id: '/_auth/dashboard/collections/new'
       path: '/new'
       fullPath: '/dashboard/collections/new'
-      preLoaderRoute: typeof DashboardCollectionsNewRouteImport
-      parentRoute: typeof DashboardCollectionsRoute
+      preLoaderRoute: typeof AuthDashboardCollectionsNewRouteImport
+      parentRoute: typeof AuthDashboardCollectionsRoute
     }
-    '/dashboard/collections/$collectionId': {
-      id: '/dashboard/collections/$collectionId'
+    '/_auth/dashboard/collections/$collectionId': {
+      id: '/_auth/dashboard/collections/$collectionId'
       path: '/$collectionId'
       fullPath: '/dashboard/collections/$collectionId'
-      preLoaderRoute: typeof DashboardCollectionsCollectionIdRouteImport
-      parentRoute: typeof DashboardCollectionsRoute
+      preLoaderRoute: typeof AuthDashboardCollectionsCollectionIdRouteImport
+      parentRoute: typeof AuthDashboardCollectionsRoute
     }
-    '/dashboard/curriculums/$curriculumId/': {
-      id: '/dashboard/curriculums/$curriculumId/'
+    '/_auth/dashboard/curriculums/$curriculumId/': {
+      id: '/_auth/dashboard/curriculums/$curriculumId/'
       path: '/'
       fullPath: '/dashboard/curriculums/$curriculumId/'
-      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdIndexRouteImport
-      parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
+      preLoaderRoute: typeof AuthDashboardCurriculumsCurriculumIdIndexRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsCurriculumIdRoute
     }
-    '/dashboard/collections/$collectionId/': {
-      id: '/dashboard/collections/$collectionId/'
+    '/_auth/dashboard/collections/$collectionId/': {
+      id: '/_auth/dashboard/collections/$collectionId/'
       path: '/'
       fullPath: '/dashboard/collections/$collectionId/'
-      preLoaderRoute: typeof DashboardCollectionsCollectionIdIndexRouteImport
-      parentRoute: typeof DashboardCollectionsCollectionIdRoute
+      preLoaderRoute: typeof AuthDashboardCollectionsCollectionIdIndexRouteImport
+      parentRoute: typeof AuthDashboardCollectionsCollectionIdRoute
     }
-    '/dashboard/curriculums/$curriculumId/edit': {
-      id: '/dashboard/curriculums/$curriculumId/edit'
+    '/_auth/dashboard/curriculums/$curriculumId/edit': {
+      id: '/_auth/dashboard/curriculums/$curriculumId/edit'
       path: '/edit'
       fullPath: '/dashboard/curriculums/$curriculumId/edit'
-      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdEditRouteImport
-      parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
+      preLoaderRoute: typeof AuthDashboardCurriculumsCurriculumIdEditRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsCurriculumIdRoute
     }
-    '/dashboard/collections/$collectionId/edit': {
-      id: '/dashboard/collections/$collectionId/edit'
+    '/_auth/dashboard/collections/$collectionId/edit': {
+      id: '/_auth/dashboard/collections/$collectionId/edit'
       path: '/edit'
       fullPath: '/dashboard/collections/$collectionId/edit'
-      preLoaderRoute: typeof DashboardCollectionsCollectionIdEditRouteImport
-      parentRoute: typeof DashboardCollectionsCollectionIdRoute
+      preLoaderRoute: typeof AuthDashboardCollectionsCollectionIdEditRouteImport
+      parentRoute: typeof AuthDashboardCollectionsCollectionIdRoute
     }
-    '/dashboard/curriculums/$curriculumId/levels/new': {
-      id: '/dashboard/curriculums/$curriculumId/levels/new'
+    '/_auth/dashboard/curriculums/$curriculumId/levels/new': {
+      id: '/_auth/dashboard/curriculums/$curriculumId/levels/new'
       path: '/levels/new'
       fullPath: '/dashboard/curriculums/$curriculumId/levels/new'
-      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdLevelsNewRouteImport
-      parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
+      preLoaderRoute: typeof AuthDashboardCurriculumsCurriculumIdLevelsNewRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsCurriculumIdRoute
     }
-    '/dashboard/curriculums/$curriculumId/levels/$Lid/edit': {
-      id: '/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
+    '/_auth/dashboard/curriculums/$curriculumId/levels/$Lid/edit': {
+      id: '/_auth/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
       path: '/levels/$Lid/edit'
       fullPath: '/dashboard/curriculums/$curriculumId/levels/$Lid/edit'
-      preLoaderRoute: typeof DashboardCurriculumsCurriculumIdLevelsLidEditRouteImport
-      parentRoute: typeof DashboardCurriculumsCurriculumIdRoute
+      preLoaderRoute: typeof AuthDashboardCurriculumsCurriculumIdLevelsLidEditRouteImport
+      parentRoute: typeof AuthDashboardCurriculumsCurriculumIdRoute
     }
   }
 }
 
-interface DashboardCollectionsCollectionIdRouteChildren {
-  DashboardCollectionsCollectionIdEditRoute: typeof DashboardCollectionsCollectionIdEditRoute
-  DashboardCollectionsCollectionIdIndexRoute: typeof DashboardCollectionsCollectionIdIndexRoute
+interface AuthDashboardCollectionsCollectionIdRouteChildren {
+  AuthDashboardCollectionsCollectionIdEditRoute: typeof AuthDashboardCollectionsCollectionIdEditRoute
+  AuthDashboardCollectionsCollectionIdIndexRoute: typeof AuthDashboardCollectionsCollectionIdIndexRoute
 }
 
-const DashboardCollectionsCollectionIdRouteChildren: DashboardCollectionsCollectionIdRouteChildren =
+const AuthDashboardCollectionsCollectionIdRouteChildren: AuthDashboardCollectionsCollectionIdRouteChildren =
   {
-    DashboardCollectionsCollectionIdEditRoute:
-      DashboardCollectionsCollectionIdEditRoute,
-    DashboardCollectionsCollectionIdIndexRoute:
-      DashboardCollectionsCollectionIdIndexRoute,
+    AuthDashboardCollectionsCollectionIdEditRoute:
+      AuthDashboardCollectionsCollectionIdEditRoute,
+    AuthDashboardCollectionsCollectionIdIndexRoute:
+      AuthDashboardCollectionsCollectionIdIndexRoute,
   }
 
-const DashboardCollectionsCollectionIdRouteWithChildren =
-  DashboardCollectionsCollectionIdRoute._addFileChildren(
-    DashboardCollectionsCollectionIdRouteChildren,
+const AuthDashboardCollectionsCollectionIdRouteWithChildren =
+  AuthDashboardCollectionsCollectionIdRoute._addFileChildren(
+    AuthDashboardCollectionsCollectionIdRouteChildren,
   )
 
-interface DashboardCollectionsRouteChildren {
-  DashboardCollectionsCollectionIdRoute: typeof DashboardCollectionsCollectionIdRouteWithChildren
-  DashboardCollectionsNewRoute: typeof DashboardCollectionsNewRoute
-  DashboardCollectionsIndexRoute: typeof DashboardCollectionsIndexRoute
+interface AuthDashboardCollectionsRouteChildren {
+  AuthDashboardCollectionsCollectionIdRoute: typeof AuthDashboardCollectionsCollectionIdRouteWithChildren
+  AuthDashboardCollectionsNewRoute: typeof AuthDashboardCollectionsNewRoute
+  AuthDashboardCollectionsIndexRoute: typeof AuthDashboardCollectionsIndexRoute
 }
 
-const DashboardCollectionsRouteChildren: DashboardCollectionsRouteChildren = {
-  DashboardCollectionsCollectionIdRoute:
-    DashboardCollectionsCollectionIdRouteWithChildren,
-  DashboardCollectionsNewRoute: DashboardCollectionsNewRoute,
-  DashboardCollectionsIndexRoute: DashboardCollectionsIndexRoute,
-}
-
-const DashboardCollectionsRouteWithChildren =
-  DashboardCollectionsRoute._addFileChildren(DashboardCollectionsRouteChildren)
-
-interface DashboardCurriculumsCurriculumIdRouteChildren {
-  DashboardCurriculumsCurriculumIdEditRoute: typeof DashboardCurriculumsCurriculumIdEditRoute
-  DashboardCurriculumsCurriculumIdIndexRoute: typeof DashboardCurriculumsCurriculumIdIndexRoute
-  DashboardCurriculumsCurriculumIdLevelsNewRoute: typeof DashboardCurriculumsCurriculumIdLevelsNewRoute
-  DashboardCurriculumsCurriculumIdLevelsLidEditRoute: typeof DashboardCurriculumsCurriculumIdLevelsLidEditRoute
-}
-
-const DashboardCurriculumsCurriculumIdRouteChildren: DashboardCurriculumsCurriculumIdRouteChildren =
+const AuthDashboardCollectionsRouteChildren: AuthDashboardCollectionsRouteChildren =
   {
-    DashboardCurriculumsCurriculumIdEditRoute:
-      DashboardCurriculumsCurriculumIdEditRoute,
-    DashboardCurriculumsCurriculumIdIndexRoute:
-      DashboardCurriculumsCurriculumIdIndexRoute,
-    DashboardCurriculumsCurriculumIdLevelsNewRoute:
-      DashboardCurriculumsCurriculumIdLevelsNewRoute,
-    DashboardCurriculumsCurriculumIdLevelsLidEditRoute:
-      DashboardCurriculumsCurriculumIdLevelsLidEditRoute,
+    AuthDashboardCollectionsCollectionIdRoute:
+      AuthDashboardCollectionsCollectionIdRouteWithChildren,
+    AuthDashboardCollectionsNewRoute: AuthDashboardCollectionsNewRoute,
+    AuthDashboardCollectionsIndexRoute: AuthDashboardCollectionsIndexRoute,
   }
 
-const DashboardCurriculumsCurriculumIdRouteWithChildren =
-  DashboardCurriculumsCurriculumIdRoute._addFileChildren(
-    DashboardCurriculumsCurriculumIdRouteChildren,
+const AuthDashboardCollectionsRouteWithChildren =
+  AuthDashboardCollectionsRoute._addFileChildren(
+    AuthDashboardCollectionsRouteChildren,
   )
 
-interface DashboardCurriculumsRouteChildren {
-  DashboardCurriculumsCurriculumIdRoute: typeof DashboardCurriculumsCurriculumIdRouteWithChildren
-  DashboardCurriculumsNewRoute: typeof DashboardCurriculumsNewRoute
-  DashboardCurriculumsIndexRoute: typeof DashboardCurriculumsIndexRoute
+interface AuthDashboardCurriculumsCurriculumIdRouteChildren {
+  AuthDashboardCurriculumsCurriculumIdEditRoute: typeof AuthDashboardCurriculumsCurriculumIdEditRoute
+  AuthDashboardCurriculumsCurriculumIdIndexRoute: typeof AuthDashboardCurriculumsCurriculumIdIndexRoute
+  AuthDashboardCurriculumsCurriculumIdLevelsNewRoute: typeof AuthDashboardCurriculumsCurriculumIdLevelsNewRoute
+  AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute: typeof AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute
 }
 
-const DashboardCurriculumsRouteChildren: DashboardCurriculumsRouteChildren = {
-  DashboardCurriculumsCurriculumIdRoute:
-    DashboardCurriculumsCurriculumIdRouteWithChildren,
-  DashboardCurriculumsNewRoute: DashboardCurriculumsNewRoute,
-  DashboardCurriculumsIndexRoute: DashboardCurriculumsIndexRoute,
+const AuthDashboardCurriculumsCurriculumIdRouteChildren: AuthDashboardCurriculumsCurriculumIdRouteChildren =
+  {
+    AuthDashboardCurriculumsCurriculumIdEditRoute:
+      AuthDashboardCurriculumsCurriculumIdEditRoute,
+    AuthDashboardCurriculumsCurriculumIdIndexRoute:
+      AuthDashboardCurriculumsCurriculumIdIndexRoute,
+    AuthDashboardCurriculumsCurriculumIdLevelsNewRoute:
+      AuthDashboardCurriculumsCurriculumIdLevelsNewRoute,
+    AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute:
+      AuthDashboardCurriculumsCurriculumIdLevelsLidEditRoute,
+  }
+
+const AuthDashboardCurriculumsCurriculumIdRouteWithChildren =
+  AuthDashboardCurriculumsCurriculumIdRoute._addFileChildren(
+    AuthDashboardCurriculumsCurriculumIdRouteChildren,
+  )
+
+interface AuthDashboardCurriculumsRouteChildren {
+  AuthDashboardCurriculumsCurriculumIdRoute: typeof AuthDashboardCurriculumsCurriculumIdRouteWithChildren
+  AuthDashboardCurriculumsNewRoute: typeof AuthDashboardCurriculumsNewRoute
+  AuthDashboardCurriculumsIndexRoute: typeof AuthDashboardCurriculumsIndexRoute
 }
 
-const DashboardCurriculumsRouteWithChildren =
-  DashboardCurriculumsRoute._addFileChildren(DashboardCurriculumsRouteChildren)
+const AuthDashboardCurriculumsRouteChildren: AuthDashboardCurriculumsRouteChildren =
+  {
+    AuthDashboardCurriculumsCurriculumIdRoute:
+      AuthDashboardCurriculumsCurriculumIdRouteWithChildren,
+    AuthDashboardCurriculumsNewRoute: AuthDashboardCurriculumsNewRoute,
+    AuthDashboardCurriculumsIndexRoute: AuthDashboardCurriculumsIndexRoute,
+  }
 
-interface DashboardRouteChildren {
-  DashboardAdminUsersRoute: typeof DashboardAdminUsersRoute
-  DashboardCollectionsRoute: typeof DashboardCollectionsRouteWithChildren
-  DashboardCurriculumsRoute: typeof DashboardCurriculumsRouteWithChildren
-  DashboardSettingsRoute: typeof DashboardSettingsRoute
-  DashboardIndexRoute: typeof DashboardIndexRoute
+const AuthDashboardCurriculumsRouteWithChildren =
+  AuthDashboardCurriculumsRoute._addFileChildren(
+    AuthDashboardCurriculumsRouteChildren,
+  )
+
+interface AuthRouteChildren {
+  AuthAppRoute: typeof AuthAppRoute
+  AuthDashboardAdminUsersRoute: typeof AuthDashboardAdminUsersRoute
+  AuthDashboardCollectionsRoute: typeof AuthDashboardCollectionsRouteWithChildren
+  AuthDashboardCurriculumsRoute: typeof AuthDashboardCurriculumsRouteWithChildren
+  AuthDashboardSettingsRoute: typeof AuthDashboardSettingsRoute
+  AuthDashboardIndexRoute: typeof AuthDashboardIndexRoute
 }
 
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardAdminUsersRoute: DashboardAdminUsersRoute,
-  DashboardCollectionsRoute: DashboardCollectionsRouteWithChildren,
-  DashboardCurriculumsRoute: DashboardCurriculumsRouteWithChildren,
-  DashboardSettingsRoute: DashboardSettingsRoute,
-  DashboardIndexRoute: DashboardIndexRoute,
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthAppRoute: AuthAppRoute,
+  AuthDashboardAdminUsersRoute: AuthDashboardAdminUsersRoute,
+  AuthDashboardCollectionsRoute: AuthDashboardCollectionsRouteWithChildren,
+  AuthDashboardCurriculumsRoute: AuthDashboardCurriculumsRouteWithChildren,
+  AuthDashboardSettingsRoute: AuthDashboardSettingsRoute,
+  AuthDashboardIndexRoute: AuthDashboardIndexRoute,
 }
 
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
-)
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AppRoute: AppRoute,
-  DashboardRoute: DashboardRouteWithChildren,
+  AuthRoute: AuthRouteWithChildren,
   LoginRoute: LoginRoute,
   RecoveryRoute: RecoveryRoute,
   RegisterRoute: RegisterRoute,

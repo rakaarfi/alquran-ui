@@ -18,7 +18,7 @@ import {
   SlidersHorizontalIcon,
 } from 'lucide-react'
 
-export const Route = createFileRoute('/dashboard/')({
+export const Route = createFileRoute('/_auth/dashboard/')({
   component: DashboardIndex,
 })
 

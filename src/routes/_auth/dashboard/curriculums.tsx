@@ -1,12 +1,12 @@
 import { createFileRoute, Outlet, Navigate } from '@tanstack/react-router'
 import { useAuth } from '@/context/AuthContext'
 
-// Layout for all routes under /collections with verification guard
-export const Route = createFileRoute('/dashboard/collections')({
-  component: CollectionsLayout,
+// Layout untuk semua rute di bawah /curriculums dengan verification guard
+export const Route = createFileRoute('/_auth/dashboard/curriculums')({
+  component: CurriculumsLayout,
 })
 
-function CollectionsLayout() {
+function CurriculumsLayout() {
   const { session } = useAuth()
   
   // Block access if user is not verified
