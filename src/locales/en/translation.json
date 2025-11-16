@@ -426,6 +426,23 @@
     "rulesLabel": "Tajwid Rules Found:",
     "noRules": "No specific rules found in this verse."
   },
+  "onboarding": {
+    "title": "Welcome to the Filter Tool!",
+    "description": "Here is a quick guide to get you started on creating your own learning materials.",
+    "step1": {
+      "title": "1. Find Verses",
+      "description": "Use the left panel to filter verses based on specific Tajwid rules."
+    },
+    "step2": {
+      "title": "2. Collect Examples",
+      "description": "Click the \"+\" button on any verse to add it to your temporary Staging Area."
+    },
+    "step3": {
+      "title": "3. Save & Use",
+      "description": "Save your staged verses into a permanent Collection to organize, share, or export."
+    },
+    "cta": "Get Started"
+  },
   "stagingArea": {
     "title": "Staging Area",
     "clearAll": "Clear All",

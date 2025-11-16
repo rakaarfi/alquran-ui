@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/tooltip'
 import { InfoIcon } from 'lucide-react'
 import StagingArea from '@/components/StagingArea'
+import { OnboardingModal } from '@/components/OnboardingModal'
 
 export const Route = createFileRoute('/app')({
   component: AppPage,
@@ -42,6 +43,25 @@ function AppPage() {
 
   // State for the new Staging Area
   const [stagedVerses, setStagedVerses] = useState<LearningUnit[]>([])
+
+  // State for onboarding modal
+  const [showOnboarding, setShowOnboarding] = useState(false)
+
+  // Show onboarding modal on first visit (with delay)
+  useEffect(() => {
+    const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding')
+    if (!hasSeenOnboarding) {
+      const timer = setTimeout(() => {
+        setShowOnboarding(true)
+      }, 800)
+      return () => clearTimeout(timer)
+    }
+  }, [])
+
+  const handleCloseOnboarding = () => {
+    localStorage.setItem('hasSeenOnboarding', 'true')
+    setShowOnboarding(false)
+  }
 
   useEffect(() => {
     setIsDebouncing(true)
@@ -161,6 +181,9 @@ function AppPage() {
             onClear={handleClearStaging}
           />
         )}
+
+        {/* Onboarding Modal */}
+        <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
       </div>
     )
   }
@@ -186,6 +209,9 @@ function AppPage() {
           stagedVerseIds={stagedVerseIds}
         />
       </main>
+
+      {/* Onboarding Modal */}
+      <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
     </div>
   )
 }

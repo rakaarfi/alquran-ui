@@ -426,6 +426,23 @@
     "rulesLabel": "Aturan Tajwid Ditemukan:",
     "noRules": "Tidak ada aturan spesifik yang ditemukan pada ayat ini."
   },
+  "onboarding": {
+    "title": "Selamat Datang di Alat Filter!",
+    "description": "Berikut adalah panduan singkat untuk memulai membuat materi belajar Anda sendiri.",
+    "step1": {
+      "title": "1. Temukan Ayat",
+      "description": "Gunakan panel kiri untuk memfilter ayat berdasarkan aturan Tajwid tertentu."
+    },
+    "step2": {
+      "title": "2. Kumpulkan Contoh",
+      "description": "Klik tombol \"+\" pada ayat mana pun untuk menambahkannya ke Area Penampungan sementara."
+    },
+    "step3": {
+      "title": "3. Simpan & Gunakan",
+      "description": "Simpan ayat-ayat Anda ke dalam Koleksi permanen untuk diatur, dibagikan, atau diekspor."
+    },
+    "cta": "Mulai"
+  },
   "stagingArea": {
     "title": "Area Penampungan",
     "clearAll": "Hapus Semua",
