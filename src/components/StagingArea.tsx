@@ -124,7 +124,7 @@ export default function StagingArea({
 
   return (
     <>
-    <aside className="w-full border-l bg-muted/30 flex flex-col shrink-0 overflow-hidden">
+    <aside className="h-full w-full border-l bg-muted/30 flex flex-col shrink-0 overflow-hidden">
       <div className="shrink-0 p-4 border-b min-h-[60px] flex justify-between items-center">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-bold">

@@ -82,6 +82,9 @@ function AppPage() {
 
   const isDesktop = useMediaQuery('(min-width: 1024px)')
 
+  // Check if there are any filters selected
+  const hasFilters = includeParams.length > 0 || excludeParams.length > 0
+
   // Handlers for Staging Area
   const handleAddToStaging = (unit: LearningUnit) => {
     // Check if verse already exists before updating state
@@ -124,7 +127,7 @@ function AppPage() {
 
   if (isDesktop) {
     return (
-      <div className="h-full flex flex-col overflow-hidden">
+      <div className="flex flex-col w-full overflow-hidden">
         {/* Page Title */}
         <div className="border-b px-6 py-4 bg-background">
           <h1 className="text-2xl font-bold">{t('app.title')}</h1>
@@ -133,14 +136,14 @@ function AppPage() {
 
         {/* Main Content Grid */}
         <div 
-          className={`flex-grow grid overflow-hidden ${
+          className={`h-[calc(100vh-120px)] grid ${
             session 
               ? 'grid-cols-[380px_1fr_420px]' 
               : 'grid-cols-[380px_1fr]'
           }`}
         >
           {/* Panel 1: Filters */}
-          <aside className="overflow-y-auto flex flex-col shrink-0 border-r">
+          <aside className="h-full overflow-y-auto flex flex-col shrink-0 border-r">
           <div className="p-4 border-b min-h-[60px] flex items-center">
             <div className="flex items-center justify-between w-full">
               {StrictModeToggle}
@@ -161,13 +164,13 @@ function AppPage() {
           </aside>
 
           {/* Panel 2: Results */}
-          <div className="flex-grow flex flex-col overflow-hidden">
+          <div className="h-full flex flex-col overflow-hidden">
             <QueryBuilder
               includeMap={filters.include}
               excludeMap={filters.exclude}
               onMapChange={setFilters}
             />
-          <main className="flex-grow overflow-y-auto bg-muted/20 p-4">
+          <main className={`flex-1 bg-muted/20 p-4 ${hasFilters ? 'overflow-y-auto' : ''}`}>
             <ResultsPanel
               includeParams={includeParams}
               excludeParams={excludeParams}
