@@ -197,14 +197,12 @@ function AppPage() {
 
           {/* Panel 3: Staging Area (STICKY) */}
           {session && (
-            // Biarkan wrapper aside ini kosong, karena StagingArea sudah punya style sendiri
-            <aside className={stagingAsideClasses}>
-              <StagingArea
-                stagedVerses={stagedVerses}
-                onRemove={handleRemoveFromStaging}
-                onClear={handleClearStaging}
-              />
-            </aside>
+            <StagingArea
+              className={stagingAsideClasses}
+              stagedVerses={stagedVerses}
+              onRemove={handleRemoveFromStaging}
+              onClear={handleClearStaging}
+            />
           )}
         </div>
 

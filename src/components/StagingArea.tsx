@@ -3,6 +3,7 @@ import type { LearningUnit, Collection } from '@/types/api'
 import { Button } from '@/components/ui/button'
 import { Link } from '@tanstack/react-router'
 import StagingVerseCard from './StagingVerseCard'
+import { cn } from '@/lib/utils'
 import {
   PackageOpenIcon,
   PlusCircle,
@@ -36,6 +37,7 @@ interface StagingAreaProps {
   stagedVerses: LearningUnit[]
   onRemove: (verseId: number) => void
   onClear: () => void
+  className?: string
 }
 
 // API Functions
@@ -65,6 +67,7 @@ export default function StagingArea({
   stagedVerses,
   onRemove,
   onClear,
+  className,
 }: StagingAreaProps) {
   const { t } = useTranslation()
   const { session } = useAuth()
@@ -123,8 +126,7 @@ export default function StagingArea({
   }
 
   return (
-    <>
-    <aside className="h-full w-full bg-muted/30 flex flex-col shrink-0 overflow-hidden">
+    <aside className={cn("h-full w-full bg-muted/30 flex flex-col shrink-0 overflow-hidden", className)}>
       <div className="shrink-0 p-4 border-b min-h-[60px] flex justify-between items-center">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-bold">
@@ -264,15 +266,15 @@ export default function StagingArea({
           )}
         </>
       )}
+      
+      {hasItems && session && (
+        <SaveToNewCollectionModal
+          isOpen={isModalOpen}
+          onOpenChange={setIsModalOpen}
+          stagedVerses={stagedVerses}
+          onSuccess={onClear}
+        />
+      )}
     </aside>
-    {hasItems && session && (
-      <SaveToNewCollectionModal
-        isOpen={isModalOpen}
-        onOpenChange={setIsModalOpen}
-        stagedVerses={stagedVerses}
-        onSuccess={onClear}
-      />
-    )}
-  </>
   )
 }
