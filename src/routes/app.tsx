@@ -126,7 +126,7 @@ function AppPage() {
     return (
       <div className="h-full flex flex-col overflow-hidden">
         {/* Page Title */}
-        <div className={`border-b px-6 py-4 bg-background ${session ? 'mr-[420px]' : ''}`}>
+        <div className="border-b px-6 py-4 bg-background">
           <h1 className="text-2xl font-bold">{t('app.title')}</h1>
           <p className="text-sm text-muted-foreground mt-1">{t('app.subtitle')}</p>
         </div>
@@ -135,14 +135,14 @@ function AppPage() {
         <div 
           className={`flex-grow grid overflow-hidden ${
             session 
-              ? 'grid-cols-[380px_1fr] pr-[420px]' 
+              ? 'grid-cols-[380px_1fr_420px]' 
               : 'grid-cols-[380px_1fr]'
           }`}
         >
           {/* Panel 1: Filters */}
           <aside className="overflow-y-auto flex flex-col shrink-0 border-r">
-          <div className="p-4 border-b">
-            <div className="flex items-center justify-between">
+          <div className="p-4 border-b min-h-[60px] flex items-center">
+            <div className="flex items-center justify-between w-full">
               {StrictModeToggle}
               <Switch
                 id="strict-mode-toggle"
@@ -166,7 +166,6 @@ function AppPage() {
               includeMap={filters.include}
               excludeMap={filters.exclude}
               onMapChange={setFilters}
-              hasStagingArea={!!session}
             />
           <main className="flex-grow overflow-y-auto bg-muted/20 p-4">
             <ResultsPanel

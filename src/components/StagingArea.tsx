@@ -124,8 +124,8 @@ export default function StagingArea({
 
   return (
     <>
-    <aside className="fixed right-0 top-16 w-[420px] h-[calc(100vh-4rem)] border-l bg-muted/30 flex flex-col shrink-0 z-10">
-      <div className="shrink-0 p-4 border-b min-h-[89px] flex justify-between items-center">
+    <aside className="w-full border-l bg-muted/30 flex flex-col shrink-0 overflow-hidden">
+      <div className="shrink-0 p-4 border-b min-h-[60px] flex justify-between items-center">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-bold">
             {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
