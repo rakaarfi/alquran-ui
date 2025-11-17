@@ -40,14 +40,9 @@ function AppPage() {
   const [isDebouncing, setIsDebouncing] = useState(false)
   const debouncedFilters = useDebounce(filters, 500)
   const [currentPage, setCurrentPage] = useState(1)
-
-  // State for the new Staging Area
   const [stagedVerses, setStagedVerses] = useState<LearningUnit[]>([])
-
-  // State for onboarding modal
   const [showOnboarding, setShowOnboarding] = useState(false)
 
-  // Show onboarding modal on first visit (with delay)
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding')
     if (!hasSeenOnboarding) {
@@ -81,31 +76,32 @@ function AppPage() {
   }, [includeParams, excludeParams, isStrict])
 
   const isDesktop = useMediaQuery('(min-width: 1024px)')
-
-  // Check if there are any filters selected
   const hasFilters = includeParams.length > 0 || excludeParams.length > 0
 
-  // Handlers for Staging Area
   const handleAddToStaging = (unit: LearningUnit) => {
-    // Check if verse already exists before updating state
     const alreadyExists = stagedVerses.find((v) => v.id === unit.id)
     if (alreadyExists) {
-      toast.info("Verse is already in the staging area.")
+      toast.info('Verse is already in the staging area.')
       return
     }
-    
-    // Add to staging
     setStagedVerses((prev) => [...prev, unit])
-    toast.success(`${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`)
+    toast.success(
+      `${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`,
+    )
   }
+
   const handleRemoveFromStaging = (unitId: number) => {
     setStagedVerses((prev) => prev.filter((v) => v.id !== unitId))
   }
+
   const handleClearStaging = () => {
     setStagedVerses([])
   }
 
-  const stagedVerseIds = useMemo(() => new Set(stagedVerses.map(v => v.id)), [stagedVerses])
+  const stagedVerseIds = useMemo(
+    () => new Set(stagedVerses.map((v) => v.id)),
+    [stagedVerses],
+  )
 
   const StrictModeToggle = (
     <TooltipProvider>
@@ -126,75 +122,92 @@ function AppPage() {
   )
 
   if (isDesktop) {
+    // Layout height constants for maintainability
+    const HEADER_HEIGHT = 64 // 4rem (pt-16)
+    const QUERYBUILDER_HEIGHT = 60 // min-h-[60px]
+    const FOOTER_HEIGHT = 128 // Approximate footer height
+    const LAYOUT_OFFSET = HEADER_HEIGHT + QUERYBUILDER_HEIGHT + FOOTER_HEIGHT // Total: 252px
+    
+    // KELAS DINAMIS UNTUK PANEL SAMPING
+    const asideClasses = `sticky top-16 min-h-[calc(100vh-10rem)] flex flex-col bg-background`
+
+    // KELAS DINAMIS UNTUK PANEL STAGING
+    const stagingAsideClasses = `bg-background ${
+        hasFilters ? 'sticky top-16 h-[calc(100vh-4rem)]' : ''
+    }`.trim()
+    
     return (
-      <div className="flex flex-col w-full overflow-hidden">
+      <div className="flex flex-col w-full">
         {/* Page Title */}
         <div className="border-b px-6 py-4 bg-background">
           <h1 className="text-2xl font-bold">{t('app.title')}</h1>
           <p className="text-sm text-muted-foreground mt-1">{t('app.subtitle')}</p>
         </div>
 
-        {/* Main Content Grid */}
         <div 
-          className={`h-[calc(100vh-120px)] grid ${
+          className={`grid gap-px bg-border ${
             session 
               ? 'grid-cols-[380px_1fr_420px]' 
               : 'grid-cols-[380px_1fr]'
           }`}
         >
-          {/* Panel 1: Filters */}
-          <aside className="h-full overflow-y-auto flex flex-col shrink-0 border-r">
-          <div className="p-4 border-b min-h-[60px] flex items-center">
-            <div className="flex items-center justify-between w-full">
-              {StrictModeToggle}
-              <Switch
-                id="strict-mode-toggle"
-                checked={isStrict}
-                onCheckedChange={setIsStrict}
-              />
+          {/* Panel 1: Filters (STICKY) */}
+          <aside className={asideClasses}>
+            <div className="h-full overflow-y-auto">
+              <div className="p-4 border-b min-h-[60px] flex items-center">
+                <div className="flex items-center justify-between w-full">
+                  {StrictModeToggle}
+                  <Switch
+                    id="strict-mode-toggle"
+                    checked={isStrict}
+                    onCheckedChange={setIsStrict}
+                  />
+                </div>
+              </div>
+              <div className="p-4">
+                <FilterPanel
+                  includeMap={filters.include}
+                  excludeMap={filters.exclude}
+                  onMapChange={setFilters}
+                />
+              </div>
             </div>
-          </div>
-          <div className="flex-grow p-4">
-            <FilterPanel
-              includeMap={filters.include}
-              excludeMap={filters.exclude}
-              onMapChange={setFilters}
-            />
-          </div>
           </aside>
 
-          {/* Panel 2: Results */}
-          <div className="h-full flex flex-col overflow-hidden">
+          {/* Panel 2: Results (MAIN SCROLLING CONTENT) */}
+          <div className="col-span-1 bg-background">
             <QueryBuilder
               includeMap={filters.include}
               excludeMap={filters.exclude}
               onMapChange={setFilters}
             />
-          <main className={`flex-1 bg-muted/20 p-4 ${hasFilters ? 'overflow-y-auto' : ''}`}>
-            <ResultsPanel
-              includeParams={includeParams}
-              excludeParams={excludeParams}
-              isStrict={isStrict}
-              isDebouncing={isDebouncing}
-              currentPage={currentPage}
-              onPageChange={setCurrentPage}
-              onStageVerse={handleAddToStaging}
-              stagedVerseIds={stagedVerseIds}
-            />
-          </main>
+            <main className={`bg-muted/20 p-4 min-h-[calc(100vh-${LAYOUT_OFFSET}px)]`}>
+              <ResultsPanel
+                includeParams={includeParams}
+                excludeParams={excludeParams}
+                isStrict={isStrict}
+                isDebouncing={isDebouncing}
+                currentPage={currentPage}
+                onPageChange={setCurrentPage}
+                onStageVerse={handleAddToStaging}
+                stagedVerseIds={stagedVerseIds}
+              />
+            </main>
           </div>
 
-          {/* Panel 3: Staging Area - Only for logged in users */}
+          {/* Panel 3: Staging Area (STICKY) */}
           {session && (
-          <StagingArea
-            stagedVerses={stagedVerses}
-            onRemove={handleRemoveFromStaging}
-            onClear={handleClearStaging}
-          />
+            // Biarkan wrapper aside ini kosong, karena StagingArea sudah punya style sendiri
+            <aside className={stagingAsideClasses}>
+              <StagingArea
+                stagedVerses={stagedVerses}
+                onRemove={handleRemoveFromStaging}
+                onClear={handleClearStaging}
+              />
+            </aside>
           )}
         </div>
 
-        {/* Onboarding Modal */}
         <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
       </div>
     )
@@ -206,7 +219,9 @@ function AppPage() {
       {/* Page Title - Mobile */}
       <div className="border-b px-4 py-3 bg-background">
         <h1 className="text-xl font-bold">{t('app.title')}</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">{t('app.subtitle')}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          {t('app.subtitle')}
+        </p>
       </div>
 
       <MobileFilterSheet
@@ -229,7 +244,10 @@ function AppPage() {
       </main>
 
       {/* Onboarding Modal */}
-      <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
+      <OnboardingModal
+        isOpen={showOnboarding}
+        onClose={handleCloseOnboarding}
+      />
     </div>
   )
 }

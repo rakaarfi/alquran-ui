@@ -62,7 +62,7 @@ function AppShell() {
   const isLandingPage = pathname === '/'
 
   return (
-    <>
+    <div className="flex flex-col">
       {!isSharePage && <Header />}
       <main className={!isSharePage ? 'pt-16' : ''}>
         <Outlet />
@@ -70,7 +70,7 @@ function AppShell() {
       {/* Footer sekarang hanya muncul jika BUKAN landing page DAN BUKAN share page */}
       {!isLandingPage && !isSharePage && <Footer />}
       <Toaster />
-    </>
+    </div>
   )
 }
 
