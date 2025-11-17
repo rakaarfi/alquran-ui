@@ -91,6 +91,7 @@
     "login": "Login",
     "register": "Register",
     "dashboard": "Dashboard",
+    "myLibrary": "My Library",
     "logout": "Logout",
     "filterTool": "Filter Tool"
   },
@@ -377,7 +378,9 @@
   "queryBuilder": {
     "placeholder": "Your selected filters will appear here.",
     "include": "Include",
+    "includeTooltip": "Verses must contain this tajwid rule",
     "exclude": "Exclude",
+    "excludeTooltip": "Verses must NOT contain this tajwid rule",
     "and": "AND",
     "groupPrefix": "Group: {{name}}",
     "resetTooltip": "Reset Filter"
@@ -457,6 +460,7 @@
   },
   "stagingArea": {
     "title": "Staging Area",
+    "tooltip": "Temporarily collect verses here before saving them to a collection",
     "clearAll": "Clear All",
     "savePrompt": "Save staged verses into a collection.",
     "addToExisting": "Add to Existing",
@@ -467,6 +471,7 @@
     "loginButton": "Login or Register",
     "emptyTitle": "Your Staging Area is Empty",
     "emptyDescription": "Click the '+' button on any verse from the search results to add it here.",
+    "emptyTooltip": "Click '+ Add' on any verse card to stage it here",
     "emptyFooterHint": "Add verses to save them into a collection.",
     "collection": "collection",
     "addSuccess": "{{added}} verse(s) added to \"{{name}}\"!",

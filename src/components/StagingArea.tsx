@@ -11,6 +11,7 @@ import {
   ChevronDown,
   Loader2,
   LogInIcon,
+  InfoIcon,
 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -18,6 +19,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
 import { useAuth } from '@/context/AuthContext'
@@ -119,9 +126,21 @@ export default function StagingArea({
     <>
     <aside className="fixed right-0 top-16 w-[420px] h-[calc(100vh-4rem)] border-l bg-muted/30 flex flex-col shrink-0 z-10">
       <div className="shrink-0 p-4 border-b flex justify-between items-center">
-        <h3 className="text-lg font-bold">
-          {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
-        </h3>
+        <div className="flex items-center gap-2">
+          <h3 className="text-lg font-bold">
+            {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
+          </h3>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <InfoIcon className="h-4 w-4 text-muted-foreground cursor-help" />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{t('stagingArea.tooltip')}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </div>
         {hasItems && (
           <Button variant="ghost" size="sm" onClick={onClear} className="text-muted-foreground">
             <Trash2 className="h-4 w-4 mr-2" />
@@ -216,7 +235,16 @@ export default function StagingArea({
       ) : (
         <>
           <div className="flex-grow flex flex-col justify-start items-center text-center p-6 pt-16 text-muted-foreground">
-            <PackageOpenIcon className="h-12 w-12 mb-4" />
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <PackageOpenIcon className="h-12 w-12 mb-4 cursor-help" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{t('stagingArea.emptyTooltip')}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
             <h4 className="font-semibold">
               {t('stagingArea.emptyTitle', 'Your Staging Area is Empty')}
             </h4>

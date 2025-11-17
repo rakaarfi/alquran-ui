@@ -91,6 +91,7 @@
     "login": "Masuk",
     "register": "Daftar",
     "dashboard": "Dasbor",
+    "myLibrary": "Perpustakaan Saya",
     "logout": "Keluar",
     "filterTool": "Alat Filter"
   },
@@ -377,7 +378,9 @@
   "queryBuilder": {
     "placeholder": "Filter yang Anda pilih akan muncul di sini.",
     "include": "Sertakan",
+    "includeTooltip": "Ayat harus mengandung kaidah tajwid ini",
     "exclude": "Kecualikan",
+    "excludeTooltip": "Ayat TIDAK BOLEH mengandung kaidah tajwid ini",
     "and": "DAN",
     "groupPrefix": "Grup: {{name}}",
     "resetTooltip": "Atur Ulang Filter"
@@ -457,6 +460,7 @@
   },
   "stagingArea": {
     "title": "Area Penampungan",
+    "tooltip": "Kumpulkan ayat sementara di sini sebelum menyimpannya ke koleksi",
     "clearAll": "Hapus Semua",
     "savePrompt": "Simpan ayat yang tertampung ke dalam koleksi.",
     "addToExisting": "Ke Koleksi Lama",
@@ -467,6 +471,7 @@
     "loginButton": "Login atau Daftar",
     "emptyTitle": "Area Penampungan Anda Kosong",
     "emptyDescription": "Klik tombol '+' pada ayat mana pun dari hasil pencarian untuk menambahkannya ke sini.",
+    "emptyTooltip": "Klik '+ Tambah' pada kartu ayat untuk menampungnya di sini",
     "emptyFooterHint": "Tambahkan ayat untuk menyimpannya ke dalam koleksi.",
     "collection": "koleksi",
     "addSuccess": "{{added}} ayat berhasil ditambahkan ke \"{{name}}\"!",

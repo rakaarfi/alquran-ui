@@ -49,7 +49,7 @@ export default function Header() {
             }}
             activeOptions={{ includeSearch: false }}
           >
-            {t('nav.dashboard')}
+            {t('nav.myLibrary')}
           </Link>
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground hidden sm:inline">

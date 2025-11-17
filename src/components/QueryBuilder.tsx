@@ -74,14 +74,23 @@ export default function QueryBuilder({
                 variant="secondary"
                 className="p-2 text-sm flex items-center gap-2 border border-green-500/30 bg-green-500/10"
               >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="p-1 h-auto"
-                  onClick={() => handleToggle(key, type)}
-                >
-                  {t('queryBuilder.include')}
-                </Button>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="p-1 h-auto"
+                        onClick={() => handleToggle(key, type)}
+                      >
+                        {t('queryBuilder.include')}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{t('queryBuilder.includeTooltip')}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
                 <span className="font-normal">
                   {type === 'group'
                     ? t('queryBuilder.groupPrefix', {
@@ -108,14 +117,23 @@ export default function QueryBuilder({
                 variant="secondary"
                 className="p-2 text-sm flex items-center gap-2 border border-red-500/30 bg-red-500/10"
               >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="p-1 h-auto"
-                  onClick={() => handleToggle(key, type)}
-                >
-                  {t('queryBuilder.exclude')}
-                </Button>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="p-1 h-auto"
+                        onClick={() => handleToggle(key, type)}
+                      >
+                        {t('queryBuilder.exclude')}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{t('queryBuilder.excludeTooltip')}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
                 <span className="font-normal">
                   {type === 'group'
                     ? t('queryBuilder.groupPrefix', {
