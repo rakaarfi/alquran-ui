@@ -126,7 +126,7 @@ function AppPage() {
     return (
       <div className="h-full flex flex-col overflow-hidden">
         {/* Page Title */}
-        <div className="border-b px-6 py-4 bg-background">
+        <div className={`border-b px-6 py-4 bg-background ${session ? 'mr-[420px]' : ''}`}>
           <h1 className="text-2xl font-bold">{t('app.title')}</h1>
           <p className="text-sm text-muted-foreground mt-1">{t('app.subtitle')}</p>
         </div>
@@ -162,11 +162,12 @@ function AppPage() {
 
           {/* Panel 2: Results */}
           <div className="flex-grow flex flex-col overflow-hidden">
-          <QueryBuilder
-            includeMap={filters.include}
-            excludeMap={filters.exclude}
-            onMapChange={setFilters}
-          />
+            <QueryBuilder
+              includeMap={filters.include}
+              excludeMap={filters.exclude}
+              onMapChange={setFilters}
+              hasStagingArea={!!session}
+            />
           <main className="flex-grow overflow-y-auto bg-muted/20 p-4">
             <ResultsPanel
               includeParams={includeParams}
