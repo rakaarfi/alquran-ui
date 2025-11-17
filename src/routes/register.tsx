@@ -37,9 +37,14 @@ function RegisterPage() {
   const [googleLoading, setGoogleLoading] = useState(false)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
 
+  const getAuthRedirect = () => {
+    const params = new URLSearchParams(window.location.search)
+    return params.get('redirect') || '/dashboard'
+  }
+
   useEffect(() => {
     if (session && !session.isPlaceholder) {
-      navigate({ to: '/dashboard', replace: true })
+      navigate({ to: getAuthRedirect(), replace: true })
     }
   }, [session, navigate])
 
@@ -71,7 +76,7 @@ function RegisterPage() {
       // 1. Set sesi sementara
       setUnverifiedSession(email)
       // 2. Arahkan ke dashboard
-      navigate({ to: '/dashboard' })
+      navigate({ to: getAuthRedirect() })
     }
   }
 
@@ -79,6 +84,9 @@ function RegisterPage() {
     setGoogleLoading(true)
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}${getAuthRedirect()}`
+      }
     })
     if (error) {
       toast.error(t('registerPage.toast.googleFailed'), {

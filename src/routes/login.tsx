@@ -36,9 +36,14 @@ function LoginPage() {
   const [googleLoading, setGoogleLoading] = useState(false)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
 
+  const getAuthRedirect = () => {
+    const params = new URLSearchParams(window.location.search)
+    return params.get('redirect') || '/dashboard'
+  }
+
   useEffect(() => {
     if (session && !session.isPlaceholder) {
-      navigate({ to: '/dashboard', replace: true })
+      navigate({ to: getAuthRedirect(), replace: true })
     }
   }, [session, navigate])
 
@@ -59,7 +64,7 @@ function LoginPage() {
       const errorMsg = error.message.toLowerCase()
       if (errorMsg.includes('email not confirmed')) {
         setUnverifiedSession(email)
-        navigate({ to: '/dashboard' })
+        navigate({ to: getAuthRedirect() })
         return
       }
       setError(error.message)
@@ -71,6 +76,9 @@ function LoginPage() {
     setGoogleLoading(true)
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}${getAuthRedirect()}`
+      }
     })
     if (error) {
       toast.error(t('loginPage.toast.googleFailed'), {
