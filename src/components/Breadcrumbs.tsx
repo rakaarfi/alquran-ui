@@ -111,16 +111,16 @@ export function Breadcrumbs() {
   })
 
   return (
-    <nav className="flex items-center space-x-2 text-sm text-muted-foreground mb-6 px-6 pt-6">
+    <nav className="flex items-center space-x-2 text-sm mb-6 px-6 pt-6 bg-muted/30 py-3 border-b">
       {breadcrumbs.map((crumb, index) => (
         <div key={index} className="flex items-center space-x-2">
-          {index > 0 && <ChevronRightIcon className="h-4 w-4" />}
+          {index > 0 && <ChevronRightIcon className="h-4 w-4 text-muted-foreground" />}
           {crumb.isLast ? (
-            <span className="font-medium text-foreground">{crumb.label}</span>
+            <span className="font-semibold text-foreground">{crumb.label}</span>
           ) : (
             <Link
               to={crumb.to}
-              className="hover:text-foreground transition-colors"
+              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               {crumb.label}
             </Link>

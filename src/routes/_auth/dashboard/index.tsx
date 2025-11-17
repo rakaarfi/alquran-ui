@@ -52,29 +52,56 @@ function DashboardIndex() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('dashboard.stats.title')}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <BookMarkedIcon className="h-6 w-6 text-muted-foreground" />
-                <p>
-                  {t('dashboard.stats.totalCurriculums', {
-                    count: curriculumCount,
-                  })}
-                </p>
+        {/* Curriculums Stats / Empty State */}
+        {curriculumCount > 0 ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('dashboard.stats.title')}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <BookMarkedIcon className="h-6 w-6 text-muted-foreground" />
+                  <p>
+                    {t('dashboard.stats.totalCurriculums', {
+                      count: curriculumCount,
+                    })}
+                  </p>
+                </div>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/dashboard/curriculums">
+                    {t('dashboard.stats.viewAll')}
+                  </Link>
+                </Button>
               </div>
-              <Button asChild variant="outline" size="sm">
-                <Link to="/dashboard/curriculums">
-                  {t('dashboard.stats.viewAll')}
-                </Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border-dashed">
+            <CardHeader>
+              <CardTitle>{t('dashboard.empty.curriculums.title')}</CardTitle>
+              <CardDescription>
+                {t('dashboard.empty.curriculums.description')}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col items-center text-center py-6">
+                <BookMarkedIcon className="h-12 w-12 text-muted-foreground/50 mb-4" />
+                <p className="text-sm text-muted-foreground mb-4">
+                  {t('dashboard.empty.curriculums.hint')}
+                </p>
+                <Button asChild>
+                  <Link to="/app">
+                    <SlidersHorizontalIcon className="mr-2 h-4 w-4" />
+                    {t('dashboard.empty.curriculums.cta')}
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
+        {/* Quick Access */}
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.quickAccess.title')}</CardTitle>

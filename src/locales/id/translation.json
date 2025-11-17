@@ -205,6 +205,14 @@
       "totalCurriculums_other": "Anda memiliki {{count}} kurikulum.",
       "viewAll": "Lihat Semua"
     },
+    "empty": {
+      "curriculums": {
+        "title": "Belum Ada Kurikulum",
+        "description": "Mulai dengan membuat kurikulum pembelajaran terstruktur pertama Anda.",
+        "hint": "Gunakan alat filter untuk menemukan ayat, lalu susun menjadi kurikulum.",
+        "cta": "Mulai dengan Alat Filter"
+      }
+    },
     "quickAccess": {
       "title": "Akses Cepat",
       "newCurriculum": "Buat Kurikulum Baru",

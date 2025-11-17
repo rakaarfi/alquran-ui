@@ -205,6 +205,14 @@
       "totalCurriculums_other": "You have {{count}} curriculums.",
       "viewAll": "View All"
     },
+    "empty": {
+      "curriculums": {
+        "title": "No Curriculums Yet",
+        "description": "Get started by creating your first structured learning curriculum.",
+        "hint": "Use the filter tool to find verses, then organize them into curriculums.",
+        "cta": "Start with Filter Tool"
+      }
+    },
     "quickAccess": {
       "title": "Quick Access",
       "newCurriculum": "Create New Curriculum",
