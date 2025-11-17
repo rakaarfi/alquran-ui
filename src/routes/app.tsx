@@ -124,15 +124,23 @@ function AppPage() {
 
   if (isDesktop) {
     return (
-      <div 
-        className={`grid h-full overflow-hidden ${
-          session 
-            ? 'grid-cols-[380px_1fr] pr-[420px]' 
-            : 'grid-cols-[380px_1fr]'
-        }`}
-      >
-        {/* Panel 1: Filters */}
-        <aside className="overflow-y-auto flex flex-col shrink-0 border-r">
+      <div className="h-full flex flex-col overflow-hidden">
+        {/* Page Title */}
+        <div className="border-b px-6 py-4 bg-background">
+          <h1 className="text-2xl font-bold">{t('app.title')}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t('app.subtitle')}</p>
+        </div>
+
+        {/* Main Content Grid */}
+        <div 
+          className={`flex-grow grid overflow-hidden ${
+            session 
+              ? 'grid-cols-[380px_1fr] pr-[420px]' 
+              : 'grid-cols-[380px_1fr]'
+          }`}
+        >
+          {/* Panel 1: Filters */}
+          <aside className="overflow-y-auto flex flex-col shrink-0 border-r">
           <div className="p-4 border-b">
             <div className="flex items-center justify-between">
               {StrictModeToggle}
@@ -150,10 +158,10 @@ function AppPage() {
               onMapChange={setFilters}
             />
           </div>
-        </aside>
+          </aside>
 
-        {/* Panel 2: Results */}
-        <div className="flex-grow flex flex-col overflow-hidden">
+          {/* Panel 2: Results */}
+          <div className="flex-grow flex flex-col overflow-hidden">
           <QueryBuilder
             includeMap={filters.include}
             excludeMap={filters.exclude}
@@ -171,16 +179,17 @@ function AppPage() {
               stagedVerseIds={stagedVerseIds}
             />
           </main>
-        </div>
+          </div>
 
-        {/* Panel 3: Staging Area - Only for logged in users */}
-        {session && (
+          {/* Panel 3: Staging Area - Only for logged in users */}
+          {session && (
           <StagingArea
             stagedVerses={stagedVerses}
             onRemove={handleRemoveFromStaging}
             onClear={handleClearStaging}
           />
-        )}
+          )}
+        </div>
 
         {/* Onboarding Modal */}
         <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
@@ -191,6 +200,12 @@ function AppPage() {
   // Mobile View
   return (
     <div>
+      {/* Page Title - Mobile */}
+      <div className="border-b px-4 py-3 bg-background">
+        <h1 className="text-xl font-bold">{t('app.title')}</h1>
+        <p className="text-xs text-muted-foreground mt-0.5">{t('app.subtitle')}</p>
+      </div>
+
       <MobileFilterSheet
         filters={filters}
         setFilters={setFilters}

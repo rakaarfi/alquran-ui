@@ -62,6 +62,10 @@
     }
   },
   "appName": "Filter Tajwid Al-Quran",
+  "app": {
+    "title": "Alat Filter Tajwid",
+    "subtitle": "Cari ayat Al-Quran berdasarkan kaidah tajwid dan bangun koleksi Anda"
+  },
   "common": {
     "error": "Error",
     "errorWithMessage": "Error: {{message}}",

@@ -39,7 +39,7 @@ function RegisterPage() {
 
   const getAuthRedirect = () => {
     const params = new URLSearchParams(window.location.search)
-    return params.get('redirect') || '/dashboard'
+    return params.get('redirect') || '/app'
   }
 
   useEffect(() => {

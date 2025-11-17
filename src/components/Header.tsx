@@ -34,18 +34,18 @@ export default function Header() {
         <div className="flex items-center gap-4">
           <Link
             to="/app"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            className="text-sm font-semibold text-primary transition-colors hover:text-primary/80"
             activeProps={{
-              className: 'text-sm font-medium font-bold text-primary transition-colors',
+              className: 'text-sm font-bold text-primary transition-colors',
             }}
           >
             {t('nav.filterTool')}
           </Link>
           <Link
             to="/dashboard"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             activeProps={{
-              className: 'text-sm font-medium font-bold text-primary transition-colors',
+              className: 'text-sm font-semibold text-foreground transition-colors',
             }}
             activeOptions={{ includeSearch: false }}
           >

@@ -62,6 +62,10 @@
     }
   },
   "appName": "Al-Quran Tajwid Filter",
+  "app": {
+    "title": "Tajwid Filter Tool",
+    "subtitle": "Search Al-Quran verses by tajwid rules and build your collections"
+  },
   "common": {
     "error": "Error",
     "errorWithMessage": "Error: {{message}}",
