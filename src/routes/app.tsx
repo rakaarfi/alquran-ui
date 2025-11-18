@@ -105,6 +105,8 @@ function AppPage() {
       return
     }
     setStagedVerses((prev) => [...prev, unit])
+    // Auto-expand staging area to show visual confirmation
+    setStagingCollapsed(false)
     toast.success(
       `${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`,
     )
