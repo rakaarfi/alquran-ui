@@ -60,15 +60,16 @@ function AppShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isSharePage = pathname.startsWith('/share')
   const isLandingPage = pathname === '/'
+  const isAppPage = pathname === '/app'
 
   return (
-    <div className="flex flex-col">
+    <div className={isAppPage ? '' : 'flex flex-col'}>
       {!isSharePage && <Header />}
       <main className={!isSharePage ? 'pt-16' : ''}>
         <Outlet />
       </main>
-      {/* Footer sekarang hanya muncul jika BUKAN landing page DAN BUKAN share page */}
-      {!isLandingPage && !isSharePage && <Footer />}
+      {/* Footer: Smart sticky for dashboard, hidden for app/landing/share */}
+      {!isLandingPage && !isSharePage && !isAppPage && <Footer />}
       <Toaster />
     </div>
   )

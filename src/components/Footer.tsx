@@ -1,11 +1,12 @@
 import { Link } from '@tanstack/react-router'
+import { cn } from '@/lib/utils'
 
-export default function Footer() {
+export default function Footer({ className }: { className?: string }) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-muted/30 border-t h-16">
-      <div className="h-full flex flex-col items-center justify-center gap-1 px-4 text-center text-sm text-muted-foreground">
+    <footer className={cn("bg-muted/30 border-t py-3", className)}>
+      <div className="flex flex-col items-center justify-center gap-1 px-4 text-center text-sm text-muted-foreground">
         {/* Line 1: Copyright */}
         <div>
           <span>&copy; {currentYear} Tajweedly • All Rights Reserved</span>
