@@ -13,6 +13,8 @@ import {
   Loader2,
   LogInIcon,
   InfoIcon,
+  Copy,
+  ExternalLink,
 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -26,6 +28,19 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authenticatedFetch } from '@/api/client'
 import { useAuth } from '@/context/AuthContext'
@@ -65,6 +80,18 @@ const batchAddVersesToCollection = ({
   })
 }
 
+const getCollection = (collectionId: number): Promise<Collection> => {
+  return authenticatedFetch(`/collections/${collectionId}`)
+}
+
+const enableSharing = (collectionId: number): Promise<{ share_token: string }> => {
+  return authenticatedFetch(`/collections/${collectionId}/share`, { method: 'POST' })
+}
+
+const disableSharing = (collectionId: number): Promise<null> => {
+  return authenticatedFetch(`/collections/${collectionId}/share`, { method: 'DELETE' })
+}
+
 export default function StagingArea({
   stagedVerses,
   onRemove,
@@ -77,6 +104,16 @@ export default function StagingArea({
   const { session } = useAuth()
   const queryClient = useQueryClient()
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [showSuccessModal, setShowSuccessModal] = useState(false)
+  const [successData, setSuccessData] = useState<{
+    collectionId: number
+    collectionName: string
+    addedCount: number
+    totalSent: number
+    shareToken?: string | null
+  } | null>(null)
+  const [isGeneratingLink, setIsGeneratingLink] = useState(false)
+  const [isDisablingLink, setIsDisablingLink] = useState(false)
   const hasItems = stagedVerses.length > 0
 
   const { data: collections } = useQuery({
@@ -87,33 +124,24 @@ export default function StagingArea({
 
   const addVersesMutation = useMutation({
     mutationFn: batchAddVersesToCollection,
-    onSuccess: (data, variables) => {
-      const collectionName =
-        collections?.find((c) => c.id === variables.collectionId)?.name ||
-        t('stagingArea.collection', 'collection')
-      const total = data.total_sent
-      const added = data.added_count
-      const skipped = total - added
-      if (skipped > 0) {
-        toast.success(
-          t(
-            'stagingArea.addSuccessWithDuplicates',
-            '{{added}} new verse(s) added to "{{name}}"! ({{skipped}} already existed)',
-            { added, name: collectionName, skipped }
-          )
-        )
-      } else {
-        toast.success(
-          t('stagingArea.addSuccess', '{{added}} verse(s) added to "{{name}}"!', {
-            added,
-            name: collectionName,
-          })
-        )
-      }
+    onSuccess: async (data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['collections'] })
       queryClient.invalidateQueries({
         queryKey: ['collection', variables.collectionId.toString()],
       })
-      onClear()
+      
+      // Fetch collection data (don't auto-generate for existing collections for security)
+      const collectionData = await getCollection(variables.collectionId)
+      
+      // Show success modal with share link
+      setSuccessData({
+        collectionId: variables.collectionId,
+        collectionName: collectionData.name,
+        addedCount: data.added_count,
+        totalSent: data.total_sent,
+        shareToken: collectionData.share_token,
+      })
+      setShowSuccessModal(true)
     },
     onError: (err: Error) => {
       toast.error(
@@ -127,6 +155,45 @@ export default function StagingArea({
   const handleAddToCollection = (collectionId: number) => {
     const verse_ids = stagedVerses.map((v) => v.verse_id)
     addVersesMutation.mutate({ collectionId, verse_ids })
+  }
+
+  const handleGenerateLink = async () => {
+    if (!successData) return
+    
+    setIsGeneratingLink(true)
+    try {
+      await enableSharing(successData.collectionId)
+      const updatedCollection = await getCollection(successData.collectionId)
+      setSuccessData({
+        ...successData,
+        shareToken: updatedCollection.share_token,
+      })
+      toast.success(t('stagingArea.successModal.linkGenerated'))
+    } catch (err) {
+      toast.error(t('stagingArea.successModal.linkGenerateFailed'))
+      console.error(err)
+    } finally {
+      setIsGeneratingLink(false)
+    }
+  }
+
+  const handleDisableLink = async () => {
+    if (!successData) return
+    
+    setIsDisablingLink(true)
+    try {
+      await disableSharing(successData.collectionId)
+      setSuccessData({
+        ...successData,
+        shareToken: null,
+      })
+      toast.success(t('stagingArea.successModal.linkDisabled'))
+    } catch (err) {
+      toast.error(t('stagingArea.successModal.linkDisableFailed'))
+      console.error(err)
+    } finally {
+      setIsDisablingLink(false)
+    }
   }
 
   if (collapsed) {
@@ -175,17 +242,22 @@ export default function StagingArea({
           {onToggleCollapse && (
             <button
               onClick={onToggleCollapse}
-              className="p-1 hover:bg-muted rounded transition-colors"
+              className="p-2 hover:bg-muted rounded-md transition-colors"
               title="Collapse staging area"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
           )}
           <h3 className="text-lg font-bold">
-            {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
+            {t('stagingArea.title', 'Staging Area')}
           </h3>
+          {stagedVerses.length > 0 && (
+            <span className="text-xs text-muted-foreground">
+              ({stagedVerses.length} verse{stagedVerses.length !== 1 ? 's' : ''})
+            </span>
+          )}
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -198,10 +270,28 @@ export default function StagingArea({
           </TooltipProvider>
         </div>
         {hasItems && (
-          <Button variant="ghost" size="sm" onClick={onClear} className="text-muted-foreground">
-            <Trash2 className="h-4 w-4 mr-2" />
-            {t('stagingArea.clearAll', 'Clear All')}
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="sm" className="text-muted-foreground">
+                <Trash2 className="h-4 w-4 mr-2" />
+                {t('stagingArea.clearAll', 'Clear All')}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Clear all staged verses?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will remove {stagedVerses.length} verse{stagedVerses.length !== 1 ? 's' : ''} from your staging area. This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={onClear} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                  Clear All
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         )}
       </div>
 
@@ -290,31 +380,22 @@ export default function StagingArea({
         </>
       ) : (
         <>
-          <div className="flex-grow flex flex-col justify-start items-center text-center p-6 pt-16 text-muted-foreground">
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <PackageOpenIcon className="h-12 w-12 mb-4 cursor-help" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{t('stagingArea.emptyTooltip')}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            <h4 className="font-semibold">
-              {t('stagingArea.emptyTitle', 'Your Staging Area is Empty')}
+          <div className="flex-grow flex flex-col justify-center items-center text-center p-6">
+            <PackageOpenIcon className="h-16 w-16 mb-4 text-muted-foreground opacity-50" />
+            <h4 className="font-semibold text-lg mb-2">
+              {t('stagingArea.emptyTitle', 'No Verses Staged')}
             </h4>
-            <p className="text-sm mt-1">
+            <p className="text-sm text-muted-foreground max-w-[320px]">
               {t(
                 'stagingArea.emptyDescription',
-                "Click the '+' button on any verse from the search results to add it here."
+                "Click the '+ Add' button on any verse from the search results to start building your collection"
               )}
             </p>
           </div>
           {session && (
-            <div className="sticky bottom-0 shrink-0 p-4 border-t space-y-2 bg-background/50 backdrop-blur-sm text-center">
+            <div className="sticky bottom-0 shrink-0 p-4 border-t space-y-2 bg-background text-center">
               <p className="text-xs text-muted-foreground">
-                {t('stagingArea.emptyFooterHint', 'Add verses to save them into a collection.')}
+                {t('stagingArea.emptyFooterHint', 'Add verses to save them into a collection')}
               </p>
             </div>
           )}
@@ -328,6 +409,137 @@ export default function StagingArea({
           stagedVerses={stagedVerses}
           onSuccess={onClear}
         />
+      )}
+
+      {/* Success Modal for Add to Existing */}
+      {successData && (
+        <AlertDialog 
+          open={showSuccessModal} 
+          onOpenChange={(open) => {
+            setShowSuccessModal(open)
+            if (!open) {
+              setSuccessData(null)
+              onClear()
+            }
+          }}
+        >
+          <AlertDialogContent showCloseButton>
+            <AlertDialogHeader>
+              <AlertDialogTitle>✅ {t('stagingArea.successModal.addedTitle')}</AlertDialogTitle>
+              <AlertDialogDescription>
+                {successData.totalSent - successData.addedCount > 0 ? (
+                  <>
+                    {t('stagingArea.successModal.addedWithDuplicates', {
+                      added: successData.addedCount,
+                      name: successData.collectionName,
+                      skipped: successData.totalSent - successData.addedCount
+                    })}
+                  </>
+                ) : (
+                  <>
+                    {t('stagingArea.successModal.addedDescription', {
+                      count: successData.addedCount,
+                      name: successData.collectionName
+                    })}
+                  </>
+                )}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+
+            <div className="py-4 space-y-3">
+              <Label className="text-sm font-medium">{t('stagingArea.successModal.shareLabel')}</Label>
+              
+              {successData.shareToken ? (
+                <>
+                  <div className="flex items-center gap-2">
+                    <Input 
+                      value={`${window.location.origin}/share/collections/${successData.shareToken}`} 
+                      readOnly 
+                      className="text-xs font-mono"
+                      onClick={(e) => e.currentTarget.select()}
+                    />
+                    <Button 
+                      size="icon" 
+                      variant="outline"
+                      onClick={() => {
+                        const url = `${window.location.origin}/share/collections/${successData.shareToken}`
+                        navigator.clipboard.writeText(url)
+                        toast.success(t('stagingArea.successModal.linkCopied'))
+                      }}
+                      title="Copy share link"
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {t('stagingArea.successModal.shareDescription')}
+                  </p>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={handleDisableLink}
+                    disabled={isDisablingLink}
+                  >
+                    {isDisablingLink && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {t('stagingArea.successModal.disableLink')}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <div className="text-center py-4 text-muted-foreground">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="48"
+                      height="48"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="mx-auto mb-2"
+                    >
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    <p className="text-sm">{t('stagingArea.successModal.noLinkYet')}</p>
+                    <p className="text-xs mt-1">
+                      {t('stagingArea.successModal.noLinkDescription')}
+                    </p>
+                  </div>
+                  <Button
+                    onClick={handleGenerateLink}
+                    disabled={isGeneratingLink}
+                    className="w-full"
+                  >
+                    {isGeneratingLink && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {t('stagingArea.successModal.generateLink')}
+                  </Button>
+                </>
+              )}
+            </div>
+
+            <AlertDialogFooter>
+              <Button 
+                variant="outline"
+                asChild
+              >
+                <Link 
+                  to="/dashboard/collections/$collectionId" 
+                  params={{ collectionId: successData.collectionId.toString() }}
+                  onClick={() => {
+                    setShowSuccessModal(false)
+                    setSuccessData(null)
+                    onClear()
+                  }}
+                >
+                  <ExternalLink className="w-4 h-4 mr-2" />
+                  {t('stagingArea.successModal.viewCollection')}
+                </Link>
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </aside>
   )

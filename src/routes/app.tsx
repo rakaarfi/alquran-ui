@@ -99,11 +99,8 @@ function AppPage() {
       return
     }
     setStagedVerses((prev) => [...prev, unit])
-    // Auto-expand staging area to show visual confirmation
+    // Auto-expand staging area to show visual confirmation (no toast needed)
     setStagingCollapsed(false)
-    toast.success(
-      `${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`,
-    )
   }
 
   const handleRemoveFromStaging = (unitId: number) => {
@@ -190,7 +187,7 @@ function AppPage() {
       <div className="flex-1 flex overflow-hidden">
         
         {/* Filter Panel - Fixed width, scrollable, collapsible */}
-        <aside className={`border-r flex flex-col shrink-0 bg-background transition-all duration-300 ${filterCollapsed ? 'w-16' : 'w-96'}`}>
+        <aside className={`border-r flex flex-col shrink-0 bg-background transition-all duration-300 ease-in-out ${filterCollapsed ? 'w-16' : 'w-96'}`}>
           {filterCollapsed ? (
             // Collapsed: Show expand button with rotated text and badge
             <button
@@ -229,13 +226,18 @@ function AppPage() {
                     checked={isStrict}
                     onCheckedChange={setIsStrict}
                   />
+                  {filterCount > 0 && (
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      ({filterCount} active)
+                    </span>
+                  )}
                 </div>
                 <button
                   onClick={() => setFilterCollapsed(true)}
-                  className="p-1 hover:bg-muted rounded transition-colors"
-                  title="Collapse Filters"
+                  className="p-2 hover:bg-muted rounded-md transition-colors"
+                  title="Collapse panel (more space for results)"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
@@ -261,6 +263,7 @@ function AppPage() {
               includeMap={filters.include}
               excludeMap={filters.exclude}
               onMapChange={setFilters}
+              isLoading={isDebouncing}
             />
           </div>
           
@@ -281,7 +284,7 @@ function AppPage() {
 
         {/* Staging Panel - Fixed width, scrollable, collapsible (only when logged in) */}
         {session && (
-          <aside className={`border-l shrink-0 bg-background transition-all duration-300 ${stagingCollapsed ? 'w-16' : 'w-[420px]'}`}>
+          <aside className={`border-l shrink-0 bg-background transition-all duration-300 ease-in-out ${stagingCollapsed ? 'w-16' : 'w-[420px]'}`}>
             {stagingCollapsed ? (
               // Collapsed: Show expand button with rotated text and badge
               <button
@@ -310,28 +313,13 @@ function AppPage() {
                 )}
               </button>
             ) : (
-              <div className="h-full flex flex-col">
-                {/* Collapse button in staging header */}
-                <div className="p-4 border-b min-h-[60px] flex items-center justify-between shrink-0">
-                  <h3 className="font-semibold">Staging Area</h3>
-                  <button
-                    onClick={() => setStagingCollapsed(true)}
-                    className="p-1 hover:bg-muted rounded transition-colors"
-                    title="Collapse Staging Area"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="flex-1 overflow-hidden">
-                  <StagingArea
-                    stagedVerses={stagedVerses}
-                    onRemove={handleRemoveFromStaging}
-                    onClear={handleClearStaging}
-                  />
-                </div>
-              </div>
+              <StagingArea
+                stagedVerses={stagedVerses}
+                onRemove={handleRemoveFromStaging}
+                onClear={handleClearStaging}
+                collapsed={false}
+                onToggleCollapse={() => setStagingCollapsed(true)}
+              />
             )}
           </aside>
         )}
