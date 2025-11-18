@@ -45,6 +45,7 @@ function AppPage() {
   const [filterCollapsed, setFilterCollapsed] = useState(false)
   const [stagingCollapsed, setStagingCollapsed] = useState(false)
   const [disableAutoCollapse, setDisableAutoCollapse] = useState(false)
+  const [hasResults, setHasResults] = useState(false)
 
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding')
@@ -81,9 +82,9 @@ function AppPage() {
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const hasFilters = includeParams.length > 0 || excludeParams.length > 0
 
-  // Auto-collapse panels on page scroll
+  // Auto-collapse panels on page scroll (only in Scenario B: has filters + has results)
   useEffect(() => {
-    if (!isDesktop || disableAutoCollapse) return
+    if (!isDesktop || disableAutoCollapse || !hasFilters || !hasResults) return
 
     const handleScroll = () => {
       if (window.scrollY > 100) {
@@ -97,7 +98,7 @@ function AppPage() {
     return () => {
       window.removeEventListener('scroll', handleScroll)
     }
-  }, [isDesktop, disableAutoCollapse])
+  }, [isDesktop, disableAutoCollapse, hasFilters, hasResults])
 
   const handleAddToStaging = (unit: LearningUnit) => {
     const alreadyExists = stagedVerses.find((v) => v.id === unit.id)
@@ -124,6 +125,10 @@ function AppPage() {
 
   const handleClearStaging = () => {
     setStagedVerses([])
+  }
+
+  const handleResultsChange = (hasData: boolean) => {
+    setHasResults(hasData)
   }
 
   const stagedVerseIds = useMemo(
@@ -249,6 +254,7 @@ function AppPage() {
                 onPageChange={setCurrentPage}
                 onStageVerse={handleAddToStaging}
                 stagedVerseIds={stagedVerseIds}
+                onResultsChange={handleResultsChange}
               />
             </main>
           </div>

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { PaginatedApiResponse, LearningUnit, RuleGroup } from '@/types/api'
 import { publicFetch } from '@/api/client'
@@ -28,6 +28,7 @@ interface ResultsPanelProps {
   onPageChange: (page: number) => void
   onStageVerse: (unit: LearningUnit) => void
   stagedVerseIds: Set<number>
+  onResultsChange?: (hasResults: boolean) => void
 }
 
 async function fetchRuleGroups(): Promise<RuleGroup[]> {
@@ -68,6 +69,7 @@ export default function ResultsPanel({
   onPageChange,
   onStageVerse,
   stagedVerseIds,
+  onResultsChange,
 }: ResultsPanelProps) {
   const { t } = useTranslation()
   const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null)
@@ -118,6 +120,14 @@ export default function ResultsPanel({
   })
 
   const hasActiveFilter = includeParams.length > 0 || excludeParams.length > 0
+
+  // Notify parent when results data changes
+  useEffect(() => {
+    if (onResultsChange && data) {
+      const hasResults = (data.data?.length ?? 0) > 0
+      onResultsChange(hasResults)
+    }
+  }, [data, onResultsChange])
 
   const handlePageChange = (newPage: number) => {
     if (newPage > 0 && newPage <= (data?.meta.total_pages ?? 0)) {
