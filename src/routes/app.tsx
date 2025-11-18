@@ -21,6 +21,7 @@ import {
 import { InfoIcon } from 'lucide-react'
 import StagingArea from '@/components/StagingArea'
 import { OnboardingModal } from '@/components/OnboardingModal'
+import Footer from '@/components/Footer'
 
 export const Route = createFileRoute('/app')({
   component: AppPage,
@@ -29,6 +30,8 @@ export const Route = createFileRoute('/app')({
 function AppPage() {
   const { t } = useTranslation()
   const { session } = useAuth()
+  
+  // Core state
   const [filters, setFilters] = useState<{
     include: FilterMap
     exclude: FilterMap
@@ -42,11 +45,8 @@ function AppPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [stagedVerses, setStagedVerses] = useState<LearningUnit[]>([])
   const [showOnboarding, setShowOnboarding] = useState(false)
-  const [filterCollapsed, setFilterCollapsed] = useState(false)
-  const [stagingCollapsed, setStagingCollapsed] = useState(false)
-  const [disableAutoCollapse, setDisableAutoCollapse] = useState(false)
-  const [hasResults, setHasResults] = useState(false)
 
+  // Onboarding
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding')
     if (!hasSeenOnboarding) {
@@ -62,12 +62,14 @@ function AppPage() {
     setShowOnboarding(false)
   }
 
+  // Debounce indicator
   useEffect(() => {
     setIsDebouncing(true)
     const timer = setTimeout(() => setIsDebouncing(false), 500)
     return () => clearTimeout(timer)
   }, [filters])
 
+  // Filter params
   const { includeParams, excludeParams } = useMemo(() => {
     return {
       includeParams: Array.from(debouncedFilters.include.keys()),
@@ -75,31 +77,14 @@ function AppPage() {
     }
   }, [debouncedFilters])
 
+  // Reset page on filter change
   useEffect(() => {
     setCurrentPage(1)
   }, [includeParams, excludeParams, isStrict])
 
   const isDesktop = useMediaQuery('(min-width: 1024px)')
-  const hasFilters = includeParams.length > 0 || excludeParams.length > 0
 
-  // Auto-collapse panels on page scroll (only in Scenario B: has filters + has results)
-  useEffect(() => {
-    if (!isDesktop || disableAutoCollapse || !hasFilters || !hasResults) return
-
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setFilterCollapsed(true)
-        setStagingCollapsed(true)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [isDesktop, disableAutoCollapse, hasFilters, hasResults])
-
+  // Staging handlers
   const handleAddToStaging = (unit: LearningUnit) => {
     const alreadyExists = stagedVerses.find((v) => v.id === unit.id)
     if (alreadyExists) {
@@ -107,13 +92,6 @@ function AppPage() {
       return
     }
     setStagedVerses((prev) => [...prev, unit])
-    // Auto-expand staging area to show visual confirmation
-    setStagingCollapsed(false)
-    // Disable auto-collapse temporarily to prevent immediate re-collapse
-    setDisableAutoCollapse(true)
-    setTimeout(() => {
-      setDisableAutoCollapse(false)
-    }, 2000) // Re-enable after 2 seconds
     toast.success(
       `${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`,
     )
@@ -127,15 +105,12 @@ function AppPage() {
     setStagedVerses([])
   }
 
-  const handleResultsChange = (hasData: boolean) => {
-    setHasResults(hasData)
-  }
-
   const stagedVerseIds = useMemo(
     () => new Set(stagedVerses.map((v) => v.id)),
     [stagedVerses],
   )
 
+  // Strict mode toggle
   const StrictModeToggle = (
     <TooltipProvider>
       <Tooltip>
@@ -148,170 +123,142 @@ function AppPage() {
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{t('options.strictModeTooltip')}</p>
+          <p className="max-w-xs">{t('options.strictModeTooltip')}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   )
 
-  if (isDesktop) {
-    // Layout height constants for maintainability
-    const HEADER_HEIGHT = 64 // 4rem (pt-16)
-    const QUERYBUILDER_HEIGHT = 60 // min-h-[60px]
-    const FOOTER_HEIGHT = 128 // Approximate footer height
-    const LAYOUT_OFFSET = HEADER_HEIGHT + QUERYBUILDER_HEIGHT + FOOTER_HEIGHT // Total: 252px
-    
-    // KELAS DINAMIS UNTUK PANEL SAMPING
-    const asideClasses = `sticky top-16 min-h-[calc(100vh-10rem)] flex flex-col bg-background`
-
-    // KELAS DINAMIS UNTUK PANEL STAGING
-    const stagingAsideClasses = `bg-background ${
-        hasFilters ? 'sticky top-16 h-[calc(100vh-4rem)]' : ''
-    }`.trim()
-    
+  // Mobile view
+  if (!isDesktop) {
     return (
-      <div className="flex flex-col w-full">
-        {/* Page Title */}
-        <div className="border-b px-6 py-4 bg-background">
-          <h1 className="text-2xl font-bold">{t('app.title')}</h1>
-          <p className="text-sm text-muted-foreground mt-1">{t('app.subtitle')}</p>
+      <div>
+        {/* Page Title - Mobile */}
+        <div className="border-b px-4 py-3 bg-background">
+          <h1 className="text-xl font-bold">{t('app.title')}</h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {t('app.subtitle')}
+          </p>
         </div>
 
-        <div 
-          className="grid gap-px bg-border transition-all duration-300 ease-in-out"
-          style={{
-            gridTemplateColumns: session 
-              ? `${filterCollapsed ? '60px' : '380px'} 1fr ${stagingCollapsed ? '60px' : '420px'}`
-              : `${filterCollapsed ? '60px' : '380px'} 1fr`
-          }}
-        >
-          {/* Panel 1: Filters (STICKY) */}
-          <aside className={asideClasses}>
-            {filterCollapsed ? (
-              <div className="h-full flex flex-col items-center py-4 gap-4 bg-background animate-in fade-in duration-300">
-                <button
-                  onClick={() => setFilterCollapsed(false)}
-                  className="p-2 hover:bg-muted rounded transition-colors"
-                  title="Expand filters"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-                <div className="text-sm font-semibold" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>Filters</div>
-                {hasFilters && (
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-xs font-bold">
-                    {includeParams.length + excludeParams.length}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="h-full overflow-y-auto animate-in fade-in duration-300">
-              <div className="p-4 border-b min-h-[60px] flex items-center">
-                <div className="flex items-center justify-between w-full">
-                  <button
-                    onClick={() => setFilterCollapsed(true)}
-                    className="p-1 hover:bg-muted rounded transition-colors mr-2"
-                    title="Collapse filters"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                  </button>
-                  {StrictModeToggle}
-                  <Switch
-                    id="strict-mode-toggle"
-                    checked={isStrict}
-                    onCheckedChange={setIsStrict}
-                  />
-                </div>
-              </div>
-              <div className="p-4">
-                <FilterPanel
-                  includeMap={filters.include}
-                  excludeMap={filters.exclude}
-                  onMapChange={setFilters}
-                />
-              </div>
-              </div>
-            )}
-          </aside>
-
-          {/* Panel 2: Results (MAIN SCROLLING CONTENT) */}
-          <div className="col-span-1 bg-background">
-            <QueryBuilder
-              includeMap={filters.include}
-              excludeMap={filters.exclude}
-              onMapChange={setFilters}
-            />
-            <main className={`bg-muted/20 p-4 min-h-[calc(100vh-${LAYOUT_OFFSET}px)]`}>
-              <ResultsPanel
-                includeParams={includeParams}
-                excludeParams={excludeParams}
-                isStrict={isStrict}
-                isDebouncing={isDebouncing}
-                currentPage={currentPage}
-                onPageChange={setCurrentPage}
-                onStageVerse={handleAddToStaging}
-                stagedVerseIds={stagedVerseIds}
-                onResultsChange={handleResultsChange}
-              />
-            </main>
-          </div>
-
-          {/* Panel 3: Staging Area (STICKY) */}
-          {session && (
-            <StagingArea
-              className={stagingAsideClasses}
-              stagedVerses={stagedVerses}
-              onRemove={handleRemoveFromStaging}
-              onClear={handleClearStaging}
-              collapsed={stagingCollapsed}
-              onToggleCollapse={() => setStagingCollapsed(!stagingCollapsed)}
-            />
-          )}
-        </div>
+        <MobileFilterSheet
+          filters={filters}
+          setFilters={setFilters}
+          isStrict={isStrict}
+          setIsStrict={setIsStrict}
+        />
+        <main className="bg-muted/20 p-4 min-h-[calc(100vh-4rem)]">
+          <ResultsPanel
+            includeParams={includeParams}
+            excludeParams={excludeParams}
+            isStrict={isStrict}
+            isDebouncing={isDebouncing}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+            onStageVerse={handleAddToStaging}
+            stagedVerseIds={stagedVerseIds}
+          />
+        </main>
 
         <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
       </div>
     )
   }
 
-  // Mobile View
+  // Desktop view - COMPLETE REWRITE WITH PURE FLEXBOX
   return (
-    <div>
-      {/* Page Title - Mobile */}
-      <div className="border-b px-4 py-3 bg-background">
-        <h1 className="text-xl font-bold">{t('app.title')}</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          {t('app.subtitle')}
-        </p>
+    <div className="fixed inset-0 flex flex-col bg-background overflow-hidden pt-16">
+      
+      {/* Header Bar - Fixed height */}
+      <div className="h-20 border-b px-6 flex items-center justify-between shrink-0 bg-background">
+        <div>
+          <h1 className="text-2xl font-bold">{t('app.title')}</h1>
+          <p className="text-sm text-muted-foreground">{t('app.subtitle')}</p>
+        </div>
+        
+        {/* Staging badge */}
+        {session && stagedVerses.length > 0 && (
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-primary/10 text-primary">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span className="text-sm font-medium">{stagedVerses.length} staged</span>
+          </div>
+        )}
       </div>
 
-      <MobileFilterSheet
-        filters={filters}
-        setFilters={setFilters}
-        isStrict={isStrict}
-        setIsStrict={setIsStrict}
-      />
-      <main className="bg-muted/20 p-4 min-h-[calc(100vh-4rem)]">
-        <ResultsPanel
-          includeParams={includeParams}
-          excludeParams={excludeParams}
-          isStrict={isStrict}
-          isDebouncing={isDebouncing}
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
-          onStageVerse={handleAddToStaging}
-          stagedVerseIds={stagedVerseIds}
-        />
-      </main>
+      {/* Main Content Area - Takes remaining space */}
+      <div className="flex-1 flex overflow-hidden">
+        
+        {/* Filter Panel - Fixed width, scrollable */}
+        <aside className="w-96 border-r flex flex-col shrink-0 bg-background">
+          {/* Filter Header */}
+          <div className="p-4 border-b flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2">
+              {StrictModeToggle}
+              <Switch
+                id="strict-mode-toggle"
+                checked={isStrict}
+                onCheckedChange={setIsStrict}
+              />
+            </div>
+          </div>
+          
+          {/* Filter Content - Scrollable */}
+          <div className="flex-1 overflow-y-auto p-4">
+            <FilterPanel
+              includeMap={filters.include}
+              excludeMap={filters.exclude}
+              onMapChange={setFilters}
+            />
+          </div>
+        </aside>
 
-      {/* Onboarding Modal */}
-      <OnboardingModal
-        isOpen={showOnboarding}
-        onClose={handleCloseOnboarding}
-      />
+        {/* Results Panel - Takes remaining space, scrollable */}
+        <main className="flex-1 flex flex-col overflow-hidden bg-background">
+          {/* Query Builder */}
+          <div className="shrink-0">
+            <QueryBuilder
+              includeMap={filters.include}
+              excludeMap={filters.exclude}
+              onMapChange={setFilters}
+            />
+          </div>
+          
+          {/* Results Content - Scrollable */}
+          <div className="flex-1 overflow-y-auto bg-muted/20 p-4">
+            <ResultsPanel
+              includeParams={includeParams}
+              excludeParams={excludeParams}
+              isStrict={isStrict}
+              isDebouncing={isDebouncing}
+              currentPage={currentPage}
+              onPageChange={setCurrentPage}
+              onStageVerse={handleAddToStaging}
+              stagedVerseIds={stagedVerseIds}
+            />
+          </div>
+        </main>
+
+        {/* Staging Panel - Fixed width, scrollable (only when logged in) */}
+        {session && (
+          <aside className="w-[420px] border-l shrink-0 bg-background">
+            <StagingArea
+              stagedVerses={stagedVerses}
+              onRemove={handleRemoveFromStaging}
+              onClear={handleClearStaging}
+            />
+          </aside>
+        )}
+        
+      </div>
+
+      {/* Footer - Shared component */}
+      <div className="shrink-0">
+        <Footer />
+      </div>
+
+      <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
     </div>
   )
 }
