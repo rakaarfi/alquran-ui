@@ -38,6 +38,8 @@ interface StagingAreaProps {
   onRemove: (verseId: number) => void
   onClear: () => void
   className?: string
+  collapsed?: boolean
+  onToggleCollapse?: () => void
 }
 
 // API Functions
@@ -68,6 +70,8 @@ export default function StagingArea({
   onRemove,
   onClear,
   className,
+  collapsed = false,
+  onToggleCollapse,
 }: StagingAreaProps) {
   const { t } = useTranslation()
   const { session } = useAuth()
@@ -125,10 +129,60 @@ export default function StagingArea({
     addVersesMutation.mutate({ collectionId, verse_ids })
   }
 
+  if (collapsed) {
+    return (
+      <aside className={cn("h-full w-full bg-muted/30 flex flex-col items-center py-4 gap-4 shrink-0 overflow-hidden", className)}>
+        <button
+          onClick={onToggleCollapse}
+          className="p-2 hover:bg-muted rounded transition-colors"
+          title="Expand staging area"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <div className="text-sm font-semibold" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+          Staging
+        </div>
+        {hasItems && (
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-xs font-bold">
+            {stagedVerses.length}
+          </div>
+        )}
+        {session && hasItems && (
+          <Button
+            size="sm"
+            onClick={() => {
+              // TODO: Open save modal or quick save
+              console.log('Quick save from collapsed state')
+            }}
+            className="mt-auto"
+            title="Save to collection"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+            </svg>
+          </Button>
+        )}
+      </aside>
+    )
+  }
+
   return (
     <aside className={cn("h-full w-full bg-muted/30 flex flex-col shrink-0 overflow-hidden", className)}>
       <div className="shrink-0 p-4 border-b min-h-[60px] flex justify-between items-center">
         <div className="flex items-center gap-2">
+          {onToggleCollapse && (
+            <button
+              onClick={onToggleCollapse}
+              className="p-1 hover:bg-muted rounded transition-colors"
+              title="Collapse staging area"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
           <h3 className="text-lg font-bold">
             {t('stagingArea.title', 'Staging Area')} ({stagedVerses.length})
           </h3>

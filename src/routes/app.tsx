@@ -42,6 +42,8 @@ function AppPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [stagedVerses, setStagedVerses] = useState<LearningUnit[]>([])
   const [showOnboarding, setShowOnboarding] = useState(false)
+  const [filterCollapsed, setFilterCollapsed] = useState(false)
+  const [stagingCollapsed, setStagingCollapsed] = useState(false)
 
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding')
@@ -77,6 +79,24 @@ function AppPage() {
 
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const hasFilters = includeParams.length > 0 || excludeParams.length > 0
+
+  // Auto-collapse panels on page scroll
+  useEffect(() => {
+    if (!isDesktop) return
+
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setFilterCollapsed(true)
+        setStagingCollapsed(true)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [isDesktop])
 
   const handleAddToStaging = (unit: LearningUnit) => {
     const alreadyExists = stagedVerses.find((v) => v.id === unit.id)
@@ -145,17 +165,46 @@ function AppPage() {
         </div>
 
         <div 
-          className={`grid gap-px bg-border ${
-            session 
-              ? 'grid-cols-[380px_1fr_420px]' 
-              : 'grid-cols-[380px_1fr]'
-          }`}
+          className="grid gap-px bg-border"
+          style={{
+            gridTemplateColumns: session 
+              ? `${filterCollapsed ? '60px' : '380px'} 1fr ${stagingCollapsed ? '60px' : '420px'}`
+              : `${filterCollapsed ? '60px' : '380px'} 1fr`
+          }}
         >
           {/* Panel 1: Filters (STICKY) */}
           <aside className={asideClasses}>
-            <div className="h-full overflow-y-auto">
+            {filterCollapsed ? (
+              <div className="h-full flex flex-col items-center py-4 gap-4 bg-background">
+                <button
+                  onClick={() => setFilterCollapsed(false)}
+                  className="p-2 hover:bg-muted rounded transition-colors"
+                  title="Expand filters"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <div className="text-sm font-semibold" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>Filters</div>
+                {hasFilters && (
+                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-xs font-bold">
+                    {includeParams.length + excludeParams.length}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="h-full overflow-y-auto">
               <div className="p-4 border-b min-h-[60px] flex items-center">
                 <div className="flex items-center justify-between w-full">
+                  <button
+                    onClick={() => setFilterCollapsed(true)}
+                    className="p-1 hover:bg-muted rounded transition-colors mr-2"
+                    title="Collapse filters"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
                   {StrictModeToggle}
                   <Switch
                     id="strict-mode-toggle"
@@ -171,7 +220,8 @@ function AppPage() {
                   onMapChange={setFilters}
                 />
               </div>
-            </div>
+              </div>
+            )}
           </aside>
 
           {/* Panel 2: Results (MAIN SCROLLING CONTENT) */}
@@ -202,6 +252,8 @@ function AppPage() {
               stagedVerses={stagedVerses}
               onRemove={handleRemoveFromStaging}
               onClear={handleClearStaging}
+              collapsed={stagingCollapsed}
+              onToggleCollapse={() => setStagingCollapsed(!stagingCollapsed)}
             />
           )}
         </div>
