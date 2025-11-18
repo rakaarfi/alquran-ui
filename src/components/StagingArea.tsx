@@ -131,7 +131,7 @@ export default function StagingArea({
 
   if (collapsed) {
     return (
-      <aside className={cn("h-full w-full bg-muted/30 flex flex-col items-center py-4 gap-4 shrink-0 overflow-hidden", className)}>
+      <aside className={cn("h-full w-full bg-muted/30 flex flex-col items-center py-4 gap-4 shrink-0 overflow-hidden animate-in fade-in duration-300", className)}>
         <button
           onClick={onToggleCollapse}
           className="p-2 hover:bg-muted rounded transition-colors"
@@ -169,7 +169,7 @@ export default function StagingArea({
   }
 
   return (
-    <aside className={cn("h-full w-full bg-muted/30 flex flex-col shrink-0 overflow-hidden", className)}>
+    <aside className={cn("h-full w-full bg-muted/30 flex flex-col shrink-0 overflow-hidden animate-in fade-in duration-300", className)}>
       <div className="shrink-0 p-4 border-b min-h-[60px] flex justify-between items-center">
         <div className="flex items-center gap-2">
           {onToggleCollapse && (

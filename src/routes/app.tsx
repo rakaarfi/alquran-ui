@@ -44,6 +44,7 @@ function AppPage() {
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [filterCollapsed, setFilterCollapsed] = useState(false)
   const [stagingCollapsed, setStagingCollapsed] = useState(false)
+  const [disableAutoCollapse, setDisableAutoCollapse] = useState(false)
 
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding')
@@ -82,7 +83,7 @@ function AppPage() {
 
   // Auto-collapse panels on page scroll
   useEffect(() => {
-    if (!isDesktop) return
+    if (!isDesktop || disableAutoCollapse) return
 
     const handleScroll = () => {
       if (window.scrollY > 100) {
@@ -96,7 +97,7 @@ function AppPage() {
     return () => {
       window.removeEventListener('scroll', handleScroll)
     }
-  }, [isDesktop])
+  }, [isDesktop, disableAutoCollapse])
 
   const handleAddToStaging = (unit: LearningUnit) => {
     const alreadyExists = stagedVerses.find((v) => v.id === unit.id)
@@ -107,6 +108,11 @@ function AppPage() {
     setStagedVerses((prev) => [...prev, unit])
     // Auto-expand staging area to show visual confirmation
     setStagingCollapsed(false)
+    // Disable auto-collapse temporarily to prevent immediate re-collapse
+    setDisableAutoCollapse(true)
+    setTimeout(() => {
+      setDisableAutoCollapse(false)
+    }, 2000) // Re-enable after 2 seconds
     toast.success(
       `${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`,
     )
@@ -167,7 +173,7 @@ function AppPage() {
         </div>
 
         <div 
-          className="grid gap-px bg-border"
+          className="grid gap-px bg-border transition-all duration-300 ease-in-out"
           style={{
             gridTemplateColumns: session 
               ? `${filterCollapsed ? '60px' : '380px'} 1fr ${stagingCollapsed ? '60px' : '420px'}`
@@ -177,7 +183,7 @@ function AppPage() {
           {/* Panel 1: Filters (STICKY) */}
           <aside className={asideClasses}>
             {filterCollapsed ? (
-              <div className="h-full flex flex-col items-center py-4 gap-4 bg-background">
+              <div className="h-full flex flex-col items-center py-4 gap-4 bg-background animate-in fade-in duration-300">
                 <button
                   onClick={() => setFilterCollapsed(false)}
                   className="p-2 hover:bg-muted rounded transition-colors"
@@ -195,7 +201,7 @@ function AppPage() {
                 )}
               </div>
             ) : (
-              <div className="h-full overflow-y-auto">
+              <div className="h-full overflow-y-auto animate-in fade-in duration-300">
               <div className="p-4 border-b min-h-[60px] flex items-center">
                 <div className="flex items-center justify-between w-full">
                   <button
