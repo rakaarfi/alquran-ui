@@ -462,6 +462,8 @@
     "title": "Staging Area",
     "tooltip": "Temporarily collect verses here before saving them to a collection",
     "clearAll": "Clear All",
+    "clearAllConfirmTitle": "Clear All Verses?",
+    "clearAllConfirmDescription": "This will remove all {{count}} staged verses. This action cannot be undone.",
     "savePrompt": "Save staged verses into a collection.",
     "addToExisting": "Add to Existing",
     "saveAsNew": "Save as New",
@@ -476,7 +478,26 @@
     "collection": "collection",
     "addSuccess": "{{added}} verse(s) added to \"{{name}}\"!",
     "addSuccessWithDuplicates": "{{added}} new verse(s) added to \"{{name}}\"! ({{skipped}} already existed)",
-    "addError": "Failed to add verses: {{message}}"
+    "addError": "Failed to add verses: {{message}}",
+    "successModal": {
+      "savedTitle": "Collection Saved!",
+      "savedDescription": "Successfully saved {{count}} verse(s) to \"{{name}}\"",
+      "addedTitle": "Verses Added!",
+      "addedDescription": "Successfully added {{count}} verse(s) to \"{{name}}\"",
+      "addedWithDuplicates": "Added {{added}} new verse(s) to \"{{name}}\". {{skipped}} already existed.",
+      "shareLabel": "Share this collection:",
+      "shareDescription": "Anyone with this link can view this collection",
+      "noLinkYet": "No public link yet",
+      "noLinkDescription": "Generate a link that anyone can use to view this collection",
+      "generateLink": "Generate Public Link",
+      "disableLink": "Disable Public Link",
+      "viewCollection": "View Collection",
+      "linkCopied": "Share link copied!",
+      "linkGenerated": "Public link generated!",
+      "linkDisabled": "Public link disabled",
+      "linkGenerateFailed": "Failed to generate link",
+      "linkDisableFailed": "Failed to disable link"
+    }
   },
   "pagination": {
     "previous": "Previous",

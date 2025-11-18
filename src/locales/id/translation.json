@@ -462,6 +462,8 @@
     "title": "Area Penampungan",
     "tooltip": "Kumpulkan ayat sementara di sini sebelum menyimpannya ke koleksi",
     "clearAll": "Hapus Semua",
+    "clearAllConfirmTitle": "Hapus Semua Ayat?",
+    "clearAllConfirmDescription": "Ini akan menghapus semua {{count}} ayat yang tertampung. Tindakan ini tidak dapat dibatalkan.",
     "savePrompt": "Simpan ayat yang tertampung ke dalam koleksi.",
     "addToExisting": "Ke Koleksi Lama",
     "saveAsNew": "Simpan Baru",
@@ -476,7 +478,26 @@
     "collection": "koleksi",
     "addSuccess": "{{added}} ayat berhasil ditambahkan ke \"{{name}}\"!",
     "addSuccessWithDuplicates": "{{added}} ayat baru ditambahkan ke \"{{name}}\"! ({{skipped}} sudah ada sebelumnya)",
-    "addError": "Gagal menambahkan ayat: {{message}}"
+    "addError": "Gagal menambahkan ayat: {{message}}",
+    "successModal": {
+      "savedTitle": "Koleksi Tersimpan!",
+      "savedDescription": "Berhasil menyimpan {{count}} ayat ke \"{{name}}\"",
+      "addedTitle": "Ayat Ditambahkan!",
+      "addedDescription": "Berhasil menambahkan {{count}} ayat ke \"{{name}}\"",
+      "addedWithDuplicates": "{{added}} ayat baru ditambahkan ke \"{{name}}\". {{skipped}} sudah ada sebelumnya.",
+      "shareLabel": "Bagikan koleksi ini:",
+      "shareDescription": "Siapa pun dengan tautan ini dapat melihat koleksi ini",
+      "noLinkYet": "Belum ada tautan publik",
+      "noLinkDescription": "Buat tautan yang dapat digunakan siapa pun untuk melihat koleksi ini",
+      "generateLink": "Buat Tautan Publik",
+      "disableLink": "Nonaktifkan Tautan Publik",
+      "viewCollection": "Lihat Koleksi",
+      "linkCopied": "Tautan berhasil disalin!",
+      "linkGenerated": "Tautan publik berhasil dibuat!",
+      "linkDisabled": "Tautan publik dinonaktifkan",
+      "linkGenerateFailed": "Gagal membuat tautan",
+      "linkDisableFailed": "Gagal menonaktifkan tautan"
+    }
   },
   "pagination": {
     "previous": "Sebelumnya",

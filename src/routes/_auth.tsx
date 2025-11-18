@@ -33,8 +33,8 @@ function AuthLayout() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)]">
-      <aside className="w-64 border-r bg-muted/30 p-4 shrink-0 overflow-y-auto">
+    <div className="flex min-h-[calc(100vh-8rem)]">
+      <aside className="w-64 border-r bg-muted/30 p-4 shrink-0">
         <nav className="flex flex-col gap-2">
           <Link
             to="/dashboard"
@@ -88,7 +88,7 @@ function AuthLayout() {
           )}
         </nav>
       </aside>
-      <main className="flex-1 overflow-y-auto bg-muted/20">
+      <main className="flex-1 bg-muted/20">
         {!session.isVerified && <VerificationWarning />}
         <Breadcrumbs />
         <div className="px-6 pb-6">
