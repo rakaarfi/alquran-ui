@@ -26,3 +26,4 @@ todos.json
 Thumbs.db
 # Moat task system
 .moat/
+src/routes/app-old-backup.tsx
