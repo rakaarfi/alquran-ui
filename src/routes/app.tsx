@@ -45,6 +45,10 @@ function AppPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [stagedVerses, setStagedVerses] = useState<LearningUnit[]>([])
   const [showOnboarding, setShowOnboarding] = useState(false)
+  
+  // Collapse state (minimal implementation)
+  const [filterCollapsed, setFilterCollapsed] = useState(false)
+  const [stagingCollapsed, setStagingCollapsed] = useState(false)
 
   // Onboarding
   useEffect(() => {
@@ -83,6 +87,9 @@ function AppPage() {
   }, [includeParams, excludeParams, isStrict])
 
   const isDesktop = useMediaQuery('(min-width: 1024px)')
+  
+  // Filter count for badge
+  const filterCount = includeParams.length + excludeParams.length
 
   // Staging handlers
   const handleAddToStaging = (unit: LearningUnit) => {
@@ -92,6 +99,8 @@ function AppPage() {
       return
     }
     setStagedVerses((prev) => [...prev, unit])
+    // Auto-expand staging area to show visual confirmation
+    setStagingCollapsed(false)
     toast.success(
       `${unit.surah_name} [${unit.surah_number}:${unit.verse_number}] added to staging.`,
     )
@@ -170,48 +179,78 @@ function AppPage() {
     <div className="fixed inset-0 flex flex-col bg-background overflow-hidden pt-16">
       
       {/* Header Bar - Fixed height */}
-      <div className="h-20 border-b px-6 flex items-center justify-between shrink-0 bg-background">
+      <div className="h-20 border-b px-6 flex items-center shrink-0 bg-background">
         <div>
           <h1 className="text-2xl font-bold">{t('app.title')}</h1>
           <p className="text-sm text-muted-foreground">{t('app.subtitle')}</p>
         </div>
-        
-        {/* Staging badge */}
-        {session && stagedVerses.length > 0 && (
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-primary/10 text-primary">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-            <span className="text-sm font-medium">{stagedVerses.length} staged</span>
-          </div>
-        )}
       </div>
 
       {/* Main Content Area - Takes remaining space */}
       <div className="flex-1 flex overflow-hidden">
         
-        {/* Filter Panel - Fixed width, scrollable */}
-        <aside className="w-96 border-r flex flex-col shrink-0 bg-background">
-          {/* Filter Header */}
-          <div className="p-4 border-b flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-2">
-              {StrictModeToggle}
-              <Switch
-                id="strict-mode-toggle"
-                checked={isStrict}
-                onCheckedChange={setIsStrict}
-              />
-            </div>
-          </div>
-          
-          {/* Filter Content - Scrollable */}
-          <div className="flex-1 overflow-y-auto p-4">
-            <FilterPanel
-              includeMap={filters.include}
-              excludeMap={filters.exclude}
-              onMapChange={setFilters}
-            />
-          </div>
+        {/* Filter Panel - Fixed width, scrollable, collapsible */}
+        <aside className={`border-r flex flex-col shrink-0 bg-background transition-all duration-300 ${filterCollapsed ? 'w-16' : 'w-96'}`}>
+          {filterCollapsed ? (
+            // Collapsed: Show expand button with rotated text and badge
+            <button
+              onClick={() => setFilterCollapsed(false)}
+              className="h-full flex flex-col items-center justify-center gap-4 hover:bg-muted transition-colors px-2"
+              title={`Expand Filters (${filterCount} active)`}
+            >
+              {/* Expand icon */}
+              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+              
+              {/* Rotated text */}
+              <span 
+                className="text-sm font-medium text-muted-foreground shrink-0"
+                style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+              >
+                Filter
+              </span>
+              
+              {/* Badge with count */}
+              {filterCount > 0 && (
+                <div className="px-2 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full min-w-[24px] text-center">
+                  {filterCount}
+                </div>
+              )}
+            </button>
+          ) : (
+            <>
+              {/* Filter Header */}
+              <div className="p-4 border-b min-h-[60px] flex items-center justify-between shrink-0">
+                <div className="flex items-center gap-2">
+                  {StrictModeToggle}
+                  <Switch
+                    id="strict-mode-toggle"
+                    checked={isStrict}
+                    onCheckedChange={setIsStrict}
+                  />
+                </div>
+                <button
+                  onClick={() => setFilterCollapsed(true)}
+                  className="p-1 hover:bg-muted rounded transition-colors"
+                  title="Collapse Filters"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+              </div>
+              
+              {/* Filter Content - Scrollable */}
+              <div className="flex-1 overflow-y-auto p-4">
+                <FilterPanel
+                  includeMap={filters.include}
+                  excludeMap={filters.exclude}
+                  onMapChange={setFilters}
+                />
+              </div>
+            </>
+          )}
         </aside>
 
         {/* Results Panel - Takes remaining space, scrollable */}
@@ -240,14 +279,60 @@ function AppPage() {
           </div>
         </main>
 
-        {/* Staging Panel - Fixed width, scrollable (only when logged in) */}
+        {/* Staging Panel - Fixed width, scrollable, collapsible (only when logged in) */}
         {session && (
-          <aside className="w-[420px] border-l shrink-0 bg-background">
-            <StagingArea
-              stagedVerses={stagedVerses}
-              onRemove={handleRemoveFromStaging}
-              onClear={handleClearStaging}
-            />
+          <aside className={`border-l shrink-0 bg-background transition-all duration-300 ${stagingCollapsed ? 'w-16' : 'w-[420px]'}`}>
+            {stagingCollapsed ? (
+              // Collapsed: Show expand button with rotated text and badge
+              <button
+                onClick={() => setStagingCollapsed(false)}
+                className="h-full w-full flex flex-col items-center justify-center gap-4 hover:bg-muted transition-colors px-2"
+                title={`Expand Staging Area (${stagedVerses.length} verses)`}
+              >
+                {/* Expand icon */}
+                <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+                
+                {/* Rotated text */}
+                <span 
+                  className="text-sm font-medium text-muted-foreground shrink-0"
+                  style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                >
+                  Staging
+                </span>
+                
+                {/* Badge with count */}
+                {stagedVerses.length > 0 && (
+                  <div className="px-2 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full min-w-[24px] text-center">
+                    {stagedVerses.length}
+                  </div>
+                )}
+              </button>
+            ) : (
+              <div className="h-full flex flex-col">
+                {/* Collapse button in staging header */}
+                <div className="p-4 border-b min-h-[60px] flex items-center justify-between shrink-0">
+                  <h3 className="font-semibold">Staging Area</h3>
+                  <button
+                    onClick={() => setStagingCollapsed(true)}
+                    className="p-1 hover:bg-muted rounded transition-colors"
+                    title="Collapse Staging Area"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+                <div className="flex-1 overflow-hidden">
+                  <StagingArea
+                    stagedVerses={stagedVerses}
+                    onRemove={handleRemoveFromStaging}
+                    onClear={handleClearStaging}
+                  />
+                </div>
+              </div>
+            )}
           </aside>
         )}
         

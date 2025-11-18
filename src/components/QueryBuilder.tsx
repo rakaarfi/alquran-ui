@@ -59,7 +59,7 @@ export default function QueryBuilder({
   const hasFilters = includeMap.size > 0 || excludeMap.size > 0
 
   return (
-    <div className="p-4 border-b min-h-[60px] flex items-start justify-between gap-4">
+    <div className="p-4 border-b min-h-[60px] flex items-center justify-between gap-4">
       <div className="flex-grow">
         {!hasFilters && (
           <p className="text-sm text-muted-foreground">
