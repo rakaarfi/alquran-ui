@@ -1,0 +1,225 @@
+---
+import Layout from "../layouts/Layout.astro";
+const groups = [
+  { name: "Nun Sukun & Tanwin", rules: ["izhar_halqi", "idgham_bighunnah", "idgham_bilaghunnah", "idgham_mutajanisain", "idgham_mutaqaribain", "iqlab", "ikhfa_haqiqi"] },
+  { name: "Mim Sukun", rules: ["izhar_syafawi", "idgham_syafawi", "ikhfa_syafawi"] },
+  { name: "Mad", rules: ["mad_tabii", "mad_wajib_muttashil", "mad_jaiz_munfashil", "mad_aridh_lissukun", "mad_lazim"] },
+  { name: "Lam", rules: ["lam_qamariyyah", "lam_syamsiyyah", "lam_syamsiyyah_geminate"] },
+  { name: "Qalqalah", rules: ["qalqalah_sughra", "qalqalah_kubra"] },
+  { name: "Lainnya", rules: ["ghunnah", "hamzat_wasl"] },
+];
+const labels: Record<string, string> = {
+  izhar_halqi: "Izhar Halqi",
+  idgham_bighunnah: "Idgham Bighunnah",
+  idgham_bilaghunnah: "Idgham Bilaghunnah",
+  idgham_mutajanisain: "Idgham Mutajanisain",
+  idgham_mutaqaribain: "Idgham Mutaqaribain",
+  iqlab: "Iqlab",
+  ikhfa_haqiqi: "Ikhfa Haqiqi",
+  izhar_syafawi: "Izhar Syafawi",
+  idgham_syafawi: "Idgham Syafawi",
+  ikhfa_syafawi: "Ikhfa Syafawi",
+  mad_tabii: "Mad Tabii",
+  mad_wajib_muttashil: "Mad Wajib Muttashil",
+  mad_jaiz_munfashil: "Mad Jaiz Munfashil",
+  mad_aridh_lissukun: "Mad Aridh Lissukun",
+  mad_lazim: "Mad Lazim",
+  lam_qamariyyah: "Lam Qamariyyah",
+  lam_syamsiyyah: "Lam Syamsiyyah",
+  lam_syamsiyyah_geminate: "Lam Syamsiyah (لّ)",
+  qalqalah_sughra: "Qalqalah Shughra",
+  qalqalah_kubra: "Qalqalah Kubra",
+  ghunnah: "Ghunnah",
+  hamzat_wasl: "Hamzat Washl",
+};
+---
+<Layout title="Pencari Ayat Tajwid">
+  <main class="wrap">
+    <h1>Pencari Ayat Tajwid</h1>
+    <p class="sub">Pilih satu atau beberapa hukum tajwid — muncul semua ayat Al-Qur'an yang mengandung kombinasi tersebut. Klik pertama = harus mengandung, klik kedua = tidak boleh mengandung, klik ketiga = hapus pilihan.</p>
+
+    <section class="panel group" id="picker">
+      {groups.map((g) => (
+        <div class="group">
+          <h3>{g.name}</h3>
+          <div class="chips">
+            {g.rules.map((r) => (
+              <label class="chip" data-rule={r} data-mode="">
+                <input type="checkbox" data-rule={r} />
+                <span>{labels[r]}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="toolbar">
+        <button class="act" id="btn-search">Cari Ayat</button>
+        <button class="ghost" id="btn-reset">Atur Ulang</button>
+        <label class="strict"><input type="checkbox" id="strict" /> Mode ketat (ayat hanya berisi hukum terpilih)</label>
+      </div>
+    </section>
+
+    <section>
+      <p class="count" id="count" hidden></p>
+      <p class="status" id="status">Pilih hukum lalu tekan "Cari Ayat".</p>
+      <ol class="verses" id="results"></ol>
+    </section>
+
+    <footer>
+      Teks &amp; anotasi: derivasi dari dataset terbuka (cpfair/quran-tajweed CC BY 4.0, quranjson MIT) dengan koreksi taksonomi.
+      <a href="https://github.com/TajwidTools/alquran-ui">Kode sumber</a>.
+    </footer>
+  </main>
+
+  <script>
+    type RuleIndex = Record<string, { occurrences: number; verses: string[] }>;
+    type Verse = { w: string[]; r: { rule: string; wi: number }[] };
+    type Surah = { t: string; a: string; n: number };
+
+    let idx: RuleIndex | null = null;
+    let verses: Record<string, Verse> | null = null;
+    let surahs: Record<string, Surah> | null = null;
+    const includes = new Set<string>();
+    const excludes = new Set<string>();
+
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+    async function ensureData() {
+      if (idx && verses && surahs) return;
+      $("status").textContent = "Memuat data…";
+      try {
+        const [a, b, c] = await Promise.all([
+          fetch("/data/release_index.json").then((r) => r.json()),
+          fetch("/data/tajweed_release.json").then((r) => r.json()),
+          fetch("/data/surahs.json").then((r) => r.json()),
+        ]);
+        idx = a as RuleIndex;
+        verses = b as Record<string, Verse>;
+        surahs = c as Record<string, Surah>;
+      } catch (err) {
+        $("status").textContent = "Gagal memuat data: " + String(err) + ". Periksa koneksi lalu coba lagi.";
+        throw err;
+      }
+    }
+
+    document.querySelectorAll<HTMLInputElement>("#picker input[type=checkbox]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const rule = cb.dataset.rule!;
+        const chip = cb.closest("label.chip") as HTMLElement;
+        if (cb.checked) {
+          if (excludes.has(rule)) excludes.delete(rule);
+          includes.add(rule);
+          chip.dataset.mode = "inc";
+        } else if (includes.has(rule)) {
+          includes.delete(rule);
+          excludes.add(rule);
+          cb.checked = true;
+          chip.dataset.mode = "exc";
+        } else {
+          excludes.delete(rule);
+          cb.checked = false;
+          chip.dataset.mode = "";
+        }
+      });
+    });
+
+    $("btn-reset").addEventListener("click", () => {
+      includes.clear();
+      excludes.clear();
+      document.querySelectorAll<HTMLInputElement>("#picker input[type=checkbox]").forEach((cb) => {
+        cb.checked = false;
+        (cb.closest("label.chip") as HTMLElement).dataset.mode = "";
+      });
+      $("results").innerHTML = "";
+      $("count").hidden = true;
+      $("status").textContent = 'Pilih hukum lalu tekan "Cari Ayat".';
+    });
+
+    $("btn-search").addEventListener("click", async () => {
+      if (!includes.size && !excludes.size) {
+        $("results").innerHTML = "";
+        $("count").hidden = true;
+        $("status").textContent = "Pilih minimal satu hukum (klik pertama = harus mengandung, klik kedua = tidak boleh).";
+        return;
+      }
+      await ensureData();
+      const strict = ($("strict") as HTMLInputElement).checked && includes.size > 0;
+      const t0 = performance.now();
+      let pool: string[] | null = null;
+      for (const rule of includes) {
+        const list = idx?.[rule]?.verses ?? [];
+        if (pool === null) pool = [...list];
+        else pool = pool.filter((v) => list.includes(v));
+        if (!pool.length) break;
+      }
+      if (excludes.size) {
+        const banned = new Set<string>();
+        for (const rule of excludes) (idx?.[rule]?.verses ?? []).forEach((v) => banned.add(v));
+        const base = pool ?? Object.keys(verses ?? {});
+        pool = base.filter((v) => !banned.has(v));
+      }
+      if (strict && pool) {
+        const allow = new Set(includes);
+        pool = pool.filter((vk) => {
+          const present = new Set((verses?.[vk]?.r ?? []).map((x) => x.rule));
+          for (const p of present) if (!allow.has(p)) return false;
+          return true;
+        });
+      }
+      const ms = Math.round(performance.now() - t0);
+      render(pool ?? [], ms);
+    });
+
+    const ruleLabel = (slug: string) =>
+      document.querySelector<HTMLElement>(`#picker label.chip[data-rule="${slug}"] span`)?.textContent ?? slug;
+
+    function render(pool: string[], ms: number) {
+      const count = $("count");
+      const list = $("results");
+      const status = $("status");
+      status.textContent = "";
+      count.hidden = false;
+      const parts: string[] = [];
+      if (includes.size) parts.push("harus: " + [...includes].map(ruleLabel).join(" + "));
+      if (excludes.size) parts.push("tanpa: " + [...excludes].map(ruleLabel).join(", "));
+      if (($("strict") as HTMLInputElement).checked && includes.size > 0) parts.push("mode ketat");
+      count.innerHTML = `<b>${pool.length.toLocaleString("id-ID")}</b> ayat — ${parts.join(" · ")} (${ms} ms)`;
+
+      const LIMIT = 150;
+      const shown = pool.slice(0, LIMIT);
+      const frag = document.createDocumentFragment();
+      for (const vk of shown) {
+        const v = verses![vk];
+        const [ch, ay] = vk.split(":");
+        const s = surahs![ch];
+        const li = document.createElement("li");
+        li.className = "verse";
+        const ref = document.createElement("div");
+        ref.className = "ref";
+        ref.textContent = `${s ? s.t : "Surah " + ch} ${ch}:${ay}`;
+        const ar = document.createElement("div");
+        ar.className = "ar";
+        const hitWi = new Set(v.r.filter((x) => includes.has(x.rule) || excludes.has(x.rule)).map((x) => x.wi));
+        v.w.forEach((word, i) => {
+          const w = document.createElement("w");
+          w.textContent = word;
+          if (hitWi.has(i)) w.classList.add("hit");
+          ar.appendChild(w);
+          ar.appendChild(document.createTextNode(" "));
+        });
+        li.appendChild(ref);
+        li.appendChild(ar);
+        frag.appendChild(li);
+      }
+      list.innerHTML = "";
+      list.appendChild(frag);
+      if (pool.length > LIMIT) {
+        const more = document.createElement("li");
+        more.className = "status";
+        more.textContent = `Menampilkan ${LIMIT} dari ${pool.length} ayat. Persempit kombinasi hukum untuk hasil lebih fokus.`;
+        list.appendChild(more);
+      }
+      if (!pool.length) status.textContent = "Tidak ada ayat yang memenuhi kombinasi ini. Coba kurangi mode ketat atau hukum yang dikecualikan.";
+    }
+  </script>
+</Layout>

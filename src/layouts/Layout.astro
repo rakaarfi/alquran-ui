@@ -1,0 +1,127 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="Cari ayat Al-Qur'an berdasarkan kombinasi hukum tajwid — alat bantu guru ngaji." />
+    <style is:global>
+      :root {
+        --bg: #f7f6f3;
+        --fg: #1c1b18;
+        --muted: #6d6a63;
+        --line: #e3e0d8;
+        --card: #ffffff;
+        --accent: #0f6b4f;
+        --accent-soft: #e6f2ed;
+        --mark: #b3541e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16150f;
+          --fg: #ece9e2;
+          --muted: #9b978d;
+          --line: #2c2a22;
+          --card: #1e1d16;
+          --accent: #58b894;
+          --accent-soft: #1c2b24;
+          --mark: #d99a5b;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.55;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 1.25rem; }
+      h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
+      .sub { color: var(--muted); font-size: .92rem; margin: 0 0 1.25rem; }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      .group h3 {
+        font-size: .78rem;
+        text-transform: none;
+        letter-spacing: .02em;
+        color: var(--muted);
+        margin: .9rem 0 .4rem;
+      }
+      .group:first-child h3 { margin-top: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+      label.chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .3rem .7rem;
+        font-size: .88rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      label.chip input { accent-color: var(--accent); margin: 0; }
+      label.chip[data-mode="inc"] { border-color: var(--accent); background: var(--accent-soft); }
+      label.chip[data-mode="exc"] { border-color: var(--mark); background: transparent; opacity: .85; }
+      .hint { font-size: .8rem; color: var(--muted); margin-top: .6rem; }
+      .toolbar { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+      button.act {
+        font: inherit;
+        border: none;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        padding: .5rem 1rem;
+        cursor: pointer;
+      }
+      button.ghost {
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--fg);
+        padding: .5rem 1rem;
+        cursor: pointer;
+      }
+      .strict { display: inline-flex; gap: .4rem; align-items: center; font-size: .88rem; }
+      .count { font-size: .95rem; margin: 0 0 .75rem; }
+      .count b { color: var(--accent); }
+      ol.verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+      .verse {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: .8rem .95rem;
+      }
+      .verse .ref { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+      .verse .ar {
+        direction: rtl;
+        text-align: right;
+        font-family: "Amiri Quran", Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+        font-size: 1.55rem;
+        line-height: 2.3;
+        word-spacing: .12em;
+      }
+      .verse .ar w { white-space: nowrap; }
+      .verse .ar w.hit { color: var(--mark); }
+      .status { font-size: .9rem; color: var(--muted); padding: 1rem 0; }
+      footer { margin: 2rem 0 1rem; font-size: .78rem; color: var(--muted); }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

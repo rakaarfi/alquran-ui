@@ -1,29 +1,3 @@
-node_modules
-dist
-dist-ssr
-*.local
-count.txt
-.env
-.nitro
-.tanstack
-.wrangler
-.output
-.vinxi
-todos.json
-
-# Editor-specific files
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Cursor IDE specific
-.cursorrules
-.cta.json
-
-# OS-specific
-.DS_Store
-Thumbs.db
-# Moat task system
-.moat/
-src/routes/app-old-backup.tsx
+node_modules/
+dist/
+.astro/
