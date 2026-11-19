@@ -1,0 +1,76 @@
+---
+import fs from "node:fs";
+import Layout from "../../layouts/Layout.astro";
+import { rules, ruleBySlug } from "../../data/rules";
+
+export function getStaticPaths() {
+  return rules.map((rule) => ({ params: { slug: rule.slug.replace(/_/g, "-") }, props: { rule } }));
+}
+
+const { rule } = Astro.props;
+
+const readData = (name: string) =>
+  JSON.parse(fs.readFileSync(new URL(`../../../public/data/${name}`, import.meta.url), "utf8"));
+
+const idx = readData("release_index.json");
+const verses = readData("tajweed_release.json");
+const surahs = readData("surahs.json");
+
+const entry = idx[rule.slug] ?? { occurrences: 0, verses: [] };
+const total = entry.verses.length;
+const LIMIT = 60;
+const shown = entry.verses.slice(0, LIMIT);
+const related = rules.filter((r) => r.group === rule.group && r.slug !== rule.slug);
+---
+<Layout title={`${rule.label} — Daftar Ayat Al-Qur'an`} description={`${rule.short} Ditemukan ${total.toLocaleString("id-ID")} ayat di seluruh Al-Qur'an.`}>
+  <main class="wrap">
+    <nav class="crumbs"><a href="/">← Tool pencarian</a></nav>
+    <h1>{rule.label}</h1>
+    <p class="sub">{rule.group}</p>
+
+    <section class="panel">
+      <p>{rule.detail}</p>
+      <p class="stat"><b>{entry.occurrences.toLocaleString("id-ID")}</b> kejadian · <b>{total.toLocaleString("id-ID")}</b> ayat di Al-Qur'an</p>
+      <a class="tool-link" href={`/?rule=${rule.slug}`}>Cari dengan hukum ini di tool →</a>
+    </section>
+
+    <h2 class="list-title">Ayat yang mengandung {rule.label}</h2>
+    <ol class="verses">
+      {shown.map((vk) => {
+        const v = verses[vk];
+        const [ch, ay] = vk.split(":");
+        const s = surahs[ch];
+        const hit = new Set(v.r.filter((x) => x.rule === rule.slug).map((x) => x.wi));
+        return (
+          <li class="verse">
+            <div class="ref">
+              <a href={`/?rule=${rule.slug}`}>{s ? s.t : `Surah ${ch}`}</a> {ch}:{ay}
+            </div>
+            <div class="ar" dir="rtl">
+              {v.w.map((word, i) => (
+                <w class={hit.has(i) ? "hit" : ""}>{word} </w>
+              ))}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    {total > LIMIT && (
+      <p class="hint">Menampilkan {LIMIT} dari {total.toLocaleString("id-ID")} ayat — buka <a href={`/?rule=${rule.slug}`}>tool pencarian</a> untuk daftar lengkap dan kombinasi hukum lain.</p>
+    )}
+
+    <section class="panel related">
+      <h3>Hukum lain dalam kelompok {rule.group}</h3>
+      <div class="chips">
+        {related.map((r) => (
+          <a class="chip-link" href={`/aturan/${r.slug.replace(/_/g, "-")}/`}>{r.label}</a>
+        ))}
+      </div>
+    </section>
+
+    <footer>
+      Teks &amp; anotasi: derivasi dari dataset terbuka (cpfair/quran-tajweed CC BY 4.0, quranjson MIT) dengan koreksi taksonomi.
+      <a href="https://github.com/TajwidTools/alquran-ui">Kode sumber</a>.
+    </footer>
+  </main>
+</Layout>

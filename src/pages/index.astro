@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { rules } from "../data/rules";
 const groups = [
   { name: "Nun Sukun & Tanwin", rules: ["izhar_halqi", "idgham_bighunnah", "idgham_bilaghunnah", "idgham_mutajanisain", "idgham_mutaqaribain", "iqlab", "ikhfa_haqiqi"] },
   { name: "Mim Sukun", rules: ["izhar_syafawi", "idgham_syafawi", "ikhfa_syafawi"] },
@@ -65,6 +66,15 @@ const labels: Record<string, string> = {
       <ol class="verses" id="results"></ol>
     </section>
 
+    <section class="panel related" id="daftar-aturan">
+      <h3>Daftar ayat per hukum</h3>
+      <div class="chips">
+        {rules.map((r) => (
+          <a class="chip-link" href={`/aturan/${r.slug.replace(/_/g, "-")}/`}>{r.label}</a>
+        ))}
+      </div>
+    </section>
+
     <footer>
       Teks &amp; anotasi: derivasi dari dataset terbuka (cpfair/quran-tajweed CC BY 4.0, quranjson MIT) dengan koreksi taksonomi.
       <a href="https://github.com/TajwidTools/alquran-ui">Kode sumber</a>.
@@ -122,6 +132,16 @@ const labels: Record<string, string> = {
         }
       });
     });
+
+    const preselect = new URLSearchParams(location.search).get("rule");
+    if (preselect) {
+      const cb = document.querySelector<HTMLInputElement>(`#picker input[type=checkbox][data-rule="${preselect}"]`);
+      if (cb && !cb.checked) {
+        cb.checked = true;
+        cb.dispatchEvent(new Event("change"));
+        document.getElementById("picker")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
 
     $("btn-reset").addEventListener("click", () => {
       includes.clear();

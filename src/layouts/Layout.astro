@@ -1,8 +1,9 @@
 ---
 interface Props {
   title: string;
+  description?: string;
 }
-const { title } = Astro.props;
+const { title, description = "Cari ayat Al-Qur'an berdasarkan kombinasi hukum tajwid — alat bantu guru ngaji." } = Astro.props;
 ---
 <!doctype html>
 <html lang="id">
@@ -10,7 +11,7 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content="Cari ayat Al-Qur'an berdasarkan kombinasi hukum tajwid — alat bantu guru ngaji." />
+    <meta name="description" content={description} />
     <style is:global>
       :root {
         --bg: #f7f6f3;
@@ -119,6 +120,21 @@ const { title } = Astro.props;
       .status { font-size: .9rem; color: var(--muted); padding: 1rem 0; }
       footer { margin: 2rem 0 1rem; font-size: .78rem; color: var(--muted); }
       a { color: var(--accent); }
+      .crumbs { font-size: .85rem; margin-bottom: .75rem; }
+      .panel p { margin: .25rem 0; }
+      .panel .stat { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
+      .tool-link { display: inline-block; margin-top: .6rem; font-weight: 600; }
+      .list-title { font-size: 1.05rem; margin: 1.25rem 0 .75rem; }
+      .related h3 { font-size: .8rem; color: var(--muted); margin: 0 0 .5rem; }
+      .chip-link {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .25rem .7rem;
+        font-size: .85rem;
+        text-decoration: none;
+      }
+      .verse .ref a { color: inherit; text-decoration: none; }
     </style>
   </head>
   <body>
