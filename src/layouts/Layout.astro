@@ -12,129 +12,282 @@ const { title, description = "Cari ayat Al-Qur'an berdasarkan kombinasi hukum ta
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/amiri-quran-400-arabic.woff2" crossorigin />
     <style is:global>
       :root {
-        --bg: #f7f6f3;
-        --fg: #1c1b18;
-        --muted: #6d6a63;
-        --line: #e3e0d8;
-        --card: #ffffff;
+        --bg: #f7f4ee;
+        --card: #fdfbf7;
+        --raised: #efe9df;
+        --line: rgba(31, 27, 22, 0.08);
+        --line-strong: rgba(31, 27, 22, 0.16);
+        --fg: #1f1b16;
+        --sec: #5e554a;
+        --mut: #7b7266;
         --accent: #0f6b4f;
+        --accent-ink: #0d5a42;
         --accent-soft: #e6f2ed;
         --mark: #b3541e;
+        --mark-soft: #f7ebdf;
+        --dot-nun: #2e7d5b;
+        --dot-mim: #1f7a72;
+        --dot-mad: #9a6b1f;
+        --dot-lam: #6f7d2e;
+        --dot-qalq: #a34a3c;
+        --dot-lain: #6b7480;
+        --ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --display: "Newsreader", Georgia, "Times New Roman", serif;
+        --arab: "Amiri Quran", Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #16150f;
-          --fg: #ece9e2;
-          --muted: #9b978d;
-          --line: #2c2a22;
-          --card: #1e1d16;
+          --bg: #161513;
+          --card: #1c1a18;
+          --raised: #262421;
+          --line: rgba(239, 233, 222, 0.09);
+          --line-strong: rgba(239, 233, 222, 0.2);
+          --fg: #efe9de;
+          --sec: #aaa398;
+          --mut: #8a847a;
           --accent: #58b894;
+          --accent-ink: #6ac8a4;
           --accent-soft: #1c2b24;
           --mark: #d99a5b;
+          --mark-soft: #2b2118;
         }
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: var(--ui);
+        font-size: 15px;
+        line-height: 1.6;
         background: var(--bg);
         color: var(--fg);
-        line-height: 1.55;
       }
-      .wrap { max-width: 880px; margin: 0 auto; padding: 1.25rem; }
-      h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
-      .sub { color: var(--muted); font-size: .92rem; margin: 0 0 1.25rem; }
+      a { color: var(--accent); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: clamp(16px, 3vw, 32px); }
+      h1 {
+        font-family: var(--display);
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      h1.brand { font-size: 22px; margin: 0; }
+      .sub { color: var(--sec); font-size: 16px; margin: 0 0 32px; max-width: 62ch; }
+
+      .app-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .src-link { font-size: 12px; color: var(--mut); text-decoration: none; }
+      .src-link:hover { color: var(--sec); text-decoration: underline; }
+
+      .app {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .side {
+        position: sticky;
+        top: 24px;
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        margin-bottom: 0;
+      }
+
       .panel {
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 1rem;
-        margin-bottom: 1rem;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 24px;
       }
+      .panel p { margin: 8px 0; }
+      .panel .stat { font-size: 13px; color: var(--mut); margin-top: 12px; font-feature-settings: "tnum"; }
+      .panel .stat b { color: var(--sec); }
+      .tool-link {
+        display: inline-block;
+        margin-top: 12px;
+        font-weight: 500;
+        font-size: 14px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .tool-link:hover { text-decoration: underline; }
+
       .group h3 {
-        font-size: .78rem;
-        text-transform: none;
-        letter-spacing: .02em;
-        color: var(--muted);
-        margin: .9rem 0 .4rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--mut);
+        margin: 16px 0 8px;
       }
       .group:first-child h3 { margin-top: 0; }
-      .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--sec); }
+      .dot[data-g="nun"], .group[data-g="nun"] .dot { background: var(--dot-nun); }
+      .dot[data-g="mim"], .group[data-g="mim"] .dot { background: var(--dot-mim); }
+      .dot[data-g="mad"], .group[data-g="mad"] .dot { background: var(--dot-mad); }
+      .dot[data-g="lam"], .group[data-g="lam"] .dot { background: var(--dot-lam); }
+      .dot[data-g="qalq"], .group[data-g="qalq"] .dot { background: var(--dot-qalq); }
+      .dot[data-g="lain"], .group[data-g="lain"] .dot { background: var(--dot-lain); }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
       label.chip {
         display: inline-flex;
         align-items: center;
-        gap: .35rem;
+        gap: 6px;
         border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: .3rem .7rem;
-        font-size: .88rem;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 13px;
+        background: var(--card);
         cursor: pointer;
         user-select: none;
+        transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
       }
-      label.chip input { accent-color: var(--accent); margin: 0; }
+      label.chip:hover { border-color: var(--line-strong); }
+      label.chip input { accent-color: var(--accent); margin: 0; width: 13px; height: 13px; flex: none; }
       label.chip[data-mode="inc"] { border-color: var(--accent); background: var(--accent-soft); }
-      label.chip[data-mode="exc"] { border-color: var(--mark); background: transparent; opacity: .85; }
-      .hint { font-size: .8rem; color: var(--muted); margin-top: .6rem; }
-      .toolbar { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+      label.chip[data-mode="exc"] { border-color: var(--mark); background: var(--mark-soft); }
+
+      .hint { font-size: 12px; color: var(--mut); margin: 12px 0 0; }
+      .toolbar { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
       button.act {
         font: inherit;
+        font-weight: 500;
         border: none;
         border-radius: 8px;
         background: var(--accent);
         color: #fff;
-        padding: .5rem 1rem;
+        padding: 8px 16px;
+        height: 36px;
         cursor: pointer;
+        transition: background-color 140ms var(--ease);
       }
+      button.act:hover { background: var(--accent-ink); }
       button.ghost {
         font: inherit;
         border: 1px solid var(--line);
         border-radius: 8px;
         background: transparent;
         color: var(--fg);
-        padding: .5rem 1rem;
+        padding: 8px 16px;
+        height: 36px;
         cursor: pointer;
+        transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
       }
-      .strict { display: inline-flex; gap: .4rem; align-items: center; font-size: .88rem; }
-      .count { font-size: .95rem; margin: 0 0 .75rem; }
+      button.ghost:hover { background: var(--raised); border-color: var(--line-strong); }
+      .strict { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--sec); }
+      .strict input { accent-color: var(--accent); margin: 0; }
+
+      .start { padding: 16px 0 8px; }
+      .start-title { font-family: var(--display); font-size: 26px; font-weight: 500; line-height: 1.2; margin: 0 0 8px; }
+      .start-sub { color: var(--sec); font-size: 15px; max-width: 52ch; margin: 0 0 32px; }
+      .figures { display: flex; gap: 40px; flex-wrap: wrap; }
+      .fig b {
+        display: block;
+        font-family: var(--display);
+        font-size: 30px;
+        font-weight: 500;
+        line-height: 1.1;
+        font-feature-settings: "tnum";
+      }
+      .fig span { display: block; font-size: 12px; color: var(--mut); margin-top: 4px; }
+
+      .count { font-size: 15px; margin: 0 0 12px; font-feature-settings: "tnum"; }
       .count b { color: var(--accent); }
-      ol.verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+      ol.verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
       .verse {
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: .8rem .95rem;
+        border-radius: 12px;
+        padding: 18px 22px;
+        transition: border-color 140ms var(--ease);
       }
-      .verse .ref { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+      .verse:hover { border-color: var(--line-strong); }
+      .verse .ref {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--sec);
+        margin-bottom: 8px;
+        font-feature-settings: "tnum";
+      }
+      .verse .ref .sname { font-weight: 500; }
+      .verse .ref .key { color: var(--mut); }
+      .ayah-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        margin-left: auto;
+        border: 1px solid var(--line-strong);
+        border-radius: 50%;
+        font-family: var(--arab);
+        font-size: 14px;
+        color: var(--sec);
+        flex: none;
+      }
       .verse .ar {
         direction: rtl;
         text-align: right;
-        font-family: "Amiri Quran", Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
-        font-size: 1.55rem;
-        line-height: 2.3;
-        word-spacing: .12em;
+        font-family: var(--arab);
+        font-size: 32px;
+        line-height: 2.1;
+        word-spacing: 0.12em;
+        color: var(--fg);
       }
       .verse .ar w { white-space: nowrap; }
       .verse .ar w.hit { color: var(--mark); }
-      .status { font-size: .9rem; color: var(--muted); padding: 1rem 0; }
-      footer { margin: 2rem 0 1rem; font-size: .78rem; color: var(--muted); }
-      a { color: var(--accent); }
-      .crumbs { font-size: .85rem; margin-bottom: .75rem; }
-      .panel p { margin: .25rem 0; }
-      .panel .stat { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
-      .tool-link { display: inline-block; margin-top: .6rem; font-weight: 600; }
-      .list-title { font-size: 1.05rem; margin: 1.25rem 0 .75rem; }
-      .related h3 { font-size: .8rem; color: var(--muted); margin: 0 0 .5rem; }
+      .verse .ref a { color: inherit; text-decoration: none; }
+
+      .status { font-size: 14px; color: var(--sec); padding: 8px 0; }
+      footer { margin: 40px 0 24px; font-size: 12px; color: var(--mut); line-height: 1.7; }
+      .crumbs { font-size: 13px; margin-bottom: 12px; }
+      .crumbs a { color: var(--mut); text-decoration: none; }
+      .crumbs a:hover { color: var(--sec); text-decoration: underline; }
+      .list-title { font-size: 18px; font-weight: 500; margin: 32px 0 16px; }
+      .related { margin-top: 32px; }
+      .related h3 { font-size: 12px; font-weight: 400; color: var(--mut); margin: 0 0 10px; }
       .chip-link {
         display: inline-block;
         border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: .25rem .7rem;
-        font-size: .85rem;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 13px;
+        color: var(--sec);
         text-decoration: none;
+        transition: border-color 140ms var(--ease), color 140ms var(--ease);
       }
-      .verse .ref a { color: inherit; text-decoration: none; }
+      .chip-link:hover { border-color: var(--line-strong); color: var(--fg); }
+
+      @media (max-width: 900px) {
+        .app { grid-template-columns: 1fr; }
+        .side { position: static; max-height: none; overflow-y: visible; }
+      }
+      @media (max-width: 640px) {
+        h1 { font-size: 26px; }
+        h1.brand { font-size: 19px; }
+        .verse { padding: 14px 16px; }
+        .verse .ar { font-size: 26px; }
+        .panel { padding: 16px; border-radius: 12px; }
+        .figures { gap: 24px; }
+        .start-title { font-size: 22px; }
+      }
     </style>
   </head>
   <body>

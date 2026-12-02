@@ -1,13 +1,24 @@
 ---
+import fs from "node:fs";
 import Layout from "../layouts/Layout.astro";
 import { rules } from "../data/rules";
+
+const readData = (name: string) =>
+  JSON.parse(fs.readFileSync(`${process.cwd()}/public/data/${name}`, "utf8"));
+
+const idxData = readData("release_index.json");
+const surahData = readData("surahs.json");
+const nRules = Object.keys(idxData).length;
+const totalOcc = Object.values(idxData).reduce((a: number, r: { occurrences: number }) => a + r.occurrences, 0);
+const nVerses = Object.values(surahData).reduce((a: number, s: { n: number }) => a + s.n, 0);
+
 const groups = [
-  { name: "Nun Sukun & Tanwin", rules: ["izhar_halqi", "idgham_bighunnah", "idgham_bilaghunnah", "idgham_mutajanisain", "idgham_mutaqaribain", "iqlab", "ikhfa_haqiqi"] },
-  { name: "Mim Sukun", rules: ["izhar_syafawi", "idgham_syafawi", "ikhfa_syafawi"] },
-  { name: "Mad", rules: ["mad_tabii", "mad_wajib_muttashil", "mad_jaiz_munfashil", "mad_aridh_lissukun", "mad_lazim"] },
-  { name: "Lam", rules: ["lam_qamariyyah", "lam_syamsiyyah", "lam_syamsiyyah_geminate"] },
-  { name: "Qalqalah", rules: ["qalqalah_sughra", "qalqalah_kubra"] },
-  { name: "Lainnya", rules: ["ghunnah", "hamzat_wasl"] },
+  { name: "Nun Sukun & Tanwin", g: "nun", rules: ["izhar_halqi", "idgham_bighunnah", "idgham_bilaghunnah", "idgham_mutajanisain", "idgham_mutaqaribain", "iqlab", "ikhfa_haqiqi"] },
+  { name: "Mim Sukun", g: "mim", rules: ["izhar_syafawi", "idgham_syafawi", "ikhfa_syafawi"] },
+  { name: "Mad", g: "mad", rules: ["mad_tabii", "mad_wajib_muttashil", "mad_jaiz_munfashil", "mad_aridh_lissukun", "mad_lazim"] },
+  { name: "Lam", g: "lam", rules: ["lam_qamariyyah", "lam_syamsiyyah", "lam_syamsiyyah_geminate"] },
+  { name: "Qalqalah", g: "qalq", rules: ["qalqalah_sughra", "qalqalah_kubra"] },
+  { name: "Lainnya", g: "lain", rules: ["ghunnah", "hamzat_wasl"] },
 ];
 const labels: Record<string, string> = {
   izhar_halqi: "Izhar Halqi",
@@ -35,51 +46,66 @@ const labels: Record<string, string> = {
 };
 ---
 <Layout title="Pencari Ayat Tajwid">
-  <main class="wrap">
-    <h1>Pencari Ayat Tajwid</h1>
-    <p class="sub">Pilih satu atau beberapa hukum tajwid — muncul semua ayat Al-Qur'an yang mengandung kombinasi tersebut. Klik pertama = harus mengandung, klik kedua = tidak boleh mengandung, klik ketiga = hapus pilihan.</p>
+  <div class="wrap">
+    <header class="app-head">
+      <h1 class="brand">Pencari Ayat Tajwid</h1>
+      <a class="src-link" href="https://github.com/rakaarfi/alquran-ui">Kode sumber</a>
+    </header>
 
-    <section class="panel group" id="picker">
-      {groups.map((g) => (
-        <div class="group">
-          <h3>{g.name}</h3>
+    <div class="app">
+      <aside class="side panel" id="picker">
+        {groups.map((g) => (
+          <div class="group" data-g={g.g}>
+            <h3><span class="dot" data-g={g.g}></span>{g.name}</h3>
+            <div class="chips">
+              {g.rules.map((r) => (
+                <label class="chip" data-rule={r} data-mode="">
+                  <input type="checkbox" data-rule={r} />
+                  <span>{labels[r]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p class="hint">Sekali klik: hukum wajib ada. Dua kali: dikecualikan. Tiga kali: dilepas.</p>
+        <div class="toolbar">
+          <button class="act" id="btn-search">Cari Ayat</button>
+          <button class="ghost" id="btn-reset">Atur Ulang</button>
+          <label class="strict"><input type="checkbox" id="strict" /> Mode ketat</label>
+        </div>
+        <p class="hint">Mode ketat: hanya ayat yang seluruh hukumnya termasuk pilihanmu.</p>
+      </aside>
+
+      <main class="results">
+        <section class="start" id="start">
+          <p class="start-title">Pilih hukum, dapatkan ayatnya.</p>
+          <p class="start-sub">Kombinasi bebas: hukum yang harus ada, yang dihindari, atau mode ketat. Untuk contoh materi dan lembar latihan mengaji.</p>
+          <div class="figures">
+            <div class="fig"><b>{nVerses.toLocaleString("id-ID")}</b><span>ayat terindeks</span></div>
+            <div class="fig"><b>{nRules}</b><span>hukum tajwid</span></div>
+            <div class="fig"><b>{totalOcc.toLocaleString("id-ID")}</b><span>kejadian hukum</span></div>
+          </div>
+        </section>
+        <p class="count" id="count" hidden></p>
+        <p class="status" id="status"></p>
+        <ol class="verses" id="results"></ol>
+
+        <section class="panel related" id="daftar-aturan">
+          <h3>Daftar ayat per hukum</h3>
           <div class="chips">
-            {g.rules.map((r) => (
-              <label class="chip" data-rule={r} data-mode="">
-                <input type="checkbox" data-rule={r} />
-                <span>{labels[r]}</span>
-              </label>
+            {rules.map((r) => (
+              <a class="chip-link" href={`/aturan/${r.slug.replace(/_/g, "-")}/`}>{r.label}</a>
             ))}
           </div>
-        </div>
-      ))}
-      <div class="toolbar">
-        <button class="act" id="btn-search">Cari Ayat</button>
-        <button class="ghost" id="btn-reset">Atur Ulang</button>
-        <label class="strict"><input type="checkbox" id="strict" /> Mode ketat (ayat hanya berisi hukum terpilih)</label>
-      </div>
-    </section>
-
-    <section>
-      <p class="count" id="count" hidden></p>
-      <p class="status" id="status">Pilih hukum lalu tekan "Cari Ayat".</p>
-      <ol class="verses" id="results"></ol>
-    </section>
-
-    <section class="panel related" id="daftar-aturan">
-      <h3>Daftar ayat per hukum</h3>
-      <div class="chips">
-        {rules.map((r) => (
-          <a class="chip-link" href={`/aturan/${r.slug.replace(/_/g, "-")}/`}>{r.label}</a>
-        ))}
-      </div>
-    </section>
+        </section>
+      </main>
+    </div>
 
     <footer>
-      Teks &amp; anotasi: derivasi dari dataset terbuka (cpfair/quran-tajweed CC BY 4.0, quranjson MIT) dengan koreksi taksonomi.
-      <a href="https://github.com/TajwidTools/alquran-ui">Kode sumber</a>.
+      Teks &amp; anotasi tajwid: <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC BY 4.0) dan teks Uthmani <a href="https://tanzil.net/download">Tanzil.net</a>, dengan koreksi taksonomi. Font Arab: Amiri Quran (OFL).
+      <a href="https://github.com/rakaarfi/alquran-ui">Kode sumber</a>.
     </footer>
-  </main>
+  </div>
 
   <script>
     type RuleIndex = Record<string, { occurrences: number; verses: string[] }>;
@@ -152,14 +178,15 @@ const labels: Record<string, string> = {
       });
       $("results").innerHTML = "";
       $("count").hidden = true;
-      $("status").textContent = 'Pilih hukum lalu tekan "Cari Ayat".';
+      $("status").textContent = "";
+      $("start").hidden = false;
     });
 
     $("btn-search").addEventListener("click", async () => {
       if (!includes.size && !excludes.size) {
         $("results").innerHTML = "";
         $("count").hidden = true;
-        $("status").textContent = "Pilih minimal satu hukum (klik pertama = harus mengandung, klik kedua = tidak boleh).";
+        $("status").textContent = "Pilih minimal satu hukum (klik pertama = harus mengandung, klik kedua = tanpa).";
         return;
       }
       await ensureData();
@@ -193,7 +220,10 @@ const labels: Record<string, string> = {
     const ruleLabel = (slug: string) =>
       document.querySelector<HTMLElement>(`#picker label.chip[data-rule="${slug}"] span`)?.textContent ?? slug;
 
+    const toArabicDigits = (n: string) => n.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
+
     function render(pool: string[], ms: number) {
+      $("start").hidden = true;
       const count = $("count");
       const list = $("results");
       const status = $("status");
@@ -216,7 +246,16 @@ const labels: Record<string, string> = {
         li.className = "verse";
         const ref = document.createElement("div");
         ref.className = "ref";
-        ref.textContent = `${s ? s.t : "Surah " + ch} ${ch}:${ay}`;
+        const sname = document.createElement("span");
+        sname.className = "sname";
+        sname.textContent = s ? s.t : `Surah ${ch}`;
+        const key = document.createElement("span");
+        key.className = "key";
+        key.textContent = `${ch}:${ay}`;
+        const num = document.createElement("span");
+        num.className = "ayah-num";
+        num.textContent = toArabicDigits(ay);
+        ref.append(sname, key, num);
         const ar = document.createElement("div");
         ar.className = "ar";
         const hitWi = new Set(v.r.filter((x) => includes.has(x.rule) || excludes.has(x.rule)).map((x) => x.wi));

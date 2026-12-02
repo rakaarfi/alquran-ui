@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { rule } = Astro.props;
 
 const readData = (name: string) =>
-  JSON.parse(fs.readFileSync(new URL(`../../../public/data/${name}`, import.meta.url), "utf8"));
+  JSON.parse(fs.readFileSync(`${process.cwd()}/public/data/${name}`, "utf8"));
 
 const idx = readData("release_index.json");
 const verses = readData("tajweed_release.json");
@@ -21,17 +21,26 @@ const total = entry.verses.length;
 const LIMIT = 60;
 const shown = entry.verses.slice(0, LIMIT);
 const related = rules.filter((r) => r.group === rule.group && r.slug !== rule.slug);
+const gid: Record<string, string> = {
+  "Nun Sukun & Tanwin": "nun",
+  "Mim Sukun": "mim",
+  Mad: "mad",
+  Lam: "lam",
+  Qalqalah: "qalq",
+  Lainnya: "lain",
+};
+const arabic = (n: string) => n.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
 ---
 <Layout title={`${rule.label} — Daftar Ayat Al-Qur'an`} description={`${rule.short} Ditemukan ${total.toLocaleString("id-ID")} ayat di seluruh Al-Qur'an.`}>
   <main class="wrap">
-    <nav class="crumbs"><a href="/">← Tool pencarian</a></nav>
+    <nav class="crumbs"><a href="/">Alat pencarian</a> · {rule.group}</nav>
     <h1>{rule.label}</h1>
-    <p class="sub">{rule.group}</p>
+    <p class="sub"><span class="dot" data-g={gid[rule.group]}></span> Kelompok {rule.group}</p>
 
     <section class="panel">
       <p>{rule.detail}</p>
       <p class="stat"><b>{entry.occurrences.toLocaleString("id-ID")}</b> kejadian · <b>{total.toLocaleString("id-ID")}</b> ayat di Al-Qur'an</p>
-      <a class="tool-link" href={`/?rule=${rule.slug}`}>Cari dengan hukum ini di tool →</a>
+      <a class="tool-link" href={`/?rule=${rule.slug}`}>Cari dengan hukum ini di alat pencarian</a>
     </section>
 
     <h2 class="list-title">Ayat yang mengandung {rule.label}</h2>
@@ -44,7 +53,9 @@ const related = rules.filter((r) => r.group === rule.group && r.slug !== rule.sl
         return (
           <li class="verse">
             <div class="ref">
-              <a href={`/?rule=${rule.slug}`}>{s ? s.t : `Surah ${ch}`}</a> {ch}:{ay}
+              <span class="sname">{s ? s.t : `Surah ${ch}`}</span>
+              <span class="key">{ch}:{ay}</span>
+              <span class="ayah-num">{arabic(ay)}</span>
             </div>
             <div class="ar" dir="rtl">
               {v.w.map((word, i) => (
@@ -56,7 +67,7 @@ const related = rules.filter((r) => r.group === rule.group && r.slug !== rule.sl
       })}
     </ol>
     {total > LIMIT && (
-      <p class="hint">Menampilkan {LIMIT} dari {total.toLocaleString("id-ID")} ayat — buka <a href={`/?rule=${rule.slug}`}>tool pencarian</a> untuk daftar lengkap dan kombinasi hukum lain.</p>
+      <p class="hint">Menampilkan {LIMIT} dari {total.toLocaleString("id-ID")} ayat — buka <a href={`/?rule=${rule.slug}`}>alat pencarian</a> untuk daftar lengkap dan kombinasi hukum lain.</p>
     )}
 
     <section class="panel related">
@@ -69,8 +80,8 @@ const related = rules.filter((r) => r.group === rule.group && r.slug !== rule.sl
     </section>
 
     <footer>
-      Teks &amp; anotasi: derivasi dari dataset terbuka (cpfair/quran-tajweed CC BY 4.0, quranjson MIT) dengan koreksi taksonomi.
-      <a href="https://github.com/TajwidTools/alquran-ui">Kode sumber</a>.
+      Teks &amp; anotasi tajwid: <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC BY 4.0) dan teks Uthmani <a href="https://tanzil.net/download">Tanzil.net</a>, dengan koreksi taksonomi. Font Arab: Amiri Quran (OFL).
+      <a href="https://github.com/rakaarfi/alquran-ui">Kode sumber</a>.
     </footer>
   </main>
 </Layout>
