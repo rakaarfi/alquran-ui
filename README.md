@@ -30,6 +30,7 @@ Roadmap: per-surah data split with IndexedDB caching, a proper Arabic font for r
 The tajweed index bundled in `public/data/` is derived from openly licensed sources, not from any proprietary API bundle:
 
 - Base markup: [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed) (CC BY 4.0), same lineage as the quranjson "golden" dataset
+- The underlying Uthmani text comes from the [Tanzil.net](https://tanzil.net/download) Uthmani text as distributed with that project; Tanzil.net terms of use apply to the original text file
 - On top of that: fixes for 31 misclassified `ha+hamzah` sites, plus text-derived classes the source lacks (izhar halqi/syafawi, lam qamariyyah/syamsiyyah, qalqalah kubra/sughra), giving a 22-class taxonomy
 - Cross-validated against the Quran Foundation API: 14 of 14 comparable rules match with Jaccard 1.000
 - Research finding: 713 sites where mainstream datasets follow rasm instead of i'rab (ya-nida and word-final permissible mad marked as obligatory mad). Corrections for 620 verses (372 reclassified, 248 added) were derived and contributed to [Tajwidy](https://tajwidy.web.id), an Indonesian tajwid practice app, which applied them in full.
